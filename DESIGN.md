@@ -1,6 +1,6 @@
 ---
 name: Liam Rawsthorne
-description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, Cal Sans headings over a serif.
+description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, Coconat headings over Instrument Serif.
 colors:
   primary: "#800040"
   plum-deep: "#19000c"
@@ -17,19 +17,19 @@ colors:
   status-green: "#22c55e"
 typography:
   display:
-    fontFamily: "Cal Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.75rem, 4.6vw + 1.1rem, 5.75rem)"
     fontWeight: 400
     lineHeight: 1.04
     letterSpacing: "-0.015em"
   index:
-    fontFamily: "Cal Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.6rem, 4.45vw + 0.6rem, 5.25rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.01em"
   page-title:
-    fontFamily: "Cal Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.6rem, 3.2vw + 1.6rem, 4.5rem)"
     fontWeight: 400
     lineHeight: 1.1
@@ -39,7 +39,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
   title:
-    fontFamily: "Cal Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.7rem, 1vw + 1.45rem, 2.4rem)"
     fontWeight: 400
     lineHeight: 1.2
@@ -130,12 +130,12 @@ components:
 
 **Creative North Star: "The Ruled Index"**
 
-The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Cal Sans over an editorial serif, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, fills the inner page headers, and owns the whole closing section.
+The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a condensed editorial serif, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, fills the inner page headers, and owns the whole closing section.
 
 Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages stay on the same ink; plum is reserved for the headers of My Resume and Contact, the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
 
 **Key Characteristics:**
-- Cal Sans for headings and project names (up to a 5.75rem display line); Instrument Serif at weight 400 for everything else.
+- Coconat Regular for headings and project names (up to a 5.75rem display line); Instrument Serif at weight 400 for everything else.
 - Ink #111 ground with 1px rules; white paper sections on inner pages.
 - Plum arrives as a full-bleed field: row sweep, page header, closing section.
 - Flat surfaces; no cards, no shadows at rest.
@@ -169,15 +169,15 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 ## Typography
 
-**Display Font:** Cal Sans (with Helvetica Neue, Arial, sans-serif), for h1–h4 and the project names in the index (`--font-heading`)
+**Display Font:** Coconat Regular by Collletttivo (with Georgia, Times New Roman, serif; SIL Open Font License, files in `src/assets/fonts/coconat/`), for h1–h4 and the project names in the index (`--font-heading`)
 **Body Font:** Instrument Serif (`--font`)
 **Label Font:** Instrument Serif
 
-**Character:** A geometric display sans for headings against a condensed, high-contrast editorial serif for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name, case-study quotes and mobile menu links are not headings and stay in the serif.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against a condensed editorial serif for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name, case-study quotes and mobile menu links are not headings and stay in the serif.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
-- **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Cal Sans so they match the page title they travel into.
+- **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Coconat so they match the page title they travel into.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each plum page header; the project name lands here from the index.
 - **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, mobile menu links.
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Selected work" and "Education History".
@@ -188,7 +188,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 - **Label** (400, 1rem): legal line, copy-email chip, captions, form labels.
 
 ### Named Rules
-**The Two Face Rule.** Cal Sans for headings and project names, Instrument Serif for everything else (an owner decision). No third face, no mono, no system display face.
+**The Two Face Rule.** Coconat Regular for headings and project names, Instrument Serif for everything else (an owner decision). No third face, no mono, no system display face.
 
 **The No Bold Rule.** Every role is weight 400 and `font-synthesis` is off. Emphasis comes from size, tone or plum, never weight.
 
@@ -272,7 +272,7 @@ Full plum field: Display title, Lead text in Plum Veil, the email address set hu
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set headings and project names in Cal Sans and everything else in Instrument Serif, both at weight 400, and build hierarchy from the type scale tokens.
+- **Do** set headings and project names in Coconat Regular and everything else in Instrument Serif, both at weight 400, and build hierarchy from the type scale tokens.
 - **Do** use Plum as a full field (row sweep, page header, closing section) and Plum Blush for plum lines or text on ink.
 - **Do** divide content with 1px rules (`line-on-dark` / `line-on-light`) rather than boxes or cards.
 - **Do** move things with `cubic-bezier(0.16, 1, 0.3, 1)` and give every movement a reduced-motion fallback (fade, or no movement).

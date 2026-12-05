@@ -1,6 +1,16 @@
 /*
   Colours, type and spacing. Change these to restyle everything.
 */
+
+/* Headings: Coconat by Collletttivo, free under the SIL Open Font License */
+@font-face {
+  font-family: 'Coconat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/coconat/Coconat-Regular.woff2') format('woff2');
+}
+
 :root {
   --ink: #111111;          /* dark background */
   --white: #ffffff;
@@ -17,7 +27,7 @@
   --line-on-dark: rgb(255 255 255 / 0.25);
 
   --font: 'Instrument Serif', 'Times New Roman', Georgia, serif;
-  --font-heading: 'Cal Sans', 'Helvetica Neue', Arial, sans-serif;   /* headings and project names */
+  --font-heading: 'Coconat', Georgia, 'Times New Roman', serif;   /* headings and project names */
 
   --text-s: 1rem;
   --text-m: 1.15rem;

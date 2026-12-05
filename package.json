@@ -15,7 +15,6 @@
     "node": ">=22.23.4"
   },
   "dependencies": {
-    "@fontsource/cal-sans": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
     "astro": "^7.4.13",
     "marked": "^18.2.1",
