@@ -200,7 +200,7 @@ Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no m
 
 The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall: ink on My Work, plum on My Resume and Contact) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
 
-Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), 64rem, and 478px (phone-only floating contact bar).
+Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), 64rem, and 478px (phone-only email and phone buttons).
 
 ## Elevation & Depth
 
@@ -261,7 +261,7 @@ Every page below its header sits on Ink, like the home page: My Work, My Resume,
 - **Placeholder:** current colour at 62% opacity.
 
 ### Navigation
-Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s). On phones a floating translucent ink bar (blurred, 11.25px corners) keeps email and phone in reach.
+Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s). On phones two round Plum buttons (48px, white email and phone icons, a fine 40% white edge) sit stacked in the bottom-right corner, 1rem from the edges, to keep email and phone in reach.
 
 ### Cursor ring (signature)
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.

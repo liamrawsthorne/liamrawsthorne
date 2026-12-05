@@ -72,19 +72,19 @@ const person = {
     </main>
     <Footer />
 
-    <!-- Quick contact bar, shown on small phones -->
-    <div class="floating-cta">
-      <a class="cta-email" href={`mailto:${site.email}`}>
-        <span>{site.email}</span>
+    <!-- Email and phone buttons in the bottom-right corner, shown on small phones -->
+    <nav class="quick-contact" aria-label="Contact Liam">
+      <a href={`mailto:${site.email}`}>
+        <span class="visually-hidden">Email {site.email}</span>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       </a>
       {site.phone && (
-        <a class="cta-phone" href={site.phoneHref}>
+        <a href={site.phoneHref}>
           <span class="visually-hidden">Call {site.phone}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
         </a>
       )}
-    </div>
+    </nav>
 
     <script>
       // A ring that trails the pointer. Only for mouse and trackpad users;
@@ -223,57 +223,56 @@ const person = {
         overflow: hidden;
       }
 
-      .floating-cta {
+      /*
+        Phones only: round plum email and phone buttons stacked in the
+        bottom-right corner. The fine white edge keeps them apart from
+        whatever is behind them, like the "Tap to explore" label.
+      */
+      .quick-contact {
         display: none;
       }
 
       @media (max-width: 478px) {
-        body {
-          padding-bottom: 5.5rem;
-        }
-
-        .floating-cta {
+        .quick-contact {
           position: fixed;
-          left: 0.5rem;
-          right: 0.5rem;
-          bottom: 0.5rem;
+          right: max(1rem, env(safe-area-inset-right));
+          bottom: max(1rem, env(safe-area-inset-bottom));
           z-index: var(--z-cta);
-          display: flex;
-          gap: 0.5rem;
+          display: grid;
+          gap: 0.625rem;
           view-transition-name: quick-contact;
         }
 
-        .floating-cta a {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.75rem;
-          min-height: 3.5rem;
-          padding: 0 1.25rem;
-          border: 1px solid rgb(255 255 255 / 0.4);
-          border-radius: var(--radius-xl);
-          background: rgb(17 17 17 / 0.85);
-          -webkit-backdrop-filter: blur(6px) saturate(0%);
-          backdrop-filter: blur(6px) saturate(0%);
+        .quick-contact a {
+          display: grid;
+          place-items: center;
+          width: 3rem;
+          height: 3rem;
+          border-radius: 50%;
+          background: var(--primary);
+          box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
           color: var(--white);
-          text-decoration: none;
+          -webkit-tap-highlight-color: transparent;
+          transition: background-color 0.2s ease, scale 0.3s var(--ease-out);
         }
 
-        .cta-email {
-          flex: 1;
-          min-width: 0;
+        .quick-contact a:hover {
+          background: var(--plum-bright);
         }
 
-        .cta-email span {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
+        .quick-contact a:active {
+          scale: 0.92;
         }
 
-        .cta-phone {
-          flex: 0 0 3.5rem;
-          padding: 0 !important;
-          justify-content: center !important;
+        .quick-contact a:focus-visible {
+          outline-offset: 3px;
+          border-radius: 50%;
+        }
+      }
+
+      @media (max-width: 478px) and (prefers-reduced-motion: reduce) {
+        .quick-contact a:active {
+          scale: none;
         }
       }
     </style>
