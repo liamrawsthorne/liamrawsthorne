@@ -73,6 +73,19 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     const home = frame.src;
     frame.addEventListener('load', () => viewer.classList.add('is-loaded'), { once: true });
 
+    // On a phone the viewer is narrower than a real phone screen, which
+    // squashes the site's mobile layout. So the site is laid out at least
+    // PHONE_WIDTH wide, then shrunk to fit the viewer.
+    const PHONE_WIDTH = 390;
+    const screen = viewer.querySelector<HTMLElement>('.page');
+    if (screen && 'ResizeObserver' in window) {
+      new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        const zoom = width > 0 && width < PHONE_WIDTH ? width / PHONE_WIDTH : 1;
+        screen.style.setProperty('--zoom', String(zoom));
+      }).observe(screen);
+    }
+
     const buttons = viewer.querySelectorAll<HTMLButtonElement>('button[data-size]');
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
@@ -190,6 +203,8 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     align-items: center;
     gap: 0.25rem;
     min-width: 0;
+    /* Never wider than its column, so a long address ends in "…" instead of spilling out */
+    max-width: 100%;
     justify-self: start;
     padding: 0.2rem 0.25rem 0.2rem 1rem;
     border-radius: 999px;
@@ -198,6 +213,7 @@ const host = new URL(url).hostname.replace(/^www\./, '');
   }
 
   .address-host {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -296,12 +312,16 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     display: none;
   }
 
+  /* --zoom (set by the script) is below 1 when the viewer is narrower than a phone */
   iframe {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
+    width: calc(100% / var(--zoom, 1));
+    height: calc(100% / var(--zoom, 1));
     border: 0;
+    transform: scale(var(--zoom, 1));
+    transform-origin: 0 0;
   }
 
   .activate {
@@ -378,7 +398,7 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     .address {
       grid-column: 2;
       justify-self: center;
-      max-width: 28rem;
+      max-width: min(28rem, 100%);
     }
 
     .open {
