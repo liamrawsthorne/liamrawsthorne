@@ -407,7 +407,8 @@ const categoriesVary = categoriesOf(projects).length > 1;
   }
 
   .email {
-    font-size: clamp(1.9rem, 5vw + 0.4rem, 4.75rem);
+    /* Scales with the screen so the address stays on one line on phones */
+    font-size: clamp(1.25rem, 6.8vw, 4.75rem);
     line-height: 1.1;
     overflow-wrap: anywhere;
     text-decoration: none;

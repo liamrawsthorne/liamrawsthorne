@@ -1,6 +1,6 @@
 ---
 name: Liam Rawsthorne
-description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, Coconat headings over Instrument Serif.
+description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, Coconat headings over Commissioner.
 colors:
   primary: "#800040"
   plum-deep: "#19000c"
@@ -34,7 +34,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.1
   headline:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
     fontSize: "clamp(2.1rem, 1.6vw + 1.7rem, 3.25rem)"
     fontWeight: 400
     lineHeight: 1.2
@@ -44,28 +44,28 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
   subtitle:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
     fontSize: "clamp(1.4rem, 0.5vw + 1.28rem, 1.75rem)"
     fontWeight: 400
     lineHeight: 1.3
   lead:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
     fontSize: "clamp(1.2rem, 0.2vw + 1.15rem, 1.35rem)"
     fontWeight: 400
     lineHeight: 1.4
   body:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
-    fontSize: "1.25rem"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
   ui:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
-    fontSize: "1.15rem"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
-    fontSize: "1rem"
+    fontFamily: "Commissioner Variable, Commissioner, system-ui, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
@@ -130,12 +130,12 @@ components:
 
 **Creative North Star: "The Ruled Index"**
 
-The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a condensed editorial serif, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, and owns the whole closing section.
+The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a tightly set, softly flared sans, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, and owns the whole closing section.
 
 Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages, their headers included, stay on the same ink; plum is reserved for the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
 
 **Key Characteristics:**
-- Coconat Regular for headings and project names (up to a 5.75rem display line); Instrument Serif at weight 400 for everything else.
+- Coconat Regular for headings and project names (up to a 5.75rem display line); Commissioner at weight 400, tracked -0.015em with its flare at 40, for everything else.
 - Ink #111 ground with 1px rules; white paper sections on inner pages.
 - Plum arrives as a full-bleed field: row sweep, rising bars, closing section.
 - Flat surfaces; no cards, no shadows at rest.
@@ -170,10 +170,10 @@ A near-black and white world with a single saturated plum and a family of plum s
 ## Typography
 
 **Display Font:** Coconat Regular by Collletttivo (with Georgia, Times New Roman, serif; SIL Open Font License, files in `src/assets/fonts/coconat/`), for h1–h4 and the project names in the index (`--font-heading`)
-**Body Font:** Instrument Serif (`--font`)
-**Label Font:** Instrument Serif
+**Body Font:** Commissioner (`--font`, from `@fontsource-variable/commissioner`, SIL Open Font License), with its flare axis at 40 (`--font-flare`) so stroke ends flare slightly like Coconat's, and letter-spacing -0.015em (`--tracking`)
+**Label Font:** Commissioner
 
-**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against a condensed editorial serif for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name, case-study quotes and mobile menu links are not headings and stay in the serif.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name, case-study quotes and mobile menu links are not headings and use Commissioner.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
@@ -183,14 +183,14 @@ A near-black and white world with a single saturated plum and a family of plum s
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Selected work" and "Education History".
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
 - **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text.
-- **Body** (400, 1.25rem, 1.55): long-form case-study prose, max 34rem.
-- **UI** (400, 1.15rem): navigation, buttons, meta lines, form fields.
-- **Label** (400, 1rem): legal line, copy-email chip, captions, form labels.
+- **Body** (400, 1.125rem, 1.55): long-form case-study prose, max 34rem.
+- **UI** (400, 1.0625rem): navigation, buttons, meta lines, form fields.
+- **Label** (400, 0.9375rem): legal line, copy-email chip, captions, form labels.
 
 ### Named Rules
-**The Two Face Rule.** Coconat Regular for headings and project names, Instrument Serif for everything else (an owner decision). No third face, no mono, no system display face.
+**The Two Face Rule.** Coconat Regular for headings and project names, Commissioner for everything else (an owner decision). No third face, no mono, no system display face.
 
-**The No Bold Rule.** Every role is weight 400 and `font-synthesis` is off. Emphasis comes from size, tone or plum, never weight.
+**The No Bold Rule.** Every role is weight 400 and `font-synthesis` is off. Emphasis comes from size, tone or plum. The one exception is bold written into case-study text (`<strong>`), which Commissioner shows in its real bold.
 
 **The Tight At Scale Rule.** Display and index sizes take negative tracking (-0.015em and -0.01em) and line-heights near 1; text at UI size and below keeps default tracking.
 
@@ -272,7 +272,7 @@ Full plum field: Display title, Lead text in Plum Veil, the email address set hu
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set headings and project names in Coconat Regular and everything else in Instrument Serif, both at weight 400, and build hierarchy from the type scale tokens.
+- **Do** set headings and project names in Coconat Regular and everything else in Commissioner, both at weight 400, and build hierarchy from the type scale tokens.
 - **Do** use Plum as a full field (row sweep, rising bars, closing section) and Plum Blush for plum lines or text on ink.
 - **Do** divide content with 1px rules (`line-on-dark` / `line-on-light`) rather than boxes or cards.
 - **Do** move things with `cubic-bezier(0.16, 1, 0.3, 1)` and give every movement a reduced-motion fallback (fade, or no movement).
