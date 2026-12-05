@@ -67,9 +67,11 @@ const nav = [
   .site-header {
     position: absolute;
     inset: 0 0 auto 0;
-    z-index: 50;
+    z-index: var(--z-header);
     color: var(--white);
     font-size: var(--text-m);
+    /* Stays put while the rest of the page changes */
+    view-transition-name: site-header;
   }
 
   .bar {
@@ -99,13 +101,17 @@ const nav = [
   }
 
   nav a {
-    color: var(--muted);
+    color: var(--on-plum-muted);
     transition: color 0.2s ease;
   }
 
   nav a:hover,
   nav a[aria-current='page'] {
     color: var(--white);
+  }
+
+  .contact a:hover {
+    text-decoration: underline;
   }
 
   .contact {

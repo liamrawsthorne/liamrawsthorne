@@ -27,3 +27,15 @@ export function categoriesOf(items: PortfolioItem[]) {
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+// Name shared by a project's title on every page, so the browser can glide it
+// from the list into the project page during the page transition.
+export const transitionName = (item: PortfolioItem) => `project-${slugify(item.id)}`;
+
+// The short line beside a project's name, e.g. "UX research, design and build · 2024".
+// Shows "My role" when it's filled in. The type of work only appears when
+// projects differ, since the same label on every project says nothing.
+export function metaOf(item: PortfolioItem, categoriesVary: boolean) {
+  const what = item.data.role ?? (categoriesVary ? item.data.categories.join(', ') : '');
+  return [what, item.data.year].filter(Boolean).join(' · ');
+}

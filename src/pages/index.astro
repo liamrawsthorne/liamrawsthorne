@@ -1,192 +1,210 @@
 ---
-import { Image } from 'astro:assets';
+import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
-import HistoryTable from '../components/HistoryTable.astro';
-import ContactForm from '../components/ContactForm.astro';
+import Arrow from '../components/Arrow.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
 import { site } from '../lib/site';
-import { getPortfolio } from '../lib/portfolio';
+import { getPortfolio, categoriesOf } from '../lib/portfolio';
 import { url } from '../lib/url';
 
-const all = await getPortfolio();
-const clients = all.filter((p) => p.data.featured);
-const domainChars = [...site.emailDomain];
+const projects = (await getPortfolio()).filter((p) => p.data.featured);
+const words = (site.headline || site.name).split(/\s+/).filter(Boolean);
+const job = site.experience[0];
+const degree = site.education[0];
+const about = site.about ? marked.parse(site.about, { async: false }) : '';
+const categoriesVary = categoriesOf(projects).length > 1;
 ---
 
 <Base page="home">
-  <section class="hero">
-    <div class="hero-inner container">
-      <h1>{site.headline}</h1>
-      <div class="hero-foot">
-        <p>
-          {site.role}<br />
-          {site.company}
-        </p>
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="container intro-grid">
+      <h1 id="intro-title" class="statement" style={`--words: ${words.length}`}>
+        {words.map((word, i) => (
+          <>
+            <span class="w"><span style={`--i: ${i}`}>{word}</span></span>{i < words.length - 1 && ' '}
+          </>
+        ))}
+      </h1>
+
+      <div class="intro-side">
         {site.openForRoles && (
           <p class="status">
-            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="dot" aria-hidden="true"></span>
             {site.statusText}
           </p>
         )}
+        {site.intro && <p class="intro-text">{site.intro}</p>}
+        <div class="intro-actions">
+          {projects.length > 0 && (
+            <a class="button button-solid" href="#work">
+              See my work <Arrow dir="down" />
+            </a>
+          )}
+          <a class="button" href={url('/my-resume/')}>My resume</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="history-section" aria-labelledby="work-history">
-    <div class="container">
-      <h2 id="work-history" class="heading">Work History</h2>
-      <HistoryTable label="Work history" rows={site.experience.map((j) => ({ a: j.role, b: j.org, c: j.dates }))} />
-
-      <h2 id="education-history" class="heading education">Education History</h2>
-      <HistoryTable
-        label="Education history"
-        rows={site.education.map((e) => ({ a: e.qualification, b: e.institution, c: e.dates }))}
-      />
-    </div>
-  </section>
-
-  {clients.length > 0 && (
-    <section class="clients" aria-labelledby="clients-title">
+  {projects.length > 0 && (
+    <section id="work" class="work" aria-labelledby="work-title">
       <div class="container">
-        <h2 id="clients-title" class="visually-hidden">Selected work</h2>
-        <ul class="client-list">
-          {clients.map((item, i) => (
-            <li>
-              <a class="client" href={url(`/portfolio/${item.id}/`)} data-peek={item.data.cover ? i : undefined}>
-                {item.data.categories[0] && <span class="category">{item.data.categories[0]}</span>}
-                <span class="client-name">{item.data.title}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="all-work">
-          <a href={url('/my-work/')}>View all work</a>
-        </p>
-      </div>
+        <div class="work-head">
+          <h2 id="work-title">Selected work</h2>
+          <p class="work-count">{projects.length} client project{projects.length === 1 ? '' : 's'}</p>
+        </div>
 
-      <div class="peek" aria-hidden="true">
-        {clients.map((item, i) =>
-          item.data.cover ? (
-            <Image src={item.data.cover} alt="" widths={[480, 800]} sizes="22rem" data-peek-img={i} />
-          ) : null
-        )}
+        <div class="work-list">
+          <ProjectIndex projects={projects} categoriesVary={categoriesVary} />
+        </div>
+
+        <p class="work-all">
+          <a class="button" href={url('/my-work/')}>View all work <Arrow /></a>
+        </p>
       </div>
     </section>
   )}
 
-  <section class="contact" aria-labelledby="contact-title">
+  {(about || job || degree) && (
+    <section class="about light" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <h2 id="about-title" class="about-title">{site.aboutHeading || 'About me'}</h2>
+        <div class="about-body">
+          {about && <div class="prose" set:html={about} />}
+          <dl class="facts">
+            {job && (
+              <div>
+                <dt>Now</dt>
+                <dd>
+                  {job.role}, {job.org}
+                  <span>{job.dates}</span>
+                </dd>
+              </div>
+            )}
+            {degree && (
+              <div>
+                <dt>Education</dt>
+                <dd>
+                  {degree.qualification}, {degree.institution}
+                  <span>{degree.dates}</span>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <p>
+            <a class="button" href={url('/my-resume/')}>Full resume <Arrow /></a>
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="close" aria-labelledby="close-title">
     <div class="container">
-      <h2 id="contact-title" class="contact-title">Send me a message.</h2>
-      <ContactForm />
-      <p class="sign-off">
-        Say <a href={`mailto:${site.email}`}>{site.emailUser}<span class="domain">{domainChars.map((ch, i) => (
-          <span style={`--i:${i}`}>{ch}</span>
-        ))}</span></a>
-      </p>
+      <h2 id="close-title" class="close-title">{site.contactHeading}</h2>
+      {site.contactText && <p class="close-text">{site.contactText}</p>}
+
+      <div class="close-email">
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="copy" type="button" data-copy={site.email}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+          <span class="copy-label">Copy email</span>
+        </button>
+        <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+
+      <ul class="close-links">
+        {site.phone && <li><a href={site.phoneHref}>{site.phone}</a></li>}
+        <li><a href={url('/contact/')}>Send a message</a></li>
+        {site.cvHref ? (
+          <li><a href={site.cvHref} download>Download my CV</a></li>
+        ) : (
+          <li><a href={url('/my-resume/')}>Read my resume</a></li>
+        )}
+      </ul>
     </div>
   </section>
 </Base>
 
 <script>
-  // Client list: show the project's image beside the pointer on hover.
-  const section = document.querySelector<HTMLElement>('.clients');
-  const peek = section?.querySelector<HTMLElement>('.peek');
-  if (section && peek && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let mx = 0, my = 0, x = 0, y = 0, running = false;
-    const move = () => {
-      x += (mx - x) * (calm ? 1 : 0.18);
-      y += (my - y) * (calm ? 1 : 0.18);
-      peek.style.transform = `translate(${x}px, ${y}px)`;
-      if (running) requestAnimationFrame(move);
-    };
-    section.querySelectorAll<HTMLAnchorElement>('.client').forEach((link) => {
-      link.addEventListener('pointerenter', (e) => {
-        const index = link.dataset.peek;
-        if (index === undefined) return;
-        peek.querySelectorAll('img').forEach((img) => img.classList.toggle('is-active', img.dataset.peekImg === index));
-        if (!running) {
-          x = mx = e.clientX;
-          y = my = e.clientY;
-          running = true;
-          requestAnimationFrame(move);
-        }
-        peek.classList.add('is-visible');
-      });
-      link.addEventListener('pointerleave', () => peek.classList.remove('is-visible'));
+  // "Copy email" button. Hidden where the browser can't copy.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.classList.add('is-ready');
+    const label = button.querySelector('.copy-label');
+    const status = button.parentElement?.querySelector('[data-copy-status]');
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        if (status) status.textContent = 'Email address copied';
+      } catch {
+        if (label) label.textContent = 'Couldn’t copy';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = 'Copy email';
+        if (status) status.textContent = '';
+      }, 2500);
     });
-    section.addEventListener('pointermove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-    });
-    section.addEventListener('pointerleave', () => {
-      running = false;
-    });
-  }
-
-  // Contact sign-off: light up the email domain letter by letter on scroll.
-  const signOff = document.querySelector<HTMLElement>('.sign-off');
-  if (signOff && 'IntersectionObserver' in window) {
-    signOff.classList.add('will-light');
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) signOff.classList.add('is-lit');
-        else if (entry.boundingClientRect.top > 0) signOff.classList.remove('is-lit');
-      },
-      // Lights up once the line is fully on screen, even at the very bottom of the page
-      { rootMargin: '0px 0px -5% 0px', threshold: 1 }
-    ).observe(signOff);
-  }
+  });
 </script>
 
 <style>
-  /* Hero */
-  .hero {
-    border-bottom: 1px solid var(--white);
+  /* Opening: who Liam is and the role Liam wants */
+  .intro {
+    padding-top: clamp(8rem, 16vh, 12rem);
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
   }
 
-  .hero-inner {
-    position: relative;
+  .intro-grid {
     display: grid;
-    place-items: center;
-    min-height: max(100svh, 36rem);
-    padding-top: 7rem;
-    padding-bottom: 7rem;
+    gap: 2.5rem;
   }
 
-  h1 {
-    max-width: 30ch;
-    font-size: calc(var(--h1) * 1.5);
-    line-height: 1.25;
-    text-align: center;
+  .statement {
+    max-width: 21ch;
+    font-size: var(--display);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
   }
 
-  .hero-foot {
-    position: absolute;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: 1.8rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
+  /* Each word rises into place on load. The padding keeps descenders from being clipped. */
+  .w {
+    display: inline-block;
+    overflow: clip;
+    padding-block: 0.06em 0.14em;
+    margin-block: -0.06em -0.14em;
+    vertical-align: top;
+  }
+
+  .w > span {
+    display: inline-block;
+  }
+
+  .intro-side {
+    display: grid;
+    gap: 1.5rem;
+    align-content: end;
     font-size: var(--text-m);
-    line-height: 1.35;
+    line-height: 1.45;
   }
 
   .status {
-    display: grid;
-    justify-items: end;
-    gap: 0.5rem;
-    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  .pulse-dot {
-    width: 20px;
-    height: 20px;
+  .dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: var(--green);
     box-shadow: 0 0 0 0 rgb(34 197 94 / 0.7);
-    animation: pulse 1.5s infinite;
+    animation: pulse 1.8s infinite;
   }
 
   @keyframes pulse {
@@ -201,165 +219,244 @@ const domainChars = [...site.emailDomain];
     }
   }
 
-  /* Work and education history */
-  .history-section {
-    padding-block: var(--section-space);
-    border-bottom: 1px solid var(--white);
-  }
-
-  .heading {
-    margin-bottom: 1rem;
-  }
-
-  .education {
-    margin-top: var(--section-space);
-  }
-
-  /* Client list */
-  .clients {
-    padding-block: var(--section-space);
-    border-bottom: 1px solid var(--white);
-  }
-
-  .client-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .client {
-    display: inline-flex;
-    align-items: center;
-    font-size: var(--h1);
-    line-height: 1.5;
-    text-decoration: none;
-  }
-
-  /* The category slides in on hover, as on the original */
-  .category {
-    max-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(-20px);
-    font-size: var(--text-m);
+  .intro-text {
+    max-width: 34ch;
     color: var(--muted);
-    transition: opacity 0.3s ease, max-width 0.3s ease, transform 0.3s ease, margin 0.3s ease;
   }
 
-  .client:hover .category,
-  .client:focus-visible .category {
-    max-width: 200px;
-    margin-right: 1rem;
-    opacity: 1;
-    transform: translateY(0);
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
 
-  .all-work {
-    margin-top: 2.5rem;
+  @media (min-width: 64rem) {
+    .intro-grid {
+      grid-template-columns: minmax(0, 8fr) minmax(17rem, 4fr);
+      align-items: end;
+      gap: 4rem;
+    }
+
+    /* Line the right-hand column up with the contact details in the header */
+    .intro-side {
+      justify-self: end;
+      max-width: 22rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .w > span {
+      animation: rise 1s var(--ease-out) both;
+      animation-delay: calc(var(--i) * 45ms + 120ms);
+    }
+
+    .intro-side {
+      animation: arrive 0.9s var(--ease-out) both;
+      animation-delay: calc(var(--words) * 45ms + 250ms);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      translate: 0 110%;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+      filter: blur(6px);
+    }
+  }
+
+  /* The project list */
+  .work {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: var(--section-space);
+    border-top: 1px solid var(--white);
+  }
+
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+  }
+
+  .work-head h2 {
+    font-size: var(--h2);
+  }
+
+  .work-count {
+    color: var(--muted);
     font-size: var(--text-m);
   }
 
-  .all-work a {
-    color: var(--muted);
-    text-underline-offset: 0.25em;
-  }
-
-  .all-work a:hover {
-    color: var(--white);
-  }
-
-  .peek {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 30;
-    width: 22rem;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-
-  .peek.is-visible {
-    opacity: 1;
-  }
-
-  .peek :global(img) {
-    display: none;
-    width: 100%;
-    aspect-ratio: 1000 / 669;
-    object-fit: cover;
-    border-radius: var(--radius);
-    translate: 4rem -50%;
-  }
-
-  .peek :global(img.is-active) {
-    display: block;
-  }
-
-  /* Contact */
-  .contact {
-    padding-block: var(--section-space);
-  }
-
-  .contact-title {
-    font-size: var(--h1);
-    line-height: 1.5;
-    margin-bottom: clamp(2.5rem, 6vw, 5rem);
-  }
-
-  .sign-off {
-    margin-top: clamp(4rem, 9vw, 8rem);
-    font-size: var(--h1);
-    line-height: 1.5;
-    text-align: right;
-    overflow-wrap: anywhere;
-  }
-
-  .sign-off a {
-    text-decoration: none;
-  }
-
-  .sign-off a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-  }
-
-  .sign-off.will-light .domain span {
-    opacity: 0.15;
-    transition: opacity 0.25s ease calc(var(--i) * 50ms);
-  }
-
-  .sign-off.will-light.is-lit .domain span {
-    opacity: 1;
+  .work-list {
+    margin-top: clamp(1.25rem, 3vw, 2.5rem);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pulse-dot {
+    .dot {
       animation: none;
     }
+  }
 
-    .sign-off.will-light .domain span {
-      opacity: 1;
-      transition: none;
+  .work-all {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* About */
+  .about {
+    padding-block: var(--section-space);
+  }
+
+  .about-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .about-title {
+    max-width: 12ch;
+    font-size: clamp(2.4rem, 2.6vw + 1.5rem, 4.25rem);
+    line-height: 1.05;
+  }
+
+  .about-body {
+    display: grid;
+    gap: 2.5rem;
+    justify-items: start;
+  }
+
+  .facts {
+    display: grid;
+    width: 100%;
+    max-width: 34rem;
+    font-size: var(--text-m);
+  }
+
+  .facts > div {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line-on-light);
+  }
+
+  .facts > div:last-child {
+    border-bottom: 1px solid var(--line-on-light);
+  }
+
+  .facts dt,
+  .facts dd span {
+    color: var(--muted-on-light);
+  }
+
+  .facts dd span {
+    display: block;
+  }
+
+  @media (min-width: 40rem) {
+    .facts > div {
+      grid-template-columns: 8rem 1fr;
+      gap: 1.5rem;
     }
   }
 
-  @media (max-width: 40rem) {
-    .hero-foot {
-      font-size: 1rem;
+  @media (min-width: 64rem) {
+    .about-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
     }
   }
 
-  /* Keep the role and status clear of the quick contact bar on small phones */
-  @media (max-width: 478px) {
-    .hero-inner {
-      min-height: max(100svh, 34rem);
-      padding-bottom: 10rem;
-    }
+  /* Closing: plum, and impossible to miss */
+  .close {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    background: var(--primary);
+    color: var(--white);
+  }
 
-    .hero-foot {
-      bottom: 5.75rem;
-    }
+  .close ::selection {
+    background: var(--white);
+    color: var(--primary);
+  }
+
+  .close-title {
+    max-width: 14ch;
+    font-size: var(--display);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+
+  .close-text {
+    max-width: 36ch;
+    margin-top: 1.25rem;
+    color: var(--on-plum-muted);
+    font-size: var(--h4);
+  }
+
+  .close-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .email {
+    font-size: clamp(1.9rem, 5vw + 0.4rem, 4.75rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.7s var(--ease-out);
+  }
+
+  .email:hover,
+  .email:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .copy {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-s);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .copy.is-ready {
+    display: inline-flex;
+  }
+
+  .copy:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--primary);
+  }
+
+  .close-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 2rem;
+    font-size: var(--h4);
+  }
+
+  .close-links a:hover {
+    text-decoration-thickness: 2px;
   }
 </style>

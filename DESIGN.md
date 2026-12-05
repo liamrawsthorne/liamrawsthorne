@@ -1,0 +1,287 @@
+---
+name: Liam Rawsthorne
+description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, one serif.
+colors:
+  primary: "#800040"
+  plum-deep: "#19000c"
+  plum-mid: "#4d0027"
+  plum-tint: "#e9b3cd"
+  ink: "#111111"
+  white: "#ffffff"
+  muted: "#a6a6a6"
+  muted-on-light: "#6b6b6b"
+  on-plum-muted: "rgb(255 255 255 / 0.75)"
+  line-on-dark: "rgb(255 255 255 / 0.25)"
+  line-on-light: "rgb(17 17 17 / 0.15)"
+  status-green: "#22c55e"
+typography:
+  display:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(2.75rem, 4.6vw + 1.1rem, 5.75rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.015em"
+  index:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(2.25rem, 4vw + 1rem, 5.25rem)"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+  page-title:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(2.6rem, 3.2vw + 1.6rem, 4.5rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+  headline:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(2.1rem, 1.6vw + 1.7rem, 3.25rem)"
+    fontWeight: 400
+    lineHeight: 1.2
+  title:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(1.7rem, 1vw + 1.45rem, 2.4rem)"
+    fontWeight: 400
+    lineHeight: 1.2
+  subtitle:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(1.4rem, 0.5vw + 1.28rem, 1.75rem)"
+    fontWeight: 400
+    lineHeight: 1.3
+  lead:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "clamp(1.2rem, 0.2vw + 1.15rem, 1.35rem)"
+    fontWeight: 400
+    lineHeight: 1.4
+  body:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  ui:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "1.15rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  label:
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  sm: "4px"
+  xl: "11.25px"
+  pill: "999px"
+spacing:
+  gutter: "clamp(1.25rem, 3.9vw, 3.5rem)"
+  space-m: "clamp(1.5rem, 1.2vw + 1.2rem, 2.4rem)"
+  section: "clamp(4rem, 5.89vw + 2.674rem, 8.4375rem)"
+components:
+  button:
+    backgroundColor: "transparent"
+    textColor: "{colors.white}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.xl}"
+    padding: "0.6rem 1.5rem"
+    height: "3rem"
+  button-hover:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+  button-solid:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xl}"
+    padding: "0.6rem 1.5rem"
+    height: "3rem"
+  button-solid-hover:
+    backgroundColor: "{colors.plum-tint}"
+    textColor: "{colors.ink}"
+  button-solid-on-light:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+  button-solid-on-light-hover:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
+  pill-control:
+    backgroundColor: "transparent"
+    textColor: "{colors.white}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0.4rem 1rem"
+  index-row:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    typography: "{typography.index}"
+  index-row-hover:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
+  page-hero:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
+    typography: "{typography.page-title}"
+  input:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui}"
+    rounded: "0"
+    padding: "0.35rem 0 0.6rem"
+---
+
+# Design System: Liam Rawsthorne
+
+## Overview
+
+**Creative North Star: "The Ruled Index"**
+
+The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, one serif set large, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, fills the inner page headers, and owns the whole closing section.
+
+Density is low and the scale is high. There is one typeface at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages switch to a white reading ground beneath a plum header, so the system works in two grounds, ink and paper, with plum as the hinge between them. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
+
+**Key Characteristics:**
+- Instrument Serif at weight 400 for everything, from 1rem labels to a 5.75rem display line.
+- Ink #111 ground with 1px rules; white paper sections on inner pages.
+- Plum arrives as a full-bleed field: row sweep, page header, closing section.
+- Flat surfaces; no cards, no shadows at rest.
+- One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) for everything that travels.
+
+## Colors
+
+A near-black and white world with a single saturated plum and a family of plum shades derived from it.
+
+### Primary
+- **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the page header field, the closing section, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
+- **Plum Shadow** (`plum-mid`): the scrollbar thumb.
+- **Plum Night** (`plum-deep`): the placeholder ground behind case-study media while it loads.
+- **Plum Blush** (`plum-tint`): plum for use on ink, where full plum lacks contrast: the cursor ring, the caret, the solid-button hover on dark ground, and in case studies the quote marks, result figures and the "next project" arrow.
+
+### Neutral
+- **Ink** (`ink`): the page ground, footer, mobile menu, and text on white sections.
+- **White** (`white`): text on ink and plum, the paper ground of the home page's About section (`.light`), focus outlines on dark.
+- **Ash** (`muted`): secondary text on ink (row meta, intro text, footer sign-off and legal line).
+- **Graphite** (`muted-on-light`): secondary text on white (the About section's fact labels, the viewer's loading line).
+- **Plum Veil** (`on-plum-muted`): secondary text on plum (header nav at rest, ledes, back link, row meta while hovered).
+- **Rules** (`line-on-dark`, `line-on-light`): 1px dividers between index rows, facts and sections.
+- **Status Green** (`status-green`): the "open for roles" dot only.
+
+### Named Rules
+**The Field Not Dot Rule.** Plum is applied as an edge-to-edge surface or as a single meaningful mark (quote marks, a result figure, an arrow). It is not scattered as small decorative accents.
+
+**The Blush On Ink Rule.** On the ink ground, plum that must read as a line or as text uses Plum Blush; full Plum on ink is reserved for fills.
+
+**The One Green Rule.** Green appears only as the availability dot. It is not a success colour, link colour or second accent.
+
+## Typography
+
+**Display Font:** Instrument Serif (with Times New Roman, Georgia, serif)
+**Body Font:** Instrument Serif
+**Label Font:** Instrument Serif
+
+**Character:** A condensed, high-contrast editorial serif used for every role. Large sizes carry personality; small sizes stay quiet because weight never changes.
+
+### Hierarchy
+- **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
+- **Index** (400, up to 5.25rem, 1.08): client names in the home project index.
+- **Page title** (400, up to 4.5rem, 1.1): the title inside each plum page header; the project name lands here from the index.
+- **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, mobile menu links.
+- **Title** (400, up to 2.4rem, 1.2): section headings such as "Selected work" and "Education History".
+- **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
+- **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text.
+- **Body** (400, 1.25rem, 1.55): long-form case-study prose, max 34rem.
+- **UI** (400, 1.15rem): navigation, buttons, meta lines, form fields.
+- **Label** (400, 1rem): legal line, copy-email chip, captions, form labels.
+
+### Named Rules
+**The One Face Rule.** Instrument Serif is the only typeface (an owner commitment). No sans, no mono, no system display face.
+
+**The No Bold Rule.** Every role is weight 400 and `font-synthesis` is off. Emphasis comes from size, tone or plum, never weight.
+
+**The Tight At Scale Rule.** Display and index sizes take negative tracking (-0.015em and -0.01em) and line-heights near 1; text at UI size and below keeps default tracking.
+
+## Layout
+
+Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no max-width container on the page itself, so rules and plum fields run edge to edge. Section rhythm comes from `section` (4rem to about 8.4rem) and inside-section rhythm from `space-m`.
+
+The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a plum header (bottom-aligned title, minimum about 18–25rem tall) over a white section; project pages open with a full-screen image hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
+
+Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), 64rem, and 478px (phone-only floating contact bar).
+
+## Elevation & Depth
+
+Flat. Depth comes from ground changes (ink, white, plum) and from layering during motion, not from shadows. The one shadow is on the hover preview image that floats beside the cursor over the project index, where an image genuinely sits above the page. The availability dot carries a pulsing green halo, which is a signal, not elevation.
+
+### Shadow Vocabulary
+- **Peek lift** (`box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.6)`): the floating project preview over the index only.
+
+### Named Rules
+**The Flat Ground Rule.** Sections, rows, cards and buttons sit flat. A shadow is allowed only on something that floats over the page under the pointer.
+
+## Shapes
+
+Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons and the mobile contact bar take a softer 11.25px corner (`xl`). Small utility controls (the mobile Menu button and the copy-email chip) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline or a hovered link underline).
+
+## Components
+
+### Buttons
+Quiet outlines that invert on hover.
+- **Shape:** softly rounded (11.25px), minimum 3rem tall, 0.6rem by 1.5rem padding, 1px border in the current text colour.
+- **Outline (default):** transparent with current-colour text and border. Hover fills white with ink text on dark, or ink with white text on `.light`.
+- **Solid:** white fill with ink text on dark (hover to Plum Blush); ink fill with white text on light (hover to Plum).
+- **Arrow:** an optional thin 1.5px-stroke arrow nudges 0.2rem in its direction on hover over 0.4s.
+- **Focus:** 2px outline, offset 4px, white on dark and plum on light.
+
+### Pill controls
+The mobile Menu button and the copy-email chip: full pill, 1px translucent white border (40–50%), label-size text. Copy chip hovers to a white fill with plum text.
+
+### Project index row (signature)
+- Ruled top and bottom with `line-on-dark`; name at Index size, meta in Ash, a thin arrow at 55% opacity.
+- **Hover / focus:** a plum field wipes in from the left edge to edge across the gutter (clip-path, 0.65s), the name slides right up to 1.75rem, the meta turns Plum Veil, the arrow brightens and steps left. Under reduced motion the plum fades in instead.
+- On a fine pointer a preview follows the cursor (24rem, 4px corners, the only shadow in the system): the project's silent looping preview video, else its cover, else one of five placeholder clips in turn. It builds up with the rising Plum bars on first appearance, and moving to another project swaps it with the same bars (0.7s each, 40ms steps): the old clip above the bars, the new one below. Under reduced motion the swap is instant and the video holds a still frame.
+- Clicking opens the project with the rising bars (see Project hero), and the name travels up with the bars into the project title.
+
+### Page header
+Plum field with a radial fall-off from the top-right corner to plum 45% toward black; white title bottom-aligned, ledes and facts in Plum Veil, facts separated by a 20% white rule. Used on My Work, My Resume and Contact. Arriving from a page without one, it sweeps in from the left (0.7s).
+
+### Project hero (signature)
+- The project's cover runs full width and a full screen tall (34–64rem), with the plum placeholder (`src/assets/placeholder.svg`) until a cover is uploaded. On load the image settles from 1.06 scale over 1.8s.
+- Title (Display size), summary and the bottom bar are laid over the bottom-left, under Plum Night shading: 78% → 70% at 12rem → clear by 20rem at the top for the menu and back link, and 92% → 80% → 52% → clear from the bottom. This keeps every line of text at 4.5:1 or better even on an all-white screenshot.
+- **Bottom bar:** above a 25% white rule, the project's details as label (Plum Veil) over value: Client (when it differs from the name), My role, Industry, Type of work, Year, Timeline, Built with and Website, each left out when empty. At the right end an outline button with a down arrow jumps to what follows: "Read the case study", or "Explore the live site" when there is no write-up yet. On phones the details wrap and the button drops below them.
+- **Rising bars:** opening a project (from the index, a card or "Next:"), five Plum bars rise from the bottom in 50ms steps to cover the page, hold, then carry on off the top to reveal the project (0.9s each, ease-in-out). The project name rides over the bars to its new place. Only navigations into a project page use it; everything else keeps the instant swap.
+
+### Live site viewer
+- On a project page with a website link, the client's live site runs in an Ink panel (11.25px corners) on the white body: first when there is no case study yet, after the write-up when there is one. The heading "Explore the live site" (Headline) and a Graphite lead sit above it.
+- **Toolbar:** Desktop / Phone pill toggle on the left (from 48rem, with JS), the site's address in a faint white pill in the middle with a reload-to-home button, and "Open in a new tab" with an up-right arrow on the right.
+- **Screen:** the site sits on a white page 72svh tall (62svh on phones). Phone narrows it to 390px with 1.5rem corners, the site reflowing as it goes (0.7s); under reduced motion it switches at once.
+- **Click to explore:** until clicked, a clear layer covers the site so scrolling passes on to the page, with a Plum label edged in 40% white ("Click to explore", "Tap to explore" on touch). Clicking hands the pointer and scrolling to the site and hides the cursor ring; moving or tapping anywhere else on the page hands them back.
+- The site can't navigate this page away (no top-navigation in the sandbox). The "Show the live website" setting in Pages CMS turns the viewer off for sites that refuse to be framed.
+
+### Inner pages
+Every page below its header sits on Ink, like the home page: My Work, My Resume, Contact and the body of each project page. The only white ground left is the home page's About section. My Work lists every project with the same index rows and floating preview as the home page (`ProjectIndex.astro`), with the type-of-work filter above when projects differ.
+
+### Inputs / Fields
+- **Style:** underline only (1px current colour), no fill, no radius; labels sit in a 15rem column beside the field from 48rem.
+- **Focus:** the underline thickens to 2px; no outline.
+- **Placeholder:** current colour at 62% opacity.
+
+### Navigation
+Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a Menu pill opens a full-screen ink menu with links at Headline size. On phones a floating translucent ink bar (blurred, 11.25px corners) keeps email and phone in reach.
+
+### Cursor ring (signature)
+A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.
+
+### Closing section
+Full plum field: Display title, Lead text in Plum Veil, the email address set huge with an underline that draws in on hover, and a row of underlined links. Selection inverts to white with plum text inside it.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** set every piece of text in Instrument Serif at weight 400 and build hierarchy from the type scale tokens.
+- **Do** use Plum as a full field (row sweep, page header, closing section) and Plum Blush for plum lines or text on ink.
+- **Do** divide content with 1px rules (`line-on-dark` / `line-on-light`) rather than boxes or cards.
+- **Do** move things with `cubic-bezier(0.16, 1, 0.3, 1)` and give every movement a reduced-motion fallback (fade, or no movement).
+- **Do** keep inner pages on Ink, with secondary text in Ash and rules in `line-on-dark`, so the whole site reads as one dark room.
+
+### Don't:
+- **Don't** introduce a second typeface or a bold weight.
+- **Don't** add shadows to sections, rows, cards or buttons; the only shadow belongs to an image floating under the pointer.
+- **Don't** use green for anything but the availability dot, or add any other accent hue.
+- **Don't** set full Plum text or thin plum lines on the ink ground; use Plum Blush there.
+- **Don't** wrap projects in bordered or filled cards; projects are index rows.

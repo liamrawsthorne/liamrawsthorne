@@ -1,0 +1,413 @@
+---
+// The big list of project names used on the home page and My Work. Hovering
+// a row sweeps it plum, and the project's preview follows the pointer.
+import { Image, getImage } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { metaOf, slugify, transitionName, type PortfolioItem } from '../lib/portfolio';
+import { url } from '../lib/url';
+
+interface Props {
+  projects: PortfolioItem[];
+  // Show the type of work beside each name (only useful when projects differ)
+  categoriesVary: boolean;
+  // Tag rows with their types of work, for the filter on My Work
+  filterable?: boolean;
+}
+
+const { projects, categoriesVary, filterable = false } = Astro.props;
+
+// What appears beside the pointer when a project is hovered: the project's
+// preview video, otherwise its cover image, otherwise one of the placeholder
+// videos in public/videos (taken in turn, so neighbouring projects differ).
+const placeholders = [1, 2, 3, 4, 5].map((n) => ({
+  src: url(`/videos/placeholder-${n}.mp4`),
+  poster: url(`/videos/placeholder-${n}.jpg`),
+}));
+const media = (path: string) => (/^https?:/.test(path) ? path : url(path));
+type Peek = { key: string; video?: { src: string; poster?: string }; image?: NonNullable<PortfolioItem['data']['cover']> };
+const peeks: Peek[] = await Promise.all(
+  projects.map(async ({ data }, i): Promise<Peek> => {
+    const poster = data.cover ? (await getImage({ src: data.cover, width: 800 })).src : undefined;
+    if (data.previewVideo) return { key: `v${i}`, video: { src: media(data.previewVideo), poster } };
+    if (data.cover) return { key: `i${i}`, image: data.cover };
+    const n = i % placeholders.length;
+    return { key: `p${n}`, video: placeholders[n] };
+  }),
+);
+// One video element per clip, even when several projects share a placeholder
+const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.video!])).entries()];
+---
+
+<div class="project-index">
+  <ul class="index">
+    {projects.map((item, i) => (
+      <li data-categories={filterable ? item.data.categories.map(slugify).join(' ') : undefined}>
+        <a class="row" href={url(`/portfolio/${item.id}/`)} data-peek={peeks[i].key}>
+          <span class="row-name" style={`view-transition-name: ${transitionName(item)}`}>{item.data.title}</span>
+          {metaOf(item, categoriesVary) && <span class="row-meta">{metaOf(item, categoriesVary)}</span>}
+          <Arrow class="row-arrow" />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="peek" aria-hidden="true">
+    <div class="peek-frame">
+      {videos.map(([key, video]) => (
+        <video class="peek-media" data-key={key} data-src={video.src} data-poster={video.poster} muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+      ))}
+      {peeks.map((peek) =>
+        peek.image ? <Image class="peek-media" data-key={peek.key} src={peek.image} alt="" widths={[480, 800]} sizes="24rem" /> : null
+      )}
+      <div class="peek-bars"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // On hover, the project's preview video (or cover image) follows the
+  // pointer. Moving to another project swaps it with plum bars that rise up,
+  // cover the old one and reveal the new one, like opening a project. Mouse
+  // and trackpad only; with reduced motion the swap is instant and videos
+  // show a still frame instead of playing.
+  const section = document.querySelector<HTMLElement>('.project-index');
+  const peek = section?.querySelector<HTMLElement>('.peek');
+  const frame = peek?.querySelector<HTMLElement>('.peek-frame');
+  const bars = frame?.querySelector<HTMLElement>('.peek-bars');
+  if (section && peek && frame && bars && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = new Map<string, HTMLElement>();
+    frame.querySelectorAll<HTMLElement>('.peek-media').forEach((el) => items.set(el.dataset.key!, el));
+
+    // Give a video its file the first time it is needed
+    const prepare = (el?: HTMLElement) => {
+      if (!(el instanceof HTMLVideoElement) || el.getAttribute('src')) return;
+      el.poster = el.dataset.poster ?? '';
+      el.preload = calm ? 'metadata' : 'auto';
+      el.src = el.dataset.src!;
+    };
+    const play = (el: HTMLElement | null) => el instanceof HTMLVideoElement && !calm && el.play().catch(() => {});
+    const pause = (el: HTMLElement | null) => el instanceof HTMLVideoElement && el.pause();
+
+    let shown: HTMLElement | null = null; // what the preview is showing
+    let leaving: HTMLElement | null = null; // what the bars are covering
+    let open = false; // true while the preview is on screen (or still fading out)
+    let hideTimer = 0;
+
+    const finishSwap = () => {
+      frame.classList.remove('is-switching');
+      shown?.classList.remove('is-in');
+      if (leaving && leaving !== shown) {
+        leaving.classList.remove('is-out');
+        pause(leaving);
+      }
+      leaving = null;
+    };
+    bars.addEventListener('animationend', (e) => {
+      if (e.animationName === 'bar-5') finishSwap();
+    });
+
+    const show = (next: HTMLElement) => {
+      if (next === shown && open) return;
+      if (leaving) finishSwap(); // a swap was still running: settle it first
+      const previous = open ? shown : null; // on first appearance the bars build up from nothing
+      prepare(next);
+      play(next);
+      next.classList.add('is-active');
+      if (previous && previous !== next) {
+        previous.classList.remove('is-active');
+        if (calm) pause(previous);
+        else previous.classList.add('is-out');
+      } else if (shown && shown !== next) {
+        shown.classList.remove('is-active');
+        pause(shown);
+      }
+      shown = next;
+      if (calm) return;
+      leaving = previous;
+      next.classList.add('is-in');
+      frame.classList.remove('is-switching');
+      void frame.offsetWidth; // restart the bars from the bottom
+      frame.classList.add('is-switching');
+    };
+
+    let mx = 0, my = 0, x = 0, y = 0, running = false;
+    const move = () => {
+      x += (mx - x) * (calm ? 1 : 0.18);
+      y += (my - y) * (calm ? 1 : 0.18);
+      peek.style.transform = `translate(${x}px, ${y}px)`;
+      if (running) requestAnimationFrame(move);
+    };
+
+    // Once the page has loaded and the browser is idle, fetch the still frames
+    // and the first video, so the preview is ready when the pointer arrives.
+    // Skipped for visitors who have asked to save data.
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!saveData) {
+      const warm = () => {
+        frame.querySelectorAll<HTMLVideoElement>('video').forEach((v) => (v.poster = v.dataset.poster ?? ''));
+        const firstKey = section.querySelector<HTMLElement>('.row')?.dataset.peek;
+        prepare(firstKey ? items.get(firstKey) : undefined);
+      };
+      const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500));
+      if (document.readyState === 'complete') whenIdle();
+      else window.addEventListener('load', whenIdle, { once: true });
+    }
+
+    section.querySelectorAll<HTMLAnchorElement>('.row').forEach((link) => {
+      link.addEventListener('pointerenter', (e) => {
+        const next = items.get(link.dataset.peek ?? '');
+        if (!next) return;
+        clearTimeout(hideTimer);
+        if (!running) {
+          x = mx = e.clientX;
+          y = my = e.clientY;
+          running = true;
+          requestAnimationFrame(move);
+        }
+        show(next);
+        open = true;
+        peek.classList.add('is-visible');
+      });
+      link.addEventListener('pointerleave', () => {
+        peek.classList.remove('is-visible');
+        // Once it has faded out, the next hover builds it up from nothing again
+        hideTimer = window.setTimeout(() => {
+          open = false;
+          finishSwap();
+          pause(shown);
+        }, 250);
+      });
+    });
+    section.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+    section.addEventListener('pointerleave', () => {
+      running = false;
+    });
+  }
+</script>
+
+<style>
+  .index {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line-on-dark);
+  }
+
+  .index li {
+    border-top: 1px solid var(--line-on-dark);
+  }
+
+  .row {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.15rem 1.5rem;
+    padding-block: clamp(0.85rem, 1.3vw, 1.25rem);
+    text-decoration: none;
+  }
+
+  /* Plum sweeps across the row, edge to edge, on hover */
+  .row::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px calc(var(--gutter) * -1);
+    background: var(--primary);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.65s var(--ease-out);
+  }
+
+  .row:hover::before,
+  .row:focus-visible::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .row-name {
+    width: fit-content;
+    max-width: 100%;
+    font-size: var(--index);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    transition: translate 0.65s var(--ease-out);
+  }
+
+  .row-meta {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: var(--text-m);
+    transition: color 0.3s ease;
+  }
+
+  .row :global(.row-arrow) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(1.75rem, 2.6vw, 2.5rem);
+    height: auto;
+    opacity: 0.55;
+    transition: translate 0.65s var(--ease-out), opacity 0.3s ease;
+  }
+
+  .row:is(:hover, :focus-visible) .row-name {
+    translate: clamp(0.5rem, 1.6vw, 1.75rem) 0;
+  }
+
+  .row:is(:hover, :focus-visible) .row-meta {
+    color: var(--on-plum-muted);
+  }
+
+  .row:is(:hover, :focus-visible) :global(.row-arrow) {
+    opacity: 1;
+    translate: -0.4rem 0;
+  }
+
+  @media (min-width: 48rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 2rem;
+    }
+
+    .row-meta {
+      grid-column: 2;
+      text-align: right;
+    }
+
+    .row :global(.row-arrow) {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row::before {
+      clip-path: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .row:is(:hover, :focus-visible)::before {
+      opacity: 1;
+    }
+
+    .row-name,
+    .row :global(.row-arrow) {
+      transition: none;
+    }
+
+    .row:is(:hover, :focus-visible) .row-name,
+    .row:is(:hover, :focus-visible) :global(.row-arrow) {
+      translate: none;
+    }
+  }
+
+  .peek {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-peek);
+    width: 24rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Appears at once (the bars build it up); fades when the pointer leaves */
+  .peek.is-visible {
+    opacity: 1;
+    transition: none;
+  }
+
+  .peek-frame {
+    position: relative;
+    aspect-ratio: 1000 / 669;
+    overflow: hidden;
+    border-radius: var(--radius);
+    translate: 3rem -50%;
+    /* Follows what is painted, so the shadow rises with the bars */
+    filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.45));
+  }
+
+  .peek-frame :global(.peek-media) {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--plum-deep);
+  }
+
+  .peek-frame :global(.peek-media.is-active),
+  .peek-frame :global(.peek-media.is-out) {
+    display: block;
+  }
+
+  .peek-bars {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: var(--primary);
+  }
+
+  /*
+    Swapping videos: the same rising plum bars as opening a project
+    (bar-1 to bar-5 in global.css), a little quicker. Each bar's progress
+    runs 0 → 0.5 (covering its column) → 1 (gone). The old video shows above
+    each bar, the new one below it, and the plum between is the bar.
+  */
+  .is-switching .peek-bars {
+    display: block;
+  }
+
+  .is-switching .peek-bars,
+  .is-switching :global(.is-in),
+  .is-switching :global(.is-out) {
+    animation-name: bar-1, bar-2, bar-3, bar-4, bar-5;
+    animation-duration: 0.7s;
+    animation-delay: 0s, 0.04s, 0.08s, 0.12s, 0.16s;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    animation-fill-mode: both;
+    mask-position: 0% 0, 25% 0, 50% 0, 75% 0, 100% 0;
+    mask-size: calc(20% + 1px) 100%;
+    mask-repeat: no-repeat;
+  }
+
+  .is-switching :global(.is-out) {
+    z-index: 1;
+    mask-image:
+      linear-gradient(#000 calc((1 - 2 * var(--bar-1)) * 100%), transparent 0),
+      linear-gradient(#000 calc((1 - 2 * var(--bar-2)) * 100%), transparent 0),
+      linear-gradient(#000 calc((1 - 2 * var(--bar-3)) * 100%), transparent 0),
+      linear-gradient(#000 calc((1 - 2 * var(--bar-4)) * 100%), transparent 0),
+      linear-gradient(#000 calc((1 - 2 * var(--bar-5)) * 100%), transparent 0);
+  }
+
+  .is-switching .peek-bars {
+    z-index: 2;
+    mask-image:
+      linear-gradient(transparent calc((1 - 2 * var(--bar-1)) * 100%), #000 0 calc((2 - 2 * var(--bar-1)) * 100%), transparent 0),
+      linear-gradient(transparent calc((1 - 2 * var(--bar-2)) * 100%), #000 0 calc((2 - 2 * var(--bar-2)) * 100%), transparent 0),
+      linear-gradient(transparent calc((1 - 2 * var(--bar-3)) * 100%), #000 0 calc((2 - 2 * var(--bar-3)) * 100%), transparent 0),
+      linear-gradient(transparent calc((1 - 2 * var(--bar-4)) * 100%), #000 0 calc((2 - 2 * var(--bar-4)) * 100%), transparent 0),
+      linear-gradient(transparent calc((1 - 2 * var(--bar-5)) * 100%), #000 0 calc((2 - 2 * var(--bar-5)) * 100%), transparent 0);
+  }
+
+  .is-switching :global(.is-in) {
+    z-index: 3;
+    mask-image:
+      linear-gradient(transparent calc((2 - 2 * var(--bar-1)) * 100%), #000 0),
+      linear-gradient(transparent calc((2 - 2 * var(--bar-2)) * 100%), #000 0),
+      linear-gradient(transparent calc((2 - 2 * var(--bar-3)) * 100%), #000 0),
+      linear-gradient(transparent calc((2 - 2 * var(--bar-4)) * 100%), #000 0),
+      linear-gradient(transparent calc((2 - 2 * var(--bar-5)) * 100%), #000 0);
+  }
+</style>

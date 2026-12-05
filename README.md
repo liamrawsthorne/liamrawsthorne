@@ -10,7 +10,23 @@ The page addresses are the same as on the WordPress site (`/my-work/`, `/my-resu
 
 ## What's carried over, and what's fixed
 
-The design is the same: Instrument Serif, the dark home page with white rules, the plum headers on inner pages, the ring cursor, the green "Open For Roles" dot, the category that slides in when you hover a client, the email domain that lights up as you scroll, and the scrolling name in the footer. It no longer needs WordPress, Bricks, GSAP or jQuery, and pages load with almost no JavaScript.
+The look carries over from the WordPress site: Instrument Serif, the dark home page with white rules, plum, the ring cursor and the green "open to roles" dot. It no longer needs WordPress, Bricks, GSAP or jQuery, and pages load with almost no JavaScript.
+
+## The December 2026 redesign
+
+The site positions you as a product and web designer and is aimed at hiring managers for those roles, so the work comes first:
+
+- **Home page:** a headline that says what you do and what role you want, then every project as a large list that starts on the first screen. Hovering a project sweeps it plum and plays a short video of it beside the pointer (a placeholder clip until you add your own; see "Adding a preview video"). Below that, a short "about" section with your current job and degree, then a plum closing section with your email, a Copy button, your phone number and links to the contact form and resume. Work and education history now live on the My Resume page.
+- **Page transitions:** in Chrome, Edge and Safari, opening a project sends plum bars rising up the screen to reveal it, while the project's name travels into its title. Other browsers, and anyone who has asked their device for reduced motion, load the page normally.
+- **Project pages:** open with the project's cover image across the whole screen, with its name, summary and details over the bottom. Until you upload a cover, a plum placeholder fills in.
+- **Live websites:** when a project has a website link, its page shows the real site in a viewer, so visitors can scroll and click around it without leaving. Desktop and Phone buttons switch the size, so the mobile version can be seen on a laptop. See "Showing the live website".
+- **Black inner pages:** My Work, My Resume, Contact and the project pages all sit on the same black as the home page. My Work uses the home page's big project list, with the same plum sweep and hover video.
+- **Project details:** along the bottom of each project's hero: client, your role, industry, type of work, year, timeline, what it was built with and the website, each shown only when filled in. A button beside them jumps down to the case study or the live site. Projects without a case study say so, with a button to email you about that project.
+- **Footer:** your name, the menu and your contact details, in place of the scrolling name.
+- **Link previews:** sharing the site on LinkedIn, Slack or by message shows a preview image (`public/og.png`), and search engines get structured details about you.
+- **Cursor ring:** easier to see on dark backgrounds, and it swells over anything clickable.
+
+`PRODUCT.md` records who the site is for and the principles behind these choices.
 
 Fixed along the way:
 
@@ -59,12 +75,18 @@ Open http://localhost:4321.
 2. Install the Pages CMS GitHub App and give it access to this repository.
 3. Open the repository. You'll see:
    - **Portfolio**: one entry per project
-   - **Site details**: headline, job title, "Open For Roles", contact details, work and education history, CV, form key
+   - **Site details**: homepage headline and introduction, the "about me" section, the closing contact section, job title, the "open to roles" status, contact details, work and education history, CV, form key
 4. Edit and save. The site updates about a minute later.
 
 ### Adding a screenshot and case study
 
-Open a project, upload an image to **Cover image**, describe it in **Cover image description**, and save. It replaces the placeholder on My Work, on the project page, and in the image that follows the cursor over the client list on the home page.
+Open a project, upload an image to **Cover image**, describe it in **Cover image description**, and save. It fills the top of the project page, and follows the cursor over the project list on the home page and My Work when the project has no preview video.
+
+For the project page, use a landscape image at least 2400 pixels wide. The name and details sit over the bottom-left, under a dark shade that keeps them readable even on a white screenshot, so keep the important part of the image in the upper and right-hand areas.
+
+Fill in **My role** too (for example "UX research, design and build"). Hiring managers look for it first: it shows at the top of the project page and beside the project on the home page.
+
+**Industry**, **Year**, **Timeline** and **Built with** fill in the rest of the details at the bottom of the project's hero; any left empty are simply not shown. Industry, Built with and the website link are already filled in where the client's live site confirmed them. Year, Timeline and My role are yours to add.
 
 Then build the case study from sections, in any order:
 
@@ -77,11 +99,41 @@ Then build the case study from sections, in any order:
 | Results | Outcomes as big numbers, such as "40%" and "more enquiries". |
 | Video   | A YouTube or Vimeo link, or a link to an .mp4 file. |
 
-A project with no sections shows "The full case study for this project is coming soon." Kennedy Smith already has its text from the old site. The other ten had placeholder text on the old site, so they start empty.
+A project with no sections shows "Case study coming soon" and a button to email you about it. Kennedy Smith already has its text from the old site. The other ten had placeholder text on the old site, so they start empty.
+
+For design roles, a case study that covers the problem, your role, your process and what changed will do more than anything else on the site. Even three short Text sections ("The problem", "What I did", "The outcome") are a big step up.
+
+### Adding a preview video
+
+On the home page, hovering a project plays a short video beside the pointer. Moving to another project swaps it with the same rising plum bars as opening a project.
+
+Until you add your own, the projects take turns with five placeholder clips, so neighbouring projects always differ. They are in `public/videos/` (`placeholder-1.mp4` to `placeholder-5.mp4`, each with a still frame `.jpg`). All five are from Mixkit, under the Mixkit Stock Video Free License (free for commercial use, no credit needed):
+
+1. [Hand of a man browsing the internet on a tablet](https://mixkit.co/free-stock-video/hand-of-a-man-browsing-the-internet-on-a-tablet-41204/)
+2. [HTML code on a dark background](https://mixkit.co/free-stock-video/html-code-on-a-dark-background-45378/)
+3. [Design team review prototype in modern minimalist office](https://mixkit.co/free-stock-video/design-team-review-prototype-in-modern-minimalist-office-13325/)
+4. [Woman browsing a fashion website, back view](https://mixkit.co/free-stock-video/woman-browsing-a-fashion-website-back-view-6070/)
+5. [Creative man works on web design in modern office](https://mixkit.co/free-stock-video/creative-man-works-on-web-design-in-modern-office-13229/)
+
+To add your own, open the project in Pages CMS and upload a clip to **Preview video**. A screen recording of the site being scrolled and clicked works well:
+
+- 5 to 15 seconds, landscape, no sound (it plays muted and loops).
+- MP4, ideally under 3 MB. Around 800 pixels wide is plenty, since it shows at about 380 pixels.
+- On a Mac, record with QuickTime Player (File → New Screen Recording), trim with Edit → Trim, then shrink it with File → Export As → 1080p, or a free app such as HandBrake.
+
+The project's cover image, if it has one, is shown while the video loads. With no preview video, the cover image is shown instead; with neither, the placeholder video plays. People who have asked their device for reduced motion see a still frame instead of the moving video.
+
+### Showing the live website
+
+Fill in **Link to the live website** and the project page shows the site itself, under the heading "Explore the live site". Visitors click once to start using it; until then, scrolling moves the page past it as normal. The site can't send visitors away from yours, and there's always an "Open in a new tab" link.
+
+- National Pest Control Network links to its staging address for now. Change it to the real address when the site launches.
+- A few sites refuse to be shown inside another site, and some change after you've handed them over. If the viewer comes up blank or the site no longer shows your work, untick **Show the live website on the project page**. The website link stays in the project's details.
+- The site in the viewer is the real thing: forms on it really send.
 
 **Type of work:** every project is set to Website Design for now. Change each one in Pages CMS. When more than one type is in use, filter buttons appear on the My Work page. To add a new type, edit the list under `categories` in `.pages.yml`.
 
-**Other settings:** **Show in the homepage client list** controls the big list of names, **Order** sets the sequence, and **Draft** hides a project.
+**Other settings:** **Show in the homepage client list** controls the big list of names, **Order** sets the sequence, and **Draft** hides a project. Set a **Year** and it appears beside the project.
 
 ## 4. Turn on the contact form (free)
 
@@ -103,11 +155,16 @@ Run `npm run check` before pushing to catch mistakes.
 
 ## Changing the design
 
-- **Colours, fonts and spacing:** the top of `src/styles/global.css`.
+- **Colours, fonts, spacing and page transitions:** the top and bottom of `src/styles/global.css`.
 - **Home page:** `src/pages/index.astro`.
 - **Header and menu:** `src/components/Header.astro`.
-- **Footer marquee:** `src/components/Footer.astro`.
-- **Ring cursor and mobile contact bar:** `src/layouts/Base.astro`.
+- **Footer:** `src/components/Footer.astro`.
+- **Project list (home page and My Work):** `src/components/ProjectIndex.astro`.
+- **Project page hero (full-screen image with details over it):** `src/components/ProjectHero.astro`. The placeholder image is `src/assets/placeholder.svg`.
+- **Live site viewer on project pages:** `src/components/LiveSite.astro`.
+- **Rising bars transition:** the end of `src/styles/global.css`; the speed is set by `animation-duration` and `animation-delay` there.
+- **Ring cursor, mobile contact bar and link previews:** `src/layouts/Base.astro`.
+- **Link preview image:** `public/og.png` (1200 × 630). It shows your name, "Product and web designer who also builds" and your MSc, so update it if those change.
 
 ## Commands
 

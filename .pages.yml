@@ -15,6 +15,12 @@ media:
     output: /files
     rename: safe
     extensions: [pdf]
+  - name: videos
+    label: Videos
+    input: public/videos
+    output: /videos
+    rename: safe
+    extensions: [mp4, webm]
 
 content:
   - name: portfolio
@@ -50,9 +56,25 @@ content:
       - name: client
         label: Client
         type: string
+      - name: role
+        label: My role
+        type: string
+        description: What you did on the project, for example "UX research, design and build". Shown at the top of the project page.
       - name: year
         label: Year
         type: number
+      - name: industry
+        label: Industry
+        type: string
+        description: The client's line of business, for example "Estate agency". Shown at the top of the project page.
+      - name: timeline
+        label: Timeline
+        type: string
+        description: How long the project took, for example "8 weeks". Shown at the top of the project page.
+      - name: tools
+        label: Built with
+        type: string
+        description: The tools and platforms you used, separated by commas, for example "Figma, WordPress, Bricks". Shown at the top of the project page.
       - name: cover
         label: Cover image
         type: image
@@ -63,9 +85,21 @@ content:
         label: Cover image description
         type: string
         description: Describe what the image shows, for people using screen readers.
+      - name: previewVideo
+        label: Preview video
+        type: file
+        description: A short silent clip of the site in use (5–15 seconds, MP4, landscape, ideally under 3 MB). Plays beside the pointer when the project is hovered on the home page. Leave empty to show the cover image there instead, or a placeholder video if there is no cover yet.
+        options:
+          media: videos
       - name: liveUrl
         label: Link to the live website
         type: string
+        description: For example "kellyresidential.co.uk". The site is shown on the project page, so visitors can scroll and click around it without leaving yours.
+      - name: showLive
+        label: Show the live website on the project page
+        type: boolean
+        default: true
+        description: Turn this off if the site doesn't appear there (a few sites refuse to be shown inside another one), or if it has changed since you worked on it.
       - name: featured
         label: Show in the homepage client list
         type: boolean
@@ -209,7 +243,11 @@ content:
       - name: headline
         label: Homepage headline
         type: string
-        description: The big line in the middle of the homepage.
+        description: The big line at the top of the homepage.
+      - name: intro
+        label: Homepage introduction
+        type: text
+        description: One or two sentences beside the headline.
       - name: tagline
         label: Tagline
         type: string
@@ -230,6 +268,25 @@ content:
       - name: statusText
         label: Text beside the dot
         type: string
+      - name: aboutHeading
+        label: About heading
+        type: string
+        description: The heading of the "about me" section on the homepage.
+      - name: about
+        label: About me
+        type: rich-text
+        description: A couple of short paragraphs on the homepage, beside your current job and degree.
+        options:
+          format: markdown
+          media: false
+      - name: contactHeading
+        label: Contact heading
+        type: string
+        description: The big line in the plum section at the bottom of the homepage.
+      - name: contactText
+        label: Contact text
+        type: string
+        description: A short line under the contact heading.
       - name: email
         label: Email address
         type: string
@@ -282,14 +339,11 @@ content:
           - name: dates
             label: Dates
             type: string
-      - name: footerText
-        label: Scrolling footer text
-        type: string
       - name: links
         label: Social links
         type: object
         list: true
-        description: Shown on the Contact page, for example LinkedIn.
+        description: Shown on the Contact page and in the footer, for example LinkedIn.
         fields:
           - name: label
             label: Name

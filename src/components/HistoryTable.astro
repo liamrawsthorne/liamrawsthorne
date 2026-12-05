@@ -36,7 +36,7 @@ const { rows, label } = Astro.props;
     display: grid;
     gap: 0.15rem;
     padding-bottom: var(--space-m);
-    border-bottom: 1px solid currentColor;
+    border-bottom: 1px solid var(--line-on-dark);
     font-size: var(--h4);
     line-height: 1.4;
   }
@@ -44,11 +44,6 @@ const { rows, label } = Astro.props;
   .b,
   .c {
     color: var(--muted);
-  }
-
-  :global(.light) .b,
-  :global(.light) .c {
-    color: var(--muted-on-light);
   }
 
   @media (min-width: 40rem) {

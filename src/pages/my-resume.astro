@@ -4,27 +4,23 @@ import PageHero from '../components/PageHero.astro';
 import HistoryTable from '../components/HistoryTable.astro';
 import { site } from '../lib/site';
 import { url } from '../lib/url';
-
-const cvHref = site.cvFile ? (site.cvFile.startsWith('/') ? url(site.cvFile) : site.cvFile) : '';
 ---
 
 <Base title="My Resume" page="resume" description={`${site.name}: work history and education.`}>
-  <PageHero title="My Resume" />
+  <PageHero title="My Resume">
+    {site.resumeIntro && <p class="lede">{site.resumeIntro}</p>}
+    <div class="actions">
+      {site.cvHref && (
+        <a class="button button-solid" href={site.cvHref} download>
+          Download my CV (PDF)
+        </a>
+      )}
+      <a class="button" href={url('/contact/')}>Get in touch</a>
+    </div>
+  </PageHero>
 
-  <section class="light resume">
+  <section class="resume">
     <div class="container">
-      <div class="intro">
-        {site.resumeIntro && <p class="lede">{site.resumeIntro}</p>}
-        <div class="actions">
-          {cvHref && (
-            <a class="button" href={cvHref} download>
-              Download my CV (PDF)
-            </a>
-          )}
-          <a class="button" href={url('/contact/')}>Get in touch</a>
-        </div>
-      </div>
-
       <h2 class="heading">Work History</h2>
       <HistoryTable label="Work history" rows={site.experience.map((j) => ({ a: j.role, b: j.org, c: j.dates }))} />
 
@@ -38,26 +34,22 @@ const cvHref = site.cvFile ? (site.cvFile.startsWith('/') ? url(site.cvFile) : s
 </Base>
 
 <style>
-  .resume {
-    padding-block: var(--section-space);
-  }
-
-  .intro {
-    display: grid;
-    gap: 2rem;
-    margin-bottom: var(--section-space);
-  }
-
   .lede {
-    max-width: 32ch;
-    font-size: var(--h1);
-    line-height: 1.25;
+    max-width: 38ch;
+    color: var(--on-plum-muted);
+    font-size: var(--h3);
+    line-height: 1.3;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .resume {
+    padding-block: var(--section-space);
   }
 
   .heading {

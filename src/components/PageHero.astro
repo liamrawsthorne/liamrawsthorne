@@ -1,15 +1,25 @@
 ---
 // The plum header used on every page except Home.
+// Anything placed inside <PageHero>…</PageHero> appears under the title;
+// slot="before" puts something above it, such as a back link.
 interface Props {
   title: string;
+  // Lets a project's name glide in from the list it was opened from
+  transitionName?: string;
 }
 
-const { title } = Astro.props;
+const { title, transitionName } = Astro.props;
 ---
 
 <section class="page-hero">
-  <div class="container">
-    <h1>{title}</h1>
+  <div class="container inner">
+    <slot name="before" />
+    <h1 style={transitionName ? `view-transition-name: ${transitionName}` : undefined}>{title}</h1>
+    {Astro.slots.has('default') && (
+      <div class="details">
+        <slot />
+      </div>
+    )}
   </div>
 </section>
 
@@ -17,15 +27,34 @@ const { title } = Astro.props;
   .page-hero {
     display: flex;
     align-items: flex-end;
-    min-height: clamp(20rem, 31.3vw, 28.2rem);
-    padding-top: 7rem;
+    min-height: clamp(18rem, 27vw, 25rem);
+    padding-top: 7.5rem;
     padding-bottom: clamp(2.5rem, 4.6vw, 4.1rem);
-    background: radial-gradient(farthest-side at 100% 0%, var(--plum), var(--plum-deep) 100%), var(--ink);
+    background: radial-gradient(farthest-side at 100% 0%, var(--primary), color-mix(in srgb, var(--primary), #000 45%) 100%), var(--primary);
+    /* Sweeps in from the left when you arrive from a page without one (see global.css) */
+    view-transition-name: page-hero;
     color: var(--white);
   }
 
+  .inner {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  /* Fades in after the title has landed, so a travelling title never crosses it */
+  .details {
+    justify-self: stretch;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    view-transition-name: hero-details;
+  }
+
   h1 {
-    font-size: calc(var(--h1) * 1.25);
-    line-height: 1.25;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(2.6rem, 3.2vw + 1.6rem, 4.5rem);
+    line-height: 1.1;
   }
 </style>

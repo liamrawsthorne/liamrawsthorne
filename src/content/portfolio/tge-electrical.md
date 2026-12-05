@@ -5,7 +5,7 @@ categories:
 cover:
 coverAlt:
 featured: true
-order: 4
+order: 8
 draft: false
 sections: []
 ---

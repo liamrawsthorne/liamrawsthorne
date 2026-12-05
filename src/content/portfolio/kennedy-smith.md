@@ -1,13 +1,16 @@
 ---
 title: "Kennedy Smith"
-summary: "A modern, user-friendly website for a UK law firm, built to reflect its reputation for expert legal services."
+summary: "A website for a Scottish manufacturer of solid board carton packaging."
 client: Kennedy Smith
+industry: Carton packaging
+tools: WordPress, Bricks, Automatic.css
 categories:
   - Website Design
 cover:
 coverAlt:
+liveUrl: https://www.kennedysmith.co.uk
 featured: true
-order: 6
+order: 10
 draft: false
 sections:
   - type: text

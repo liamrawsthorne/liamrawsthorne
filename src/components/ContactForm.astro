@@ -50,7 +50,7 @@ const fields = [
   </div>
 
   <div class="actions">
-    <button class="button" type="submit">Send message</button>
+    <button class="button button-solid" type="submit">Send message</button>
     <p class="status" role="status" aria-live="polite"></p>
   </div>
 </form>
@@ -133,10 +133,11 @@ const fields = [
     min-height: 3.5rem;
   }
 
+  /* 0.62 keeps placeholders at 4.5:1 contrast or better */
   input::placeholder,
   textarea::placeholder {
     color: currentColor;
-    opacity: 0.4;
+    opacity: 0.62;
   }
 
   input:focus-visible,
@@ -161,15 +162,16 @@ const fields = [
   @media (min-width: 48rem) {
     .field {
       grid-template-columns: 15rem 1fr;
-      align-items: end;
+      align-items: baseline;
     }
 
     .field:has(textarea) {
       align-items: start;
     }
 
+    /* Lines the button up with the fields: the label column plus the field gap */
     .actions {
-      padding-left: 15rem;
+      padding-left: calc(15rem + 0.35rem);
     }
   }
 </style>

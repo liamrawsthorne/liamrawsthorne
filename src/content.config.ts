@@ -80,11 +80,24 @@ const portfolioSchema = ({ image }: SchemaContext) => {
     summary: optionalText(),
     categories: z.preprocess(blank, z.array(z.string()).default([])),
     client: optionalText(),
+    // What Liam did on the project, e.g. "UX research, design and build"
+    role: optionalText(),
     year: z.preprocess(blank, z.coerce.number().int().optional()),
+    // The client's line of business, e.g. "Estate agency"
+    industry: optionalText(),
+    // How long the project took, e.g. "8 weeks"
+    timeline: optionalText(),
+    // The tools and platforms used, e.g. "Figma, WordPress, Bricks"
+    tools: optionalText(),
     // Leave empty to use the placeholder until you have a screenshot
     cover: optionalImg(),
     coverAlt: optionalText(),
+    // A short silent clip, e.g. "/videos/naba.mp4". Plays beside the pointer
+    // when the project is hovered on the home page.
+    previewVideo: optionalText(),
     liveUrl: optionalUrl(),
+    // Show the live website inside the project page, so visitors can try it there
+    showLive: z.preprocess(blank, z.boolean().default(true)),
     // Shown in the client list on the homepage
     featured: z.preprocess(blank, z.boolean().default(true)),
     // Lower numbers appear first

@@ -1,12 +1,17 @@
 {
   "name": "Liam Rawsthorne",
-  "headline": "I’m Liam. I design digital experiences.",
-  "tagline": "Digital experiences that solve real problems",
-  "description": "Liam Rawsthorne is a web designer and developer creating digital experiences that solve real problems.",
+  "headline": "I’m Liam, a product and web designer who codes, looking for my next role.",
+  "intro": "Product and web designer with an MSc in User Experience Design. Since 2021 I’ve designed and built websites for clients at Soapbox Digital Media.",
+  "tagline": "Product & Web Designer",
+  "description": "Liam Rawsthorne is a product and web designer who also codes, with an MSc in User Experience Design. Open to product and web design roles.",
   "role": "Web Designer & Developer",
   "company": "Soapbox Digital Media",
   "openForRoles": true,
-  "statusText": "Open For Roles",
+  "statusText": "Open to product and web design roles",
+  "aboutHeading": "A designer who builds",
+  "about": "I studied web design and development before taking an MSc in User Experience Design at Edinburgh Napier University. At Soapbox Digital Media I take client websites from design through to development, so I know how a design will behave in the browser before it gets there.\n\nI’m now looking for a product or web design role where research and testing shape the work.",
+  "contactHeading": "Hiring a product or web designer?",
+  "contactText": "I’d like to hear about it. Email or call me, or send a message.",
   "email": "hello@liamrawsthorne.com",
   "phone": "07562 801717",
   "formAccessKey": "",
@@ -22,6 +27,5 @@
     { "qualification": "BSc Web Design and Development", "institution": "Edinburgh Napier University", "dates": "September 2014 – July 2017" },
     { "qualification": "HND Web Design and Development", "institution": "Edinburgh College", "dates": "August 2012 – July 2014" }
   ],
-  "footerText": "liamrawsthorne",
   "links": []
 }

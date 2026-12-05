@@ -12,15 +12,31 @@ interface Props {
   title?: string;
   description?: string;
   page?: 'home' | 'work' | 'resume' | 'contact' | null;
+  // 'bars': arriving on this page, plum bars rise up and reveal it (project pages)
+  transition?: 'bars';
 }
 
-const { title, description = site.description, page = null } = Astro.props;
+const { title, description = site.description, page = null, transition } = Astro.props;
 const pageTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(url('/og.png'), Astro.site);
+
+// Tells search engines who the site is about
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(url('/'), Astro.site).href,
+  jobTitle: site.role || undefined,
+  worksFor: site.company ? { '@type': 'Organization', name: site.company } : undefined,
+  alumniOf: [...new Set(site.education.map((e) => e.institution))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  email: site.email ? `mailto:${site.email}` : undefined,
+  sameAs: site.links.map((l) => l.href),
+};
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-transition={transition}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,10 +47,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#111111" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
@@ -47,7 +69,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
 
-    <!-- Quick contact bar, shown on small phones as on the original -->
+    <!-- Quick contact bar, shown on small phones -->
     <div class="floating-cta">
       <a class="cta-email" href={`mailto:${site.email}`}>
         <span>{site.email}</span>
@@ -62,8 +84,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
 
     <script>
-      // A ring that trails the pointer, as on the original site.
-      // Only for mouse and trackpad users; it never hides the real cursor.
+      // A ring that trails the pointer. Only for mouse and trackpad users;
+      // it never hides the real cursor. It swells over anything clickable.
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const ring = document.createElement('div');
         ring.className = 'cursor-ring';
@@ -72,7 +94,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const speed = calm ? 1 : 0.15;
-        let mx = 0, my = 0, x = 0, y = 0, started = false;
+        const clickable = 'a, button, input, textarea, select, label, summary';
+        let mx = 0, my = 0, x = 0, y = 0, started = false, inFrame = false;
 
         document.addEventListener('pointermove', (e) => {
           mx = e.clientX;
@@ -83,7 +106,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             y = my;
             ring.classList.add('is-visible');
             requestAnimationFrame(tick);
+          } else if (inFrame) {
+            // Back from an embedded site: reappear at the pointer, not where it went in
+            inFrame = false;
+            x = mx;
+            y = my;
+            ring.classList.add('is-visible');
           }
+        });
+        document.addEventListener('pointerover', (e) => {
+          const target = e.target instanceof Element ? e.target : null;
+          // Inside an embedded site (a project's live preview) this page can't
+          // follow the pointer, so hide the ring rather than leave it stuck at the edge
+          if (target instanceof HTMLIFrameElement) {
+            inFrame = true;
+            ring.classList.remove('is-visible');
+            return;
+          }
+          ring.classList.toggle('is-over-link', Boolean(target?.closest(clickable)));
+          ring.classList.toggle('is-on-light', Boolean(target?.closest('.light')));
+        });
+        // Sent when something hands the pointer to an embedded site (see LiveSite.astro)
+        document.addEventListener('ring:away', () => {
+          inFrame = true;
+          ring.classList.remove('is-visible');
         });
         document.addEventListener('pointerleave', () => ring.classList.remove('is-visible'));
         document.addEventListener('pointerenter', () => started && ring.classList.add('is-visible'));
@@ -91,29 +137,82 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         function tick() {
           x += (mx - x) * speed;
           y += (my - y) * speed;
-          ring.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+          // Moved with `translate`, so the swell over links (`scale`) only changes its size
+          ring.style.translate = `${x}px ${y}px`;
           requestAnimationFrame(tick);
         }
       }
+
+      // Just before leaving the page, decide what moves on its own during the
+      // transition. Only the project being opened travels: other project names
+      // (list rows, "Next:") sit it out, so a second name never slides across
+      // the screen. When opening a project, everything else on this page
+      // (including the plum page header) is left for the rising bars to cover.
+      type SwapEvent = Event & { viewTransition?: unknown; activation?: { entry?: { url: string } } | null };
+      window.addEventListener('pageswap', (event) => {
+        const { viewTransition, activation } = event as SwapEvent;
+        if (!viewTransition || !activation?.entry) return;
+        const to = new URL(activation.entry.url).pathname;
+        const toProject = to.includes('/portfolio/');
+        document.querySelectorAll<HTMLElement>('main *').forEach((el) => {
+          const name = getComputedStyle(el).viewTransitionName;
+          if (name === 'none') return;
+          const link = el.closest('a');
+          const opensDestination = link ? new URL(link.href).pathname === to : false;
+          const keep = name.startsWith('project-') ? (link ? opensDestination : !toProject) : !toProject;
+          if (!keep) {
+            el.dataset.vt = el.style.viewTransitionName;
+            el.style.viewTransitionName = 'none';
+          }
+        });
+      });
+      // Put them back if this page is restored with the Back button
+      window.addEventListener('pageshow', () => {
+        document.querySelectorAll<HTMLElement>('[data-vt]').forEach((el) => {
+          el.style.viewTransitionName = el.dataset.vt ?? '';
+          delete el.dataset.vt;
+        });
+      });
     </script>
 
     <style is:global>
       .cursor-ring {
+        --ring: var(--plum-tint);
         position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 9999;
+        /* Centred on the pointer: half its size up and left */
+        top: -20px;
+        left: -20px;
+        z-index: var(--z-cursor);
         width: 40px;
         height: 40px;
-        border: 2px solid var(--primary);
+        border: 1.5px solid var(--ring);
         border-radius: 50%;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.2s ease;
+        transition:
+          opacity 0.2s ease,
+          scale 0.45s var(--ease-out),
+          background-color 0.3s ease,
+          border-color 0.3s ease;
       }
 
       .cursor-ring.is-visible {
         opacity: 1;
+      }
+
+      .cursor-ring.is-on-light {
+        --ring: var(--primary);
+      }
+
+      .cursor-ring.is-over-link {
+        scale: 1.5;
+        background-color: color-mix(in srgb, var(--ring) 16%, transparent);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor-ring {
+          transition: opacity 0.2s ease;
+        }
       }
 
       .menu-open,
@@ -135,9 +234,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           left: 0.5rem;
           right: 0.5rem;
           bottom: 0.5rem;
-          z-index: 40;
+          z-index: var(--z-cta);
           display: flex;
           gap: 0.5rem;
+          view-transition-name: quick-contact;
         }
 
         .floating-cta a {
@@ -149,7 +249,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           padding: 0 1.25rem;
           border: 1px solid rgb(255 255 255 / 0.4);
           border-radius: var(--radius-xl);
-          background: rgb(0 0 0 / 0.7);
+          background: rgb(17 17 17 / 0.85);
           -webkit-backdrop-filter: blur(6px) saturate(0%);
           backdrop-filter: blur(6px) saturate(0%);
           color: var(--white);

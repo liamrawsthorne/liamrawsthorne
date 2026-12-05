@@ -1,52 +1,96 @@
 ---
 import { site } from '../lib/site';
+import { url } from '../lib/url';
 
-const words = Array.from({ length: 10 }, () => site.footerText || site.name);
 const year = new Date().getFullYear();
+const nav = [
+  { label: 'Home', href: url('/') },
+  { label: 'My Work', href: url('/my-work/') },
+  { label: 'My Resume', href: url('/my-resume/') },
+  { label: 'Contact', href: url('/contact/') },
+];
 ---
 
 <footer class="footer">
-  <div class="marquee" aria-hidden="true">
-    <div class="track">{words.map((w) => <span>{w}</span>)}</div>
-    <div class="track">{words.map((w) => <span>{w}</span>)}</div>
+  <div class="container inner">
+    <div class="sign">
+      <a class="name" href={url('/')}>{site.name}</a>
+      {site.tagline && <p>{site.tagline}</p>}
+    </div>
+
+    <nav aria-label="Footer">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <ul class="contact" aria-label="Contact details">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      {site.phone && <li><a href={site.phoneHref}>{site.phone}</a></li>}
+      {site.links.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
+    </ul>
+
+    <p class="legal">&copy; {year} {site.name}</p>
   </div>
-  <p class="visually-hidden">&copy; {year} {site.name}</p>
 </footer>
 
 <style>
   .footer {
-    padding-block: 1.8rem;
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
     background: var(--ink);
     color: var(--white);
-    border-top: 1px solid var(--white);
-    overflow: hidden;
+    font-size: var(--text-m);
   }
 
-  .marquee {
-    display: flex;
-    width: max-content;
+  .inner {
+    display: grid;
+    gap: 2.5rem 2rem;
   }
 
-  .track {
-    display: flex;
-    flex-shrink: 0;
-    gap: 2rem;
-    padding-right: 2rem;
-    font-size: var(--h2);
-    line-height: 1;
-    white-space: nowrap;
-    animation: marquee 45s linear infinite;
+  .name {
+    font-size: var(--h1);
+    line-height: 1.1;
+    text-decoration: none;
   }
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-100%);
+  .sign p,
+  .legal {
+    color: var(--muted);
+  }
+
+  .sign p {
+    margin-top: 0.35rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ul a:hover {
+    text-decoration: underline;
+  }
+
+  .legal {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-on-dark);
+    font-size: var(--text-s);
+  }
+
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .track {
-      animation: none;
+    .legal {
+      grid-column: 1 / -1;
     }
   }
 </style>

@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
 import Sections from '../../components/Sections.astro';
-import { getPortfolio, type PortfolioItem } from '../../lib/portfolio';
-import { imageWidths } from '../../lib/images';
+import LiveSite from '../../components/LiveSite.astro';
+import Arrow from '../../components/Arrow.astro';
+import { getPortfolio, transitionName, type PortfolioItem } from '../../lib/portfolio';
+import { site } from '../../lib/site';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -16,68 +17,49 @@ export async function getStaticPaths() {
 }
 
 const { item, next } = Astro.props;
-const { title, summary, categories, client, year, cover, coverAlt, liveUrl, sections } = item.data;
+const { title, summary, liveUrl, showLive, sections } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
+// With no case study yet, the live site leads; otherwise it follows the write-up
+const live = liveUrl && showLive ? liveUrl : undefined;
+const jump = sections.length > 0
+  ? { href: '#case-study', label: 'Read the case study' }
+  : live ? { href: '#live', label: 'Explore the live site' } : undefined;
+const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${title} project`)}`;
 ---
 
-<Base title={title} description={summary} page="work">
-  <PageHero title={title} />
+<Base title={title} description={summary ?? `${title}: a client project by ${site.name}.`} page="work" transition="bars">
+  <ProjectHero item={item} jump={jump} />
 
-  <section class="light project">
-    <div class="container layout">
-      <div class="main">
-        {categories.length > 0 && <p class="category">{categories.join(', ')}</p>}
-        {summary && <p class="summary">{summary}</p>}
-
-        {cover && (
-          <figure class="cover">
-            <Image src={cover} alt={coverAlt ?? ''} widths={imageWidths} sizes="(min-width: 64rem) 60vw, 100vw" loading="eager" />
-          </figure>
-        )}
-
-        {sections.length > 0 ? (
-          <Sections sections={sections} />
-        ) : (
-          <p class="soon">The full case study for this project is coming soon.</p>
-        )}
-      </div>
-
-      <aside class="details" aria-label="Project details">
-        <dl>
-          {client && (
-            <div>
-              <dt>Client</dt>
-              <dd>{client}</dd>
-            </div>
-          )}
-          {year && (
-            <div>
-              <dt>Year</dt>
-              <dd>{year}</dd>
-            </div>
-          )}
-          {categories.length > 0 && (
-            <div>
-              <dt>Type of work</dt>
-              <dd>{categories.join(', ')}</dd>
-            </div>
-          )}
-          {liveUrl && (
-            <div>
-              <dt>Website</dt>
-              <dd><a href={liveUrl}>{liveLabel}</a></dd>
-            </div>
-          )}
-        </dl>
-        <a class="button" href={url('/contact/')}>Start a project</a>
-      </aside>
+  <section class="project">
+    <div class="container body">
+      {live && sections.length === 0 && <LiveSite url={live} title={title} />}
+      {sections.length > 0 ? (
+        <div id="case-study"><Sections sections={sections} /></div>
+      ) : (
+        <div class="soon">
+          <h2>Case study coming soon</h2>
+          <p>The full write-up for this project is on its way. In the meantime, I’m happy to talk you through it.</p>
+          <div class="soon-actions">
+            <a class="button button-solid" href={askHref}>Ask me about {title}</a>
+            {liveUrl && !live && (
+              <a class="button" href={liveUrl}>
+                Visit {liveLabel} <Arrow />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+      {live && sections.length > 0 && <LiveSite url={live} title={title} />}
     </div>
 
     {next && next.id !== item.id && (
       <div class="container">
         <nav class="next" aria-label="Next project">
-          <span>Next project</span>
-          <a href={url(`/portfolio/${next.id}/`)}>{next.data.title}</a>
+          <a href={url(`/portfolio/${next.id}/`)}>
+            <span class="next-label">Next:</span>
+            <span class="next-name" style={`view-transition-name: ${transitionName(next)}`}>{next.data.title}</span>
+            <Arrow class="next-arrow" />
+          </a>
         </nav>
       </div>
     )}
@@ -89,101 +71,77 @@ const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : ''
     padding-block: clamp(3rem, 6vw, 5rem) var(--section-space);
   }
 
-  .layout {
+  .body {
     display: grid;
-    gap: 3rem;
-  }
-
-  .main {
-    display: grid;
-    gap: 2rem;
-    align-content: start;
-    min-width: 0;
-  }
-
-  .category {
-    color: var(--primary);
-    font-size: var(--text-m);
-  }
-
-  .summary {
-    max-width: 30ch;
-    font-size: var(--h1);
-    line-height: 1.25;
-    margin-top: -1rem;
-  }
-
-  .cover :global(img) {
-    width: 100%;
-    border-radius: var(--radius);
+    gap: clamp(3rem, 6vw, 5rem);
   }
 
   .soon {
-    color: var(--muted-on-light);
-    font-size: var(--text-m);
-  }
-
-  .details {
     display: grid;
-    gap: 2rem;
-    align-content: start;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 34rem;
   }
 
-  dl {
-    display: grid;
-    gap: 1.25rem;
-    font-size: var(--text-m);
+  .soon h2 {
+    font-size: var(--h1);
+    line-height: 1.15;
   }
 
-  dt {
-    color: var(--muted-on-light);
+  .soon p {
+    color: var(--muted);
+    font-size: var(--text-body);
+    line-height: 1.5;
   }
 
-  dd a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .details .button {
-    justify-self: start;
-  }
-
-  @media (min-width: 64rem) {
-    .layout {
-      grid-template-columns: 8fr 3fr;
-      gap: 5rem;
-    }
-
-    .details {
-      position: sticky;
-      top: 2rem;
-      padding-top: 0.25rem;
-    }
+  .soon-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
 
   .next {
-    display: grid;
-    gap: 0.25rem;
     margin-top: var(--section-space);
-    padding-top: 2rem;
-    border-top: 1px solid var(--line-on-light);
-  }
-
-  .next span {
-    color: var(--muted-on-light);
-    font-size: var(--text-m);
+    border-top: 1px solid var(--line-on-dark);
   }
 
   .next a {
-    justify-self: start;
-    font-size: calc(var(--h1) * 1.25);
-    line-height: 1.25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.3em;
+    padding-top: 2rem;
+    font-size: clamp(2.4rem, 3vw + 1.5rem, 4.5rem);
+    line-height: 1.15;
     text-decoration: none;
   }
 
-  .next a:hover {
+  .next-label {
+    color: var(--muted);
+  }
+
+  .next a :global(.next-arrow) {
+    width: 0.6em;
+    height: auto;
+    margin-left: 0.15em;
+    color: var(--plum-tint);
+    transition: translate 0.6s var(--ease-out);
+  }
+
+  .next a:hover .next-name {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
+    text-underline-offset: 0.12em;
+  }
+
+  .next a:hover :global(.next-arrow) {
+    translate: 0.5rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .next a:hover :global(.next-arrow) {
+      translate: none;
+    }
   }
 </style>

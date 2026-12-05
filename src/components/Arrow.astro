@@ -1,0 +1,35 @@
+---
+// A thin arrow for links and buttons. Decorative: the link text says where it goes.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'svg'> {
+  dir?: 'right' | 'left' | 'down' | 'up-right';
+}
+
+// Other attributes are passed on, so the page using the arrow can style it
+const { dir = 'right', class: className, ...rest } = Astro.props;
+// --nudge is the direction the arrow moves when its button is hovered
+const style = {
+  right: undefined,
+  down: 'rotate: 90deg; --nudge: 0 0.2rem',
+  left: 'rotate: 180deg; --nudge: -0.2rem 0',
+  'up-right': 'rotate: -45deg; --nudge: 0.15rem -0.15rem',
+}[dir];
+---
+
+<svg
+  class:list={['arrow', className]}
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  style={style}
+  {...rest}
+>
+  <path d="M4 12h16M14 6l6 6-6 6" />
+</svg>
