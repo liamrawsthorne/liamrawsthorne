@@ -19,11 +19,11 @@ export async function getStaticPaths() {
 const { item, next } = Astro.props;
 const { title, summary, liveUrl, showLive, sections } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
-// With no case study yet, the live site leads; otherwise it follows the write-up
+// The live site comes first, straight under the hero, then the case study
 const live = liveUrl && showLive ? liveUrl : undefined;
-const jump = sections.length > 0
-  ? { href: '#case-study', label: 'Read the case study' }
-  : live ? { href: '#live', label: 'Explore the live site' } : undefined;
+const jump = live
+  ? { href: '#live', label: 'Explore the live site' }
+  : sections.length > 0 ? { href: '#case-study', label: 'Read the case study' } : undefined;
 const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${title} project`)}`;
 ---
 
@@ -32,7 +32,7 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
 
   <section class="project">
     <div class="container body">
-      {live && sections.length === 0 && <LiveSite url={live} title={title} />}
+      {live && <LiveSite url={live} title={title} />}
       {sections.length > 0 ? (
         <div id="case-study"><Sections sections={sections} /></div>
       ) : (
@@ -49,7 +49,6 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
           </div>
         </div>
       )}
-      {live && sections.length > 0 && <LiveSite url={live} title={title} />}
     </div>
 
     {next && next.id !== item.id && (
