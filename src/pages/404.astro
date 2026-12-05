@@ -5,24 +5,22 @@ import { url } from '../lib/url';
 ---
 
 <Base title="Page not found">
-  <PageHero title="Page not found" />
-  <section class="light missing">
-    <div class="container">
-      <p>This page doesn’t exist. It may have moved, or the link may have a typo.</p>
-      <p><a class="button" href={url('/')}>Go to the homepage</a></p>
-    </div>
-  </section>
+  <PageHero title="Page not found" tone="ink">
+    <p class="lede">This page doesn’t exist. It may have moved, or the link may have a typo.</p>
+    <a class="button" href={url('/')}>Go to the homepage</a>
+  </PageHero>
+  <div class="spacer"></div>
 </Base>
 
 <style>
-  .missing {
-    padding-block: var(--section-space);
+  .lede {
+    max-width: 38ch;
+    color: var(--on-plum-muted);
+    font-size: var(--h3);
+    line-height: 1.3;
   }
 
-  .container {
-    display: grid;
-    gap: 2rem;
-    justify-items: start;
-    font-size: var(--h3);
+  .spacer {
+    padding-bottom: var(--section-space);
   }
 </style>

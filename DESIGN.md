@@ -130,14 +130,14 @@ components:
 
 **Creative North Star: "The Ruled Index"**
 
-The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a condensed editorial serif, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, fills the inner page headers, and owns the whole closing section.
+The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a condensed editorial serif, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, and owns the whole closing section.
 
-Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages stay on the same ink; plum is reserved for the headers of My Resume and Contact, the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
+Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages, their headers included, stay on the same ink; plum is reserved for the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
 
 **Key Characteristics:**
 - Coconat Regular for headings and project names (up to a 5.75rem display line); Instrument Serif at weight 400 for everything else.
 - Ink #111 ground with 1px rules; white paper sections on inner pages.
-- Plum arrives as a full-bleed field: row sweep, page header, closing section.
+- Plum arrives as a full-bleed field: row sweep, rising bars, closing section.
 - Flat surfaces; no cards, no shadows at rest.
 - One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) for everything that travels.
 
@@ -146,7 +146,7 @@ Density is low and the scale is high. There are two faces, each at one weight; h
 A near-black and white world with a single saturated plum and a family of plum shades derived from it.
 
 ### Primary
-- **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the page header field, the closing section, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
+- **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the closing section, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
 - **Plum Shadow** (`plum-mid`): the scrollbar thumb.
 - **Plum Night** (`plum-deep`): the ground behind case-study media and preview videos while they load.
 - **Plum Blush** (`plum-tint`): plum for use on ink, where full plum lacks contrast: the cursor ring, the caret, the solid-button hover on dark ground, and in case studies the quote marks, result figures and the "next project" arrow.
@@ -178,7 +178,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
 - **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Coconat so they match the page title they travel into.
-- **Page title** (400, up to 4.5rem, 1.1): the title inside each plum page header; the project name lands here from the index.
+- **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
 - **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, mobile menu links.
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Selected work" and "Education History".
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
@@ -223,7 +223,7 @@ Quiet outlines that fill with plum on hover.
 - **Shape:** softly rounded (11.25px), minimum 3rem tall, 0.6rem by 1.5rem padding, 1px border in the current text colour.
 - **Outline (default):** transparent with current-colour text and border. Hover fills Plum with white text, on ink and on `.light` alike.
 - **Solid:** Plum fill with white text, hovering to Plum Bright (`#93265c`, plum 15% toward white).
-- **On a plum header** (My Resume, Contact) plum would vanish, so the solid fill and the outline hover are Ink instead, the solid hovering to #333.
+- **On a plum header** (`tone="plum"`, not currently used) plum would vanish, so the solid fill and the outline hover are Ink instead, the solid hovering to #333.
 - **Arrow:** an optional thin 1.5px-stroke arrow nudges 0.2rem in its direction on hover over 0.4s.
 - **Focus:** 2px outline, offset 4px, white on dark and plum on light.
 
@@ -237,7 +237,7 @@ The copy-email chip: full pill, 1px translucent white border (40–50%), label-s
 - Clicking opens the project with the rising bars (see Project hero), and the name travels up with the bars into the project title.
 
 ### Page header
-Plum field with a radial fall-off from the top-right corner to plum 45% toward black; white title bottom-aligned, ledes and facts in Plum Veil, facts separated by a 20% white rule. Used on My Resume and Contact; My Work uses the same header in Ink (`tone="ink"`) to match the home page. Arriving from a page without one, the plum version sweeps in from the left (0.7s).
+Ink, to match the home page (`tone="ink"`): white title bottom-aligned, ledes and facts in Plum Veil, buttons below. Used on My Work, My Resume, Contact and the 404 page. A plum version (`tone="plum"`: a radial fall-off from the top-right corner to plum 45% toward black, sweeping in from the left on arrival) remains in `PageHero.astro` but no page uses it.
 
 ### Project hero (signature)
 - On Ink. With a cover, the image runs full width and a full screen tall (34–64rem) and settles from 1.06 scale over 1.8s on load. Without one, the hero is only as tall as its words, with the title set well below the back link like the home page's opening.
@@ -273,7 +273,7 @@ Full plum field: Display title, Lead text in Plum Veil, the email address set hu
 
 ### Do:
 - **Do** set headings and project names in Coconat Regular and everything else in Instrument Serif, both at weight 400, and build hierarchy from the type scale tokens.
-- **Do** use Plum as a full field (row sweep, page header, closing section) and Plum Blush for plum lines or text on ink.
+- **Do** use Plum as a full field (row sweep, rising bars, closing section) and Plum Blush for plum lines or text on ink.
 - **Do** divide content with 1px rules (`line-on-dark` / `line-on-light`) rather than boxes or cards.
 - **Do** move things with `cubic-bezier(0.16, 1, 0.3, 1)` and give every movement a reduced-motion fallback (fade, or no movement).
 - **Do** keep inner pages on Ink, with secondary text in Ash and rules in `line-on-dark`, so the whole site reads as one dark room.
