@@ -20,9 +20,8 @@ const nav = [
   <div class="bar container">
     <a class="name" href={url('/')}>{site.name}</a>
 
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
-      <span class="open-label">Menu</span>
-      <span class="close-label">Close</span>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
     </button>
 
     <div class="menu" id="site-menu">
@@ -118,21 +117,61 @@ const nav = [
     gap: 0.25rem 1.85rem;
   }
 
+  /* Two thin bars; a 44px target, with the bars lined up on the page edge */
   .menu-button {
     display: none;
     position: relative;
     z-index: 2;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid rgb(255 255 255 / 0.4);
-    border-radius: 999px;
-    background: transparent;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
     color: inherit;
-    font: inherit;
     cursor: pointer;
   }
 
-  .close-label {
-    display: none;
+  .bars {
+    position: relative;
+    width: 1.5rem;
+    height: 8px;
+  }
+
+  .bars span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: translate 0.4s var(--ease-out), rotate 0.4s var(--ease-out);
+  }
+
+  .bars span:first-child {
+    top: 0;
+  }
+
+  .bars span:last-child {
+    bottom: 0;
+  }
+
+  /* Open: the bars cross into an X */
+  .is-open .bars span:first-child {
+    translate: 0 3px;
+    rotate: 45deg;
+  }
+
+  .is-open .bars span:last-child {
+    translate: 0 -3px;
+    rotate: -45deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars span {
+      transition: none;
+    }
   }
 
   /* Phones and tablets: a Menu button opens a full-screen menu */
@@ -144,7 +183,7 @@ const nav = [
     }
 
     :global(.js) .menu-button {
-      display: inline-block;
+      display: inline-grid;
     }
 
     :global(.js) .menu {
@@ -160,14 +199,6 @@ const nav = [
 
     :global(.js) .is-open .menu {
       display: grid;
-    }
-
-    :global(.js) .is-open .open-label {
-      display: none;
-    }
-
-    :global(.js) .is-open .close-label {
-      display: inline;
     }
 
     :global(.js) nav ul {

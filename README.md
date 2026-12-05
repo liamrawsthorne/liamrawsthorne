@@ -30,7 +30,7 @@ The site positions you as a product and web designer and is aimed at hiring mana
 
 Fixed along the way:
 
-- **Mobile navigation:** there's now a Menu button. On the old site the menu was hidden on phones.
+- **Mobile navigation:** there's now a menu icon (two thin bars). On the old site the menu was hidden on phones.
 - **My Resume** and **Contact** were blank. They now show your history and the contact form.
 - **Project pages** now show their text. The form that appeared white-on-white is gone.
 - **The contact form** now has a Send button and actually sends.

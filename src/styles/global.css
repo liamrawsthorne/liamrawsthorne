@@ -10,6 +10,7 @@
   --plum-deep: #19000c;
   --plum-mid: #4d0027;     /* scrollbar thumb */
   --plum-tint: #e9b3cd;    /* plum for text and the cursor on dark backgrounds */
+  --plum-bright: #93265c;  /* solid buttons on hover (plum 15% toward white) */
   --on-plum-muted: rgb(255 255 255 / 0.75);
   --green: #22c55e;        /* "open for roles" dot */
   --line-on-light: rgb(17 17 17 / 0.15);
@@ -199,7 +200,7 @@ a {
   margin-top: 0.35em;
 }
 
-/* Buttons. Add .button-solid for the filled version. */
+/* Buttons. Add .button-solid for the filled version. Fills are plum. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -225,9 +226,9 @@ a {
 }
 
 .button:hover {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--ink);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
 }
 
 .button:hover svg {
@@ -235,31 +236,14 @@ a {
 }
 
 .button-solid {
-  background: var(--white);
-  border-color: var(--white);
-  color: var(--ink);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
 }
 
 .button-solid:hover {
-  background: var(--plum-tint);
-  border-color: var(--plum-tint);
-}
-
-.light .button:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.light .button-solid {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.light .button-solid:hover {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--plum-bright);
+  border-color: var(--plum-bright);
 }
 
 /* Small arrows used in links and buttons */

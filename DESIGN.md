@@ -6,6 +6,7 @@ colors:
   plum-deep: "#19000c"
   plum-mid: "#4d0027"
   plum-tint: "#e9b3cd"
+  plum-bright: "#93265c"
   ink: "#111111"
   white: "#ffffff"
   muted: "#a6a6a6"
@@ -84,22 +85,19 @@ components:
     padding: "0.6rem 1.5rem"
     height: "3rem"
   button-hover:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
   button-solid:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
     rounded: "{rounded.xl}"
     padding: "0.6rem 1.5rem"
     height: "3rem"
   button-solid-hover:
-    backgroundColor: "{colors.plum-tint}"
-    textColor: "{colors.ink}"
-  button-solid-on-light:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.plum-bright}"
     textColor: "{colors.white}"
-  button-solid-on-light-hover:
-    backgroundColor: "{colors.primary}"
+  button-on-plum:
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
   pill-control:
     backgroundColor: "transparent"
@@ -216,20 +214,21 @@ Flat. Depth comes from ground changes (ink, white, plum) and from layering durin
 
 ## Shapes
 
-Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons and the mobile contact bar take a softer 11.25px corner (`xl`). Small utility controls (the mobile Menu button and the copy-email chip) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline or a hovered link underline).
+Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons and the mobile contact bar take a softer 11.25px corner (`xl`). Small utility controls (the copy-email chip) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline, a hovered link underline and the menu bars).
 
 ## Components
 
 ### Buttons
-Quiet outlines that invert on hover.
+Quiet outlines that fill with plum on hover.
 - **Shape:** softly rounded (11.25px), minimum 3rem tall, 0.6rem by 1.5rem padding, 1px border in the current text colour.
-- **Outline (default):** transparent with current-colour text and border. Hover fills white with ink text on dark, or ink with white text on `.light`.
-- **Solid:** white fill with ink text on dark (hover to Plum Blush); ink fill with white text on light (hover to Plum).
+- **Outline (default):** transparent with current-colour text and border. Hover fills Plum with white text, on ink and on `.light` alike.
+- **Solid:** Plum fill with white text, hovering to Plum Bright (`#93265c`, plum 15% toward white).
+- **On a plum header** (My Resume, Contact) plum would vanish, so the solid fill and the outline hover are Ink instead, the solid hovering to #333.
 - **Arrow:** an optional thin 1.5px-stroke arrow nudges 0.2rem in its direction on hover over 0.4s.
 - **Focus:** 2px outline, offset 4px, white on dark and plum on light.
 
 ### Pill controls
-The mobile Menu button and the copy-email chip: full pill, 1px translucent white border (40–50%), label-size text. Copy chip hovers to a white fill with plum text.
+The copy-email chip: full pill, 1px translucent white border (40–50%), label-size text. Copy chip hovers to a white fill with plum text.
 
 ### Project index row (signature)
 - Ruled top and bottom with `line-on-dark`; name at Index size, meta in Ash, a thin arrow at 55% opacity.
@@ -262,7 +261,7 @@ Every page below its header sits on Ink, like the home page: My Work, My Resume,
 - **Placeholder:** current colour at 62% opacity.
 
 ### Navigation
-Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a Menu pill opens a full-screen ink menu with links at Headline size. On phones a floating translucent ink bar (blurred, 11.25px corners) keeps email and phone in reach.
+Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s). On phones a floating translucent ink bar (blurred, 11.25px corners) keeps email and phone in reach.
 
 ### Cursor ring (signature)
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.

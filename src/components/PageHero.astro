@@ -57,6 +57,19 @@ const { title, transitionName, tone = 'plum' } = Astro.props;
     view-transition-name: hero-details;
   }
 
+  /* Plum buttons would vanish on the plum field, so here they're black */
+  .page-hero:not(.is-ink) :global(.button:hover),
+  .page-hero:not(.is-ink) :global(.button-solid) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .page-hero:not(.is-ink) :global(.button-solid:hover) {
+    background: #333333;
+    border-color: #333333;
+  }
+
   h1 {
     width: fit-content;
     max-width: 100%;
