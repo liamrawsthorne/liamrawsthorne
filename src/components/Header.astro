@@ -60,17 +60,44 @@ const nav = [
     }
   });
   window.matchMedia('(min-width: 60rem)').addEventListener('change', () => setOpen(false));
+
+  // Tighter, with a rule underneath, once the page has scrolled
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 </script>
 
 <style>
+  /*
+    Sticks to the top of the screen on a solid ink backing. Once the page
+    scrolls it tightens up and gains a hairline rule.
+  */
   .site-header {
-    position: absolute;
+    position: fixed;
     inset: 0 0 auto 0;
     z-index: var(--z-header);
     color: var(--white);
     font-size: var(--text-m);
     /* Stays put while the rest of the page changes */
     view-transition-name: site-header;
+  }
+
+  /*
+    The backing is a separate layer behind the bar, so the full-screen
+    phone menu is never clipped to the header's box.
+  */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-bottom: 1px solid transparent;
+    background: var(--ink);
+    transition: border-color 0.3s ease;
+  }
+
+  .site-header.is-scrolled::before {
+    border-bottom-color: var(--line-on-dark);
   }
 
   .bar {
@@ -80,6 +107,17 @@ const nav = [
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     padding-block: 1.8rem;
+    transition: padding-block 0.4s var(--ease-out);
+  }
+
+  .is-scrolled .bar {
+    padding-block: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
   }
 
   a {
@@ -206,9 +244,12 @@ const nav = [
       gap: 0.5rem;
     }
 
+    /* The menu's page links are set like headings, in Coconat */
     :global(.js) nav a {
+      font-family: var(--font-heading);
       font-size: var(--h1);
       line-height: 1.2;
+      letter-spacing: normal;
     }
 
     :global(.js) .contact {

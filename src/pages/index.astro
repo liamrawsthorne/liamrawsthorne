@@ -106,11 +106,6 @@ const categoriesVary = categoriesOf(projects).length > 1;
 
       <div class="close-email">
         <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-        <button class="copy" type="button" data-copy={site.email}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
-          <span class="copy-label">Copy email</span>
-        </button>
-        <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
       </div>
 
       <ul class="close-links">
@@ -125,31 +120,6 @@ const categoriesVary = categoriesOf(projects).length > 1;
     </div>
   </section>
 </Base>
-
-<script>
-  // "Copy email" button. Hidden where the browser can't copy.
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-    if (!navigator.clipboard) return;
-    button.classList.add('is-ready');
-    const label = button.querySelector('.copy-label');
-    const status = button.parentElement?.querySelector('[data-copy-status]');
-    let timer = 0;
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '');
-        if (label) label.textContent = 'Copied';
-        if (status) status.textContent = 'Email address copied';
-      } catch {
-        if (label) label.textContent = 'Couldn’t copy';
-      }
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (label) label.textContent = 'Copy email';
-        if (status) status.textContent = '';
-      }, 2500);
-    });
-  });
-</script>
 
 <style>
   /* Opening: who Liam is and the role Liam wants */
@@ -286,8 +256,12 @@ const categoriesVary = categoriesOf(projects).length > 1;
     gap: 0.5rem 2rem;
   }
 
+  /* A small label over the list, not a heading-sized title */
   .work-head h2 {
-    font-size: var(--h2);
+    font-family: var(--font);
+    font-size: var(--text-m);
+    letter-spacing: var(--tracking);
+    line-height: 1.5;
   }
 
   .work-count {
@@ -296,7 +270,7 @@ const categoriesVary = categoriesOf(projects).length > 1;
   }
 
   .work-list {
-    margin-top: clamp(1.25rem, 3vw, 2.5rem);
+    margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -419,32 +393,6 @@ const categoriesVary = categoriesOf(projects).length > 1;
   .email:hover,
   .email:focus-visible {
     background-size: 100% 1px;
-  }
-
-  .copy {
-    display: none;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 1rem;
-    border: 1px solid rgb(255 255 255 / 0.5);
-    border-radius: 999px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: var(--text-s);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .copy.is-ready {
-    display: inline-flex;
-  }
-
-  .copy:hover {
-    background: var(--white);
-    border-color: var(--white);
-    color: var(--primary);
   }
 
   .close-links {

@@ -51,7 +51,6 @@
 
   /* Stacking order, lowest first */
   --z-peek: 30;
-  --z-cta: 40;
   --z-header: 50;
   --z-cursor: 90;
   --z-skip: 100;
@@ -68,7 +67,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 2rem;
+  /* Clears the sticky header when jumping to a section */
+  scroll-padding-top: 5.5rem;
   scrollbar-color: var(--plum-mid) var(--ink);
   accent-color: var(--primary);
 }

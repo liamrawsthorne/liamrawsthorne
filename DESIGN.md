@@ -173,19 +173,19 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Body Font:** Commissioner (`--font`, from `@fontsource-variable/commissioner`, SIL Open Font License), with its flare axis at 40 (`--font-flare`) so stroke ends flare slightly like Coconat's, and letter-spacing -0.015em (`--tracking`)
 **Label Font:** Commissioner
 
-**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name, case-study quotes and mobile menu links are not headings and use Commissioner.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name and case-study quotes are not headings and use Commissioner; the phone menu's page links are set in Coconat.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
 - **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Coconat so they match the page title they travel into.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
-- **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, mobile menu links.
-- **Title** (400, up to 2.4rem, 1.2): section headings such as "Selected work" and "Education History".
+- **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, phone menu links (in Coconat).
+- **Title** (400, up to 2.4rem, 1.2): section headings such as "Education History". "Selected work" on the home page is deliberately a small UI-size label in Commissioner, not a Title.
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
 - **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text.
 - **Body** (400, 1.125rem, 1.55): long-form case-study prose, max 34rem.
 - **UI** (400, 1.0625rem): navigation, buttons, meta lines, form fields.
-- **Label** (400, 0.9375rem): legal line, copy-email chip, captions, form labels.
+- **Label** (400, 0.9375rem): legal line, captions, form labels.
 
 ### Named Rules
 **The Two Face Rule.** Coconat Regular for headings and project names, Commissioner for everything else (an owner decision). No third face, no mono, no system display face.
@@ -200,7 +200,7 @@ Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no m
 
 The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall: ink on My Work, plum on My Resume and Contact) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
 
-Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), 64rem, and 478px (phone-only email and phone buttons).
+Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), and 64rem.
 
 ## Elevation & Depth
 
@@ -214,7 +214,7 @@ Flat. Depth comes from ground changes (ink, white, plum) and from layering durin
 
 ## Shapes
 
-Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons and the mobile contact bar take a softer 11.25px corner (`xl`). Small utility controls (the copy-email chip) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline, a hovered link underline and the menu bars).
+Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons take a softer 11.25px corner (`xl`). Small utility controls (the live-site address) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline, a hovered link underline and the menu bars).
 
 ## Components
 
@@ -228,7 +228,6 @@ Quiet outlines that fill with plum on hover.
 - **Focus:** 2px outline, offset 4px, white on dark and plum on light.
 
 ### Pill controls
-The copy-email chip: full pill, 1px translucent white border (40–50%), label-size text. Copy chip hovers to a white fill with plum text.
 
 ### Project index row (signature)
 - Ruled top and bottom with `line-on-dark`; name at Index size, meta in Ash, a thin arrow at 55% opacity.
@@ -261,7 +260,7 @@ Every page below its header sits on Ink, like the home page: My Work, My Resume,
 - **Placeholder:** current colour at 62% opacity.
 
 ### Navigation
-Header sits over the top of every page in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s). On phones two round Plum buttons (48px, white email and phone icons, a fine 40% white edge) sit stacked in the bottom-right corner, 1rem from the edges, to keep email and phone in reach.
+Header sticks to the top of every page on a solid Ink backing, in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s); its page links are in Coconat. Once the page scrolls, the header tightens (padding 1.8rem to 0.9rem, 0.4s) and gains a 25% white hairline underneath. There is no separate floating contact bar or button on phones.
 
 ### Cursor ring (signature)
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.
