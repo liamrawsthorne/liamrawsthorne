@@ -1,17 +1,19 @@
 ---
-// The plum header used on every page except Home.
+// The header used on every page except Home and project pages: plum, or
+// black (tone="ink") to match the home page.
 // Anything placed inside <PageHero>…</PageHero> appears under the title;
 // slot="before" puts something above it, such as a back link.
 interface Props {
   title: string;
   // Lets a project's name glide in from the list it was opened from
   transitionName?: string;
+  tone?: 'plum' | 'ink';
 }
 
-const { title, transitionName } = Astro.props;
+const { title, transitionName, tone = 'plum' } = Astro.props;
 ---
 
-<section class="page-hero">
+<section class:list={['page-hero', tone === 'ink' && 'is-ink']}>
   <div class="container inner">
     <slot name="before" />
     <h1 style={transitionName ? `view-transition-name: ${transitionName}` : undefined}>{title}</h1>
@@ -34,6 +36,10 @@ const { title, transitionName } = Astro.props;
     /* Sweeps in from the left when you arrive from a page without one (see global.css) */
     view-transition-name: page-hero;
     color: var(--white);
+  }
+
+  .page-hero.is-ink {
+    background: var(--ink);
   }
 
   .inner {

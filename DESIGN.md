@@ -134,7 +134,7 @@ components:
 
 The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, one serif set large, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, fills the inner page headers, and owns the whole closing section.
 
-Density is low and the scale is high. There is one typeface at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages switch to a white reading ground beneath a plum header, so the system works in two grounds, ink and paper, with plum as the hinge between them. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
+Density is low and the scale is high. There is one typeface at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages stay on the same ink; plum is reserved for the headers of My Resume and Contact, the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
 
 **Key Characteristics:**
 - Instrument Serif at weight 400 for everything, from 1rem labels to a 5.75rem display line.
@@ -150,7 +150,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 ### Primary
 - **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the page header field, the closing section, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
 - **Plum Shadow** (`plum-mid`): the scrollbar thumb.
-- **Plum Night** (`plum-deep`): the placeholder ground behind case-study media while it loads.
+- **Plum Night** (`plum-deep`): the ground behind case-study media and preview videos while they load.
 - **Plum Blush** (`plum-tint`): plum for use on ink, where full plum lacks contrast: the cursor ring, the caret, the solid-button hover on dark ground, and in case studies the quote marks, result figures and the "next project" arrow.
 
 ### Neutral
@@ -200,7 +200,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no max-width container on the page itself, so rules and plum fields run edge to edge. Section rhythm comes from `section` (4rem to about 8.4rem) and inside-section rhythm from `space-m`.
 
-The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a plum header (bottom-aligned title, minimum about 18–25rem tall) over a white section; project pages open with a full-screen image hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
+The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall: ink on My Work, plum on My Resume and Contact) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
 
 Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), 64rem, and 478px (phone-only floating contact bar).
 
@@ -238,18 +238,18 @@ The mobile Menu button and the copy-email chip: full pill, 1px translucent white
 - Clicking opens the project with the rising bars (see Project hero), and the name travels up with the bars into the project title.
 
 ### Page header
-Plum field with a radial fall-off from the top-right corner to plum 45% toward black; white title bottom-aligned, ledes and facts in Plum Veil, facts separated by a 20% white rule. Used on My Work, My Resume and Contact. Arriving from a page without one, it sweeps in from the left (0.7s).
+Plum field with a radial fall-off from the top-right corner to plum 45% toward black; white title bottom-aligned, ledes and facts in Plum Veil, facts separated by a 20% white rule. Used on My Resume and Contact; My Work uses the same header in Ink (`tone="ink"`) to match the home page. Arriving from a page without one, the plum version sweeps in from the left (0.7s).
 
 ### Project hero (signature)
-- The project's cover runs full width and a full screen tall (34–64rem), with the plum placeholder (`src/assets/placeholder.svg`) until a cover is uploaded. On load the image settles from 1.06 scale over 1.8s.
-- Title (Display size), summary and the bottom bar are laid over the bottom-left, under Plum Night shading: 78% → 70% at 12rem → clear by 20rem at the top for the menu and back link, and 92% → 80% → 52% → clear from the bottom. This keeps every line of text at 4.5:1 or better even on an all-white screenshot.
+- On Ink. With a cover, the image runs full width and a full screen tall (34–64rem) and settles from 1.06 scale over 1.8s on load. Without one, the hero is only as tall as its words, with the title set well below the back link like the home page's opening.
+- Title (Display size), summary and the bottom bar are laid over the bottom-left, under Ink shading when there is a cover: 78% → 70% at 12rem → clear by 20rem at the top for the menu and back link, and 92% → 80% → 52% → clear from the bottom. This keeps every line of text at 4.5:1 or better even on an all-white screenshot.
 - **Bottom bar:** above a 25% white rule, the project's details as label (Plum Veil) over value: Client (when it differs from the name), My role, Industry, Type of work, Year, Timeline, Built with and Website, each left out when empty. At the right end an outline button with a down arrow jumps to what follows: "Read the case study", or "Explore the live site" when there is no write-up yet. On phones the details wrap and the button drops below them.
 - **Rising bars:** opening a project (from the index, a card or "Next:"), five Plum bars rise from the bottom in 50ms steps to cover the page, hold, then carry on off the top to reveal the project (0.9s each, ease-in-out). The project name rides over the bars to its new place. Only navigations into a project page use it; everything else keeps the instant swap.
 
 ### Live site viewer
-- On a project page with a website link, the client's live site runs in an Ink panel (11.25px corners) on the white body: first when there is no case study yet, after the write-up when there is one. The heading "Explore the live site" (Headline) and a Graphite lead sit above it.
+- On a project page with a website link, the client's live site runs in a panel outlined with a 25% white rule (11.25px corners) on the ink body: first when there is no case study yet, after the write-up when there is one. The heading "Explore the live site" (Headline) and an Ash lead sit above it.
 - **Toolbar:** Desktop / Phone pill toggle on the left (from 48rem, with JS), the site's address in a faint white pill in the middle with a reload-to-home button, and "Open in a new tab" with an up-right arrow on the right.
-- **Screen:** the site sits on a white page 72svh tall (62svh on phones). Phone narrows it to 390px with 1.5rem corners, the site reflowing as it goes (0.7s); under reduced motion it switches at once.
+- **Screen:** the site sits on a white page 84svh tall (72svh on phones). Phone narrows it to 390px with 1.5rem corners, the site reflowing as it goes (0.7s); under reduced motion it switches at once.
 - **Click to explore:** until clicked, a clear layer covers the site so scrolling passes on to the page, with a Plum label edged in 40% white ("Click to explore", "Tap to explore" on touch). Clicking hands the pointer and scrolling to the site and hides the cursor ring; moving or tapping anywhere else on the page hands them back.
 - The site can't navigate this page away (no top-navigation in the sandbox). The "Show the live website" setting in Pages CMS turns the viewer off for sites that refuse to be framed.
 

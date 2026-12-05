@@ -1,11 +1,12 @@
 ---
-// The top of a project page: the project's cover image across the full width,
-// with its name and details laid over the bottom. Until a cover is uploaded
-// in Pages CMS, the plum placeholder (src/assets/placeholder.svg) stands in.
+// The top of a project page, on the same black as the home page. With a
+// cover image uploaded in Pages CMS, the image fills the screen and the name
+// and details sit over the bottom of it; without one, the hero is just the
+// name and details.
 import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import { imageWidths } from '../lib/images';
-import { coverOf, transitionName, type PortfolioItem } from '../lib/portfolio';
+import { transitionName, type PortfolioItem } from '../lib/portfolio';
 import { url } from '../lib/url';
 
 interface Props {
@@ -15,8 +16,7 @@ interface Props {
 }
 
 const { item, jump } = Astro.props;
-const { title, summary, categories, client, role, industry, year, timeline, tools, liveUrl } = item.data;
-const cover = coverOf(item);
+const { title, summary, categories, client, role, industry, year, timeline, tools, liveUrl, cover, coverAlt } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
 // Skip "Client" when it just repeats the project name
 const showClient = client && client.trim().toLowerCase() !== title.trim().toLowerCase();
@@ -34,14 +34,12 @@ const facts = allFacts.filter((fact): fact is [string, string | number] => Boole
 const hasFacts = facts.length > 0 || Boolean(liveUrl);
 ---
 
-<section class="project-hero">
-  <div class="media">
-    {cover.isPlaceholder ? (
-      <img src={cover.src.src} width={cover.src.width} height={cover.src.height} alt="" />
-    ) : (
-      <Image src={cover.src} alt={cover.alt} widths={imageWidths} sizes="100vw" loading="eager" fetchpriority="high" />
-    )}
-  </div>
+<section class:list={['project-hero', cover && 'has-cover']}>
+  {cover && (
+    <div class="media">
+      <Image src={cover} alt={coverAlt ?? ''} widths={imageWidths} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+  )}
 
   <div class="container inner">
     <a class="back" href={url('/my-work/')}>
@@ -85,9 +83,13 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
     position: relative;
     isolation: isolate;
     display: grid;
-    min-height: clamp(34rem, 100svh, 64rem);
-    background: var(--plum-deep);
+    background: var(--ink);
     color: var(--white);
+  }
+
+  /* A cover fills the screen; without one the hero fits its words */
+  .project-hero.has-cover {
+    min-height: clamp(34rem, 100svh, 64rem);
   }
 
   .media {
@@ -104,10 +106,10 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
   }
 
   /*
-    Shades in plum-black at the top (for the menu) and the bottom (for the
-    details), so the text stays readable on any screenshot, even a white one.
+    Shades the cover in black at the top (for the menu) and the bottom (for
+    the details), so the text stays readable on any screenshot, even a white one.
   */
-  .project-hero::after {
+  .has-cover::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -115,15 +117,15 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
     background:
       linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--plum-deep) 78%, transparent),
-        color-mix(in srgb, var(--plum-deep) 70%, transparent) 12rem,
+        color-mix(in srgb, var(--ink) 78%, transparent),
+        color-mix(in srgb, var(--ink) 70%, transparent) 12rem,
         transparent 20rem
       ),
       linear-gradient(
         to top,
-        color-mix(in srgb, var(--plum-deep) 92%, transparent),
-        color-mix(in srgb, var(--plum-deep) 80%, transparent) 30%,
-        color-mix(in srgb, var(--plum-deep) 52%, transparent) 55%,
+        color-mix(in srgb, var(--ink) 92%, transparent),
+        color-mix(in srgb, var(--ink) 80%, transparent) 30%,
+        color-mix(in srgb, var(--ink) 52%, transparent) 55%,
         transparent 82%
       );
   }
@@ -136,9 +138,14 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
     padding-bottom: clamp(2.5rem, 4.6vw, 4.1rem);
   }
 
-  /* Small phones: keep the details clear of the floating contact bar */
+  /* Without a cover, the title sits well below the back link, like the home page's opening */
+  .project-hero:not(.has-cover) .inner {
+    gap: clamp(4rem, 12vh, 8rem);
+  }
+
+  /* Small phones: keep the details over a cover clear of the floating contact bar */
   @media (max-width: 478px) {
-    .inner {
+    .has-cover .inner {
       padding-bottom: 6.5rem;
     }
   }

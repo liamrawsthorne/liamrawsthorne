@@ -18,7 +18,7 @@ The site positions you as a product and web designer and is aimed at hiring mana
 
 - **Home page:** a headline that says what you do and what role you want, then every project as a large list that starts on the first screen. Hovering a project sweeps it plum and plays a short video of it beside the pointer (a placeholder clip until you add your own; see "Adding a preview video"). Below that, a short "about" section with your current job and degree, then a plum closing section with your email, a Copy button, your phone number and links to the contact form and resume. Work and education history now live on the My Resume page.
 - **Page transitions:** in Chrome, Edge and Safari, opening a project sends plum bars rising up the screen to reveal it, while the project's name travels into its title. Other browsers, and anyone who has asked their device for reduced motion, load the page normally.
-- **Project pages:** open with the project's cover image across the whole screen, with its name, summary and details over the bottom. Until you upload a cover, a plum placeholder fills in.
+- **Project pages:** open with the project's cover image across the whole screen, with its name, summary and details over the bottom. Until you upload a cover, the page opens on black with just the name and details.
 - **Live websites:** when a project has a website link, its page shows the real site in a viewer, so visitors can scroll and click around it without leaving. Desktop and Phone buttons switch the size, so the mobile version can be seen on a laptop. See "Showing the live website".
 - **Black inner pages:** My Work, My Resume, Contact and the project pages all sit on the same black as the home page. My Work uses the home page's big project list, with the same plum sweep and hover video.
 - **Project details:** along the bottom of each project's hero: client, your role, industry, type of work, year, timeline, what it was built with and the website, each shown only when filled in. A button beside them jumps down to the case study or the live site. Projects without a case study say so, with a button to email you about that project.
@@ -160,7 +160,7 @@ Run `npm run check` before pushing to catch mistakes.
 - **Header and menu:** `src/components/Header.astro`.
 - **Footer:** `src/components/Footer.astro`.
 - **Project list (home page and My Work):** `src/components/ProjectIndex.astro`.
-- **Project page hero (full-screen image with details over it):** `src/components/ProjectHero.astro`. The placeholder image is `src/assets/placeholder.svg`.
+- **Project page hero (full-screen image with details over it):** `src/components/ProjectHero.astro`.
 - **Live site viewer on project pages:** `src/components/LiveSite.astro`.
 - **Rising bars transition:** the end of `src/styles/global.css`; the speed is set by `animation-duration` and `animation-delay` there.
 - **Ring cursor, mobile contact bar and link previews:** `src/layouts/Base.astro`.

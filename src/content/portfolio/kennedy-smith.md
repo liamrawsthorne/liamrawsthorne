@@ -14,11 +14,13 @@ order: 10
 draft: false
 sections:
   - type: text
-    heading: The brief
+    heading: The client
     content: |-
-      Kennedy Smith, a prominent UK-based law firm, approached us with the need for a modern and user-friendly website that would reflect their reputation for providing expert legal services. Their previous website, while functional, was outdated and didn’t fully capture the firm’s professional image or align with their evolving brand.
+      Kennedy Smith is a specialist carton manufacturer based in Scotland, and describes itself as the country’s largest independent maker of solid board cartons. It prints and makes packaging for businesses across the UK, from pharmaceutical companies to supermarket chains.
+  - type: text
+    heading: The site
+    content: |-
+      Packaging buyers come from very different industries, so the navigation leads with the sectors Kennedy Smith works in: food manufacturing, pharmaceuticals, beauty and cosmetics, drinks and electronics. A buyer can go straight to the page that matches their own business.
 
-      Kennedy Smith sought a fresh digital presence that would enhance their online visibility, streamline user experience, and effectively communicate their legal expertise to both potential clients and partners. Understanding the importance of a responsive, intuitive design, they turned to our team to deliver a custom-built website that would not only showcase their services but also highlight their dedication to excellence in the legal industry.
-
-      With a focus on simplicity, functionality, and mobile compatibility, the new website serves as a modern digital representation of the firm’s core values and commitment to their clients.
+      The home page then covers what a buyer weighs up when choosing a supplier: why to work with a carton manufacturer directly, sustainability (Kennedy Smith is ISO 14001 certified), and its investment in packaging machinery. It handles short runs as well as large orders. A short enquiry form asks only for a name, an email address and a phone number.
 ---
