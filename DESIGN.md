@@ -173,13 +173,13 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Body Font:** Commissioner (`--font`, from `@fontsource-variable/commissioner`, SIL Open Font License), with its flare axis at 40 (`--font-flare`) so stroke ends flare slightly like Coconat's, and letter-spacing -0.015em (`--tracking`)
 **Label Font:** Commissioner
 
-**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. The footer name and case-study quotes are not headings and use Commissioner; the phone menu's page links are set in Coconat.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The name, which works as the logo (header at 1.25rem, footer at Headline size), and the phone menu's page links are set in Coconat.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
 - **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Coconat so they match the page title they travel into.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
-- **Headline** (400, up to 3.25rem, 1.2): footer name, case-study quotes, "coming soon" heading, phone menu links (in Coconat).
+- **Headline** (400, up to 3.25rem, 1.2): footer name (in Coconat), case-study quotes, "coming soon" heading, phone menu links (in Coconat).
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Education History". "Selected work" on the home page is deliberately a small UI-size label in Commissioner, not a Title.
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
 - **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text.
