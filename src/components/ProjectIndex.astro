@@ -12,9 +12,11 @@ interface Props {
   categoriesVary: boolean;
   // Tag rows with their types of work, for the filter on My Work
   filterable?: boolean;
+  // On phones: smaller names and smaller, full-white arrows (used on My Work)
+  compact?: boolean;
 }
 
-const { projects, categoriesVary, filterable = false } = Astro.props;
+const { projects, categoriesVary, filterable = false, compact = false } = Astro.props;
 
 // What appears beside the pointer when a project is hovered: the project's
 // preview video, otherwise its cover image, otherwise one of the placeholder
@@ -38,7 +40,7 @@ const peeks: Peek[] = await Promise.all(
 const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.video!])).entries()];
 ---
 
-<div class="project-index">
+<div class:list={['project-index', { 'is-compact': compact }]}>
   <ul class="index">
     {projects.map((item, i) => (
       <li data-categories={filterable ? item.data.categories.map(slugify).join(' ') : undefined}>
@@ -270,6 +272,18 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
   .row:is(:hover, :focus-visible) :global(.row-arrow) {
     opacity: 1;
     translate: -0.4rem 0;
+  }
+
+  /* Compact list on phones (My Work) */
+  @media (max-width: 47.99rem) {
+    .is-compact .row-name {
+      font-size: 1.375rem;
+    }
+
+    .is-compact .row :global(.row-arrow) {
+      width: 1.25rem;
+      opacity: 1;
+    }
   }
 
   @media (min-width: 48rem) {
