@@ -24,7 +24,7 @@ typography:
     letterSpacing: "-0.015em"
   index:
     fontFamily: "Coconat, Georgia, Times New Roman, serif"
-    fontSize: "clamp(1.6rem, 4.45vw + 0.6rem, 5.25rem)"
+    fontSize: "clamp(1.6rem, 1.6vw + 1.1rem, 3rem)"
     fontWeight: 400
     lineHeight: 1.08
     letterSpacing: "-0.01em"
@@ -177,7 +177,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
-- **Index** (400, about 1.7rem on phones up to 5.25rem, 1.08): client names in the home project index, in Coconat so they match the page title they travel into. On My Work, phones get a compact list (`compact`): names at 1.375rem and arrows at 20px in full white instead of 55% opacity.
+- **Index** (400, about 1.6rem on phones, 2.5rem on a laptop, 3rem at most, 1.08): client names in the home project index, in Coconat so they match the page title they travel into. On My Work, phones get a compact list (`compact`): names at 1.375rem and arrows at 20px in full white instead of 55% opacity.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
 - **Headline** (400, up to 3.25rem, 1.2): footer name (in Coconat), case-study quotes, "coming soon" heading, phone menu links (in Coconat).
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Education History". "Selected work" on the home page is deliberately a small UI-size label in Commissioner, not a Title.

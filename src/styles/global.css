@@ -39,7 +39,7 @@
   --h3: clamp(1.4rem, 0.5vw + 1.28rem, 1.75rem);
   --h4: clamp(1.2rem, 0.2vw + 1.15rem, 1.35rem);
   --display: clamp(2.75rem, 4.6vw + 1.1rem, 5.75rem);   /* homepage headline */
-  --index: clamp(1.6rem, 4.45vw + 0.6rem, 5.25rem);     /* project names in the homepage list (about 1.7rem on phones) */
+  --index: clamp(1.6rem, 1.6vw + 1.1rem, 3rem);         /* project names in the lists: about 1.6rem on phones, 2.5rem on a laptop, 3rem max */
 
   --gutter: clamp(1.25rem, 3.9vw, 3.5rem);
   --space-m: clamp(1.5rem, 1.2vw + 1.2rem, 2.4rem);
