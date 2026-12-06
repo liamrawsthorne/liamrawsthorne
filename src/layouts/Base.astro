@@ -62,6 +62,13 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // The logo's plum-bar reveal plays once per visit, on the first page someone lands on
+      try {
+        if (!sessionStorage.getItem('logo-revealed')) {
+          document.documentElement.classList.add('logo-reveal');
+          sessionStorage.setItem('logo-revealed', '1');
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>

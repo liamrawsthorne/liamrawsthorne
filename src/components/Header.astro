@@ -18,7 +18,10 @@ const nav = [
 
 <header class="site-header">
   <div class="bar container">
-    <a class="name" href={url('/')}>{site.name}<span class="dot" aria-hidden="true">.</span></a>
+    <a class="name" href={url('/')}>
+      <span class="name-text">{site.name}<span class="dot" aria-hidden="true">.</span></span>
+      <span class="logo-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    </a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
       <span class="bars" aria-hidden="true"><span></span><span></span></span>
@@ -132,6 +135,76 @@ const nav = [
     font-size: 1.25rem;
     letter-spacing: -0.02em;
     line-height: 1.2;
+  }
+
+  /*
+    First landing on the site: the logo arrives the way a project does.
+    Five plum bars rise over it one after another, then carry on up and away,
+    and the name is there underneath (same bars, stagger and easing as opening
+    a project). Plays once per visit; see the inline script in Base.astro.
+  */
+  .logo-bars {
+    position: absolute;
+    inset: -0.2em -0.3em;
+    pointer-events: none;
+  }
+
+  .logo-bars span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(20% + 1px);
+    background: var(--primary);
+    scale: 1 0;
+  }
+
+  .logo-bars span:nth-child(1) { left: 0; }
+  .logo-bars span:nth-child(2) { left: 20%; animation-delay: 0.05s; }
+  .logo-bars span:nth-child(3) { left: 40%; animation-delay: 0.1s; }
+  .logo-bars span:nth-child(4) { left: 60%; animation-delay: 0.15s; }
+  .logo-bars span:nth-child(5) { left: 80%; animation-delay: 0.2s; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.logo-reveal) .logo-bars span {
+      animation-name: logo-bar;
+      animation-duration: 1.3s;
+      animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+      animation-fill-mode: both;
+    }
+
+    /* Hidden until the bars have covered it, then left for them to uncover */
+    :global(.logo-reveal) .name-text {
+      animation: logo-name 1.5s step-end both;
+    }
+  }
+
+  @keyframes logo-bar {
+    0% {
+      scale: 1 0;
+      transform-origin: bottom;
+    }
+    35% {
+      scale: 1 1;
+      transform-origin: bottom;
+    }
+    65% {
+      scale: 1 1;
+      transform-origin: top;
+    }
+    100% {
+      scale: 1 0;
+      transform-origin: top;
+    }
+  }
+
+  /* Swaps while all five bars cover it (0.66s to 0.85s in) */
+  @keyframes logo-name {
+    0% {
+      visibility: hidden;
+    }
+    50% {
+      visibility: visible;
+    }
   }
 
   /* The logo signs off with a plum full stop */
