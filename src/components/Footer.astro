@@ -14,7 +14,7 @@ const nav = [
 <footer class="footer">
   <div class="container inner">
     <div class="sign">
-      <a class="name" href={url('/')}>{site.name}</a>
+      <a class="name" href={url('/')}>{site.name}<span class="dot" aria-hidden="true">.</span></a>
       {site.tagline && <p>{site.tagline}</p>}
     </div>
 
@@ -51,8 +51,15 @@ const nav = [
     font-family: var(--font-heading);
     font-size: var(--h1);
     line-height: 1.1;
-    letter-spacing: normal;
+    letter-spacing: -0.02em;
     text-decoration: none;
+  }
+
+  .dot {
+    color: var(--plum-tint);
+    font-size: 1.45em;
+    line-height: 0;
+    margin-left: 0.01em;
   }
 
   .sign p,

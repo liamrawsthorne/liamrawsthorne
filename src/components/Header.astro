@@ -18,7 +18,7 @@ const nav = [
 
 <header class="site-header">
   <div class="bar container">
-    <a class="name" href={url('/')}>{site.name}</a>
+    <a class="name" href={url('/')}>{site.name}<span class="dot" aria-hidden="true">.</span></a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
       <span class="bars" aria-hidden="true"><span></span><span></span></span>
@@ -130,8 +130,17 @@ const nav = [
     z-index: 2;
     font-family: var(--font-heading);
     font-size: 1.25rem;
-    letter-spacing: normal;
+    letter-spacing: -0.02em;
     line-height: 1.2;
+  }
+
+  /* The logo signs off with a plum full stop */
+  .dot {
+    color: var(--plum-tint);
+    /* Coconat's full stop is tiny, so it's drawn larger to read as plum */
+    font-size: 1.45em;
+    line-height: 0;
+    margin-left: 0.01em;
   }
 
   ul {

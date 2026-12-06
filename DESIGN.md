@@ -173,7 +173,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Body Font:** Commissioner (`--font`, from `@fontsource-variable/commissioner`, SIL Open Font License), with its flare axis at 40 (`--font-flare`) so stroke ends flare slightly like Coconat's, and letter-spacing -0.015em (`--tracking`)
 **Label Font:** Commissioner
 
-**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The name, which works as the logo (header at 1.25rem, footer at Headline size), and the phone menu's page links are set in Coconat.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The logo is the name in Coconat, tracked -0.02em and signed off with a full stop in Plum Tint (#e9b3cd): "Liam Rawsthorne." (header at 1.25rem, footer at Headline size; the full stop is hidden from screen readers). The phone menu's page links are set in Coconat too.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
