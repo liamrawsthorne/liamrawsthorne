@@ -152,9 +152,9 @@ A near-black and white world with a single saturated plum and a family of plum s
 - **Plum Blush** (`plum-tint`): plum for use on ink, where full plum lacks contrast: the cursor ring, the caret, the solid-button hover on dark ground, and in case studies the quote marks, result figures and the "next project" arrow.
 
 ### Neutral
-- **Ink** (`ink`): the page ground, footer, mobile menu, and text on white sections.
+- **Ink** (`ink`): the page ground, mobile menu, and text on white sections.
 - **White** (`white`): text on ink and plum, the paper ground of the home page's About section (`.light`), focus outlines on dark.
-- **Ash** (`muted`): secondary text on ink (row meta, intro text, footer sign-off and legal line).
+- **Ash** (`muted`): secondary text on ink (row meta, intro text).
 - **Graphite** (`muted-on-light`): secondary text on white (the About section's fact labels, the viewer's loading line).
 - **Plum Veil** (`on-plum-muted`): secondary text on plum (header nav at rest, ledes, back link, row meta while hovered).
 - **Rules** (`line-on-dark`, `line-on-light`): 1px dividers between index rows, facts and sections.
@@ -173,7 +173,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Body Font:** Commissioner (`--font`, from `@fontsource-variable/commissioner`, SIL Open Font License), with its flare axis at 40 (`--font-flare`) so stroke ends flare slightly like Coconat's, and letter-spacing -0.015em (`--tracking`)
 **Label Font:** Commissioner
 
-**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The logo is the name in Coconat, tracked -0.02em and signed off with a full stop in Plum Tint (#e9b3cd): "Liam Rawsthorne." (header at 1.25rem, footer at Headline size; the full stop is hidden from screen readers). The phone menu's page links are set in Coconat too.
+**Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The logo is the name in Coconat, tracked -0.02em and signed off with a full stop in Plum Tint (#e9b3cd): "Liam Rawsthorne." (header at 1.25rem, footer at Headline size; the full stop is hidden from screen readers). On the plum footer the full stop is Ink. The phone menu's page links are set in Coconat too.
 
 ### Hierarchy
 - **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
@@ -261,6 +261,8 @@ Every page below its header sits on Ink, like the home page: My Work, My Resume,
 
 ### Navigation
 Header sticks to the top of every page on a solid Ink backing, in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s); its page links are in Coconat. Once the page scrolls, the header tightens (padding 1.8rem to 0.9rem, 0.4s) and gains a 25% white hairline underneath. There is no separate floating contact bar or button on phones.
+
+Footer is Plum on every page, with white text, Plum Veil sign-off and legal line, and a 30% white rule above the legal line. As it first scrolls into view (25% visible), five plum bars rise from its bottom edge one after another (0.7s each, 0.05s apart, cubic-bezier(0.76, 0, 0.24, 1)) to fill it from ink, the same bars as opening a project but staying put. Under reduced motion, or without scripts, it is simply plum. On the home page a 30% white hairline separates it from the plum closing section above.
 
 ### Cursor ring (signature)
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.

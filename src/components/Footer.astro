@@ -12,6 +12,8 @@ const nav = [
 ---
 
 <footer class="footer">
+  <!-- Plum bars that rise to fill the footer as it scrolls into view -->
+  <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <div class="container inner">
     <div class="sign">
       <a class="name" href={url('/')}>{site.name}<span class="dot" aria-hidden="true">.</span></a>
@@ -34,12 +36,92 @@ const nav = [
   </div>
 </footer>
 
+<script>
+  // Raise the bars the first time the footer comes into view
+  const footer = document.querySelector<HTMLElement>('.footer');
+  if (footer && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          footer.classList.add('is-in');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(footer);
+  } else {
+    footer?.classList.add('is-in');
+  }
+</script>
+
 <style>
+  /*
+    Plum, like the closing section. With scripts on, it starts as ink and five
+    plum bars rise from the bottom one after another to fill it, the same bars
+    (and easing) as opening a project, but they stay rather than carry on up.
+  */
   .footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding-block: clamp(3rem, 6vw, 5rem) 2rem;
-    background: var(--ink);
+    background: var(--primary);
     color: var(--white);
     font-size: var(--text-m);
+  }
+
+  :global(.js) .footer {
+    background: var(--ink);
+  }
+
+  .bars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .bars span {
+    position: absolute;
+    bottom: 0;
+    width: calc(20% + 1px);
+    height: 100%;
+    background: var(--primary);
+    transform-origin: bottom;
+  }
+
+  .bars span:nth-child(1) { left: 0; }
+  .bars span:nth-child(2) { left: 20%; transition-delay: 0.05s; }
+  .bars span:nth-child(3) { left: 40%; transition-delay: 0.1s; }
+  .bars span:nth-child(4) { left: 60%; transition-delay: 0.15s; }
+  .bars span:nth-child(5) { left: 80%; transition-delay: 0.2s; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .bars span {
+      scale: 1 0;
+      transition-property: scale;
+      transition-duration: 0.7s;
+      transition-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    :global(.js) .is-in .bars span {
+      scale: 1 1;
+    }
+
+    /* The full stop shows in plum tint on ink, then turns ink once the plum is in */
+    :global(.js) .dot {
+      color: var(--plum-tint);
+      transition: color 0.3s ease 0.45s;
+    }
+
+    :global(.js) .is-in .dot {
+      color: var(--ink);
+    }
+  }
+
+  /* On the home page the plum closing section sits right above, so a hairline keeps the two apart */
+  :global(#main:has(> .close:last-child)) + .footer {
+    border-top: 1px solid rgb(255 255 255 / 0.3);
   }
 
   .inner {
@@ -55,8 +137,9 @@ const nav = [
     text-decoration: none;
   }
 
+  /* Ink on plum */
   .dot {
-    color: var(--plum-tint);
+    color: var(--ink);
     font-size: 1.45em;
     line-height: 0;
     margin-left: 0.01em;
@@ -64,7 +147,7 @@ const nav = [
 
   .sign p,
   .legal {
-    color: var(--muted);
+    color: var(--on-plum-muted);
   }
 
   .sign p {
@@ -89,7 +172,7 @@ const nav = [
 
   .legal {
     padding-top: 1.5rem;
-    border-top: 1px solid var(--line-on-dark);
+    border-top: 1px solid rgb(255 255 255 / 0.3);
     font-size: var(--text-s);
   }
 
