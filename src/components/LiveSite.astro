@@ -74,14 +74,16 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     frame.addEventListener('load', () => viewer.classList.add('is-loaded'), { once: true });
 
     // On a phone the viewer is narrower than a real phone screen, which
-    // squashes the site's mobile layout. So the site is laid out at least
-    // PHONE_WIDTH wide, then shrunk to fit the viewer.
-    const PHONE_WIDTH = 390;
+    // squashes the site's mobile layout. So when the viewer is narrower than
+    // PHONE_FRAME, the site is laid out LAYOUT_WIDTH wide (a large phone),
+    // then shrunk to fit. Raise LAYOUT_WIDTH to show it smaller still.
+    const PHONE_FRAME = 390;   // the desktop Phone view's width, left unscaled
+    const LAYOUT_WIDTH = 430;
     const screen = viewer.querySelector<HTMLElement>('.page');
     if (screen && 'ResizeObserver' in window) {
       new ResizeObserver(([entry]) => {
         const width = entry.contentRect.width;
-        const zoom = width > 0 && width < PHONE_WIDTH ? width / PHONE_WIDTH : 1;
+        const zoom = width > 0 && width < PHONE_FRAME ? width / LAYOUT_WIDTH : 1;
         screen.style.setProperty('--zoom', String(zoom));
       }).observe(screen);
     }
