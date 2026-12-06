@@ -18,21 +18,23 @@ const categoriesVary = categoriesOf(projects).length > 1;
 <Base page="home">
   <section class="intro" aria-labelledby="intro-title">
     <div class="container intro-grid">
-      <h1 id="intro-title" class="statement" style={`--words: ${words.length}`}>
-        {words.map((word, i) => (
-          <>
-            <span class="w"><span style={`--i: ${i}`}>{word}</span></span>{i < words.length - 1 && ' '}
-          </>
-        ))}
-      </h1>
-
-      <div class="intro-side">
+      <div class="intro-main">
         {site.openForRoles && (
           <p class="status">
             <span class="dot" aria-hidden="true"></span>
             {site.statusText}
           </p>
         )}
+        <h1 id="intro-title" class="statement" style={`--words: ${words.length}`}>
+          {words.map((word, i) => (
+            <>
+              <span class="w"><span style={`--i: ${i}`}>{word}</span></span>{i < words.length - 1 && ' '}
+            </>
+          ))}
+        </h1>
+      </div>
+
+      <div class="intro-side">
         {site.intro && <p class="intro-text">{site.intro}</p>}
         <div class="intro-actions">
           {projects.length > 0 && (
@@ -133,6 +135,12 @@ const categoriesVary = categoriesOf(projects).length > 1;
     gap: 2.5rem;
   }
 
+  /* The "open to roles" line sits above the headline */
+  .intro-main {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
   .statement {
     max-width: 21ch;
     font-size: var(--display);
@@ -165,6 +173,8 @@ const categoriesVary = categoriesOf(projects).length > 1;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    font-size: var(--text-m);
+    line-height: 1.45;
   }
 
   .dot {
@@ -224,6 +234,11 @@ const categoriesVary = categoriesOf(projects).length > 1;
     .intro-side {
       animation: arrive 0.9s var(--ease-out) both;
       animation-delay: calc(var(--words) * 45ms + 250ms);
+    }
+
+    .status {
+      animation: arrive 0.9s var(--ease-out) both;
+      animation-delay: 60ms;
     }
   }
 

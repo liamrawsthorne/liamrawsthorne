@@ -198,7 +198,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no max-width container on the page itself, so rules and plum fields run edge to edge. Section rhythm comes from `section` (4rem to about 8.4rem) and inside-section rhythm from `space-m`.
 
-The home page opens with a 8fr / 4fr grid from 64rem: the display statement left, the status, role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall: ink on My Work, plum on My Resume and Contact) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
+The home page opens with a 8fr / 4fr grid from 64rem: the "open to roles" status line over the display statement on the left, the role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall, in Ink) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
 
 Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), and 64rem.
 
