@@ -1,5 +1,6 @@
 ---
 title: "Accountants Plus"
+summary: "A website for an accountancy firm serving businesses and individuals across Central Lanarkshire, Glasgow and West Lothian, with a page for each of its accounting, tax and specialist services."
 industry: Accountancy
 tools: WordPress, Bricks, Automatic.css
 categories:
