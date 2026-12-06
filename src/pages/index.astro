@@ -228,17 +228,17 @@ const categoriesVary = categoriesOf(projects).length > 1;
   @media (prefers-reduced-motion: no-preference) {
     .w > span {
       animation: rise 1s var(--ease-out) both;
-      animation-delay: calc(var(--i) * 45ms + 120ms);
+      animation-delay: calc(var(--i) * 45ms + 120ms + var(--intro-delay, 0s));
     }
 
     .intro-side {
       animation: arrive 0.9s var(--ease-out) both;
-      animation-delay: calc(var(--words) * 45ms + 250ms);
+      animation-delay: calc(var(--words) * 45ms + 250ms + var(--intro-delay, 0s));
     }
 
     .status {
       animation: arrive 0.9s var(--ease-out) both;
-      animation-delay: 60ms;
+      animation-delay: calc(60ms + var(--intro-delay, 0s));
     }
   }
 

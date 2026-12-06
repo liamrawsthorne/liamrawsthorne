@@ -234,6 +234,7 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
   @media (prefers-reduced-motion: no-preference) {
     .media :global(img) {
       animation: settle 1.8s var(--ease-out) both;
+      animation-delay: var(--intro-delay, 0s);
     }
 
     @keyframes settle {

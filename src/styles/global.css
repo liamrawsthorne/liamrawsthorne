@@ -52,6 +52,7 @@
   /* Stacking order, lowest first */
   --z-peek: 30;
   --z-header: 50;
+  --z-preloader: 80;   /* first-landing name preloader, over the header */
   --z-cursor: 90;
   --z-skip: 100;
 

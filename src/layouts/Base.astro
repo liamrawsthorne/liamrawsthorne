@@ -79,6 +79,48 @@ const person = {
     </main>
     <Footer />
 
+    <!--
+      First landing only: the name builds itself large in the middle of the
+      screen from the transition's five columns, then glides up and shrinks
+      into its place in the header as the page shows through.
+    -->
+    <div class="preloader" aria-hidden="true">
+      <span class="pre-name">
+        <span class="pre-sizer">{site.name}<span class="pre-dot">.</span></span>
+        {[1, 2, 3, 4, 5].map(() => (
+          <span class="pre-col"><span class="pre-col-in">{site.name}<span class="pre-dot">.</span></span></span>
+        ))}
+      </span>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const preloader = document.querySelector<HTMLElement>('.preloader');
+      const preName = preloader?.querySelector<HTMLElement>('.pre-name');
+      const target = document.querySelector<HTMLElement>('.site-header .name-text');
+      const moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      if (root.classList.contains('logo-reveal') && moving && preloader && preName && target) {
+        (async () => {
+          // Let the five columns finish rising (0.15s start, 0.2s stagger, 0.75s each)
+          await wait(1150);
+          // Fly from the middle of the screen to the header logo
+          const from = preName.getBoundingClientRect();
+          const to = target.getBoundingClientRect();
+          preName.style.setProperty('--dx', `${to.left - from.left}px`);
+          preName.style.setProperty('--dy', `${to.top - from.top}px`);
+          preName.style.setProperty('--s', String(to.width / from.width));
+          preloader.classList.add('is-moving');
+          await wait(850);
+          root.classList.add('logo-landed');
+          preloader.remove();
+        })();
+      } else {
+        preloader?.remove();
+      }
+    </script>
+
 
     <script>
       // A ring that trails the pointer. Only for mouse and trackpad users;
@@ -215,6 +257,96 @@ const person = {
       .menu-open,
       .menu-open body {
         overflow: hidden;
+      }
+
+      /* Preloader (first landing only; see the markup above) */
+      .preloader {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        /* Page intros wait for it */
+        .logo-reveal {
+          --intro-delay: 1.25s;
+        }
+
+        .logo-reveal .preloader {
+          position: fixed;
+          inset: 0;
+          z-index: var(--z-preloader);
+          display: grid;
+          place-items: center;
+          background-color: var(--ink);
+          /* Failsafe: gone after 4s even if its script never runs */
+          animation: preloader-failsafe 0s 4s forwards;
+        }
+
+        .logo-reveal .pre-col-in {
+          animation: pre-rise 0.75s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+        }
+
+        .pre-col:nth-child(3) .pre-col-in { animation-delay: 0.2s; }
+        .pre-col:nth-child(4) .pre-col-in { animation-delay: 0.25s; }
+        .pre-col:nth-child(5) .pre-col-in { animation-delay: 0.3s; }
+        .pre-col:nth-child(6) .pre-col-in { animation-delay: 0.35s; }
+
+        /* The page shows through as the name flies up into the header */
+        .preloader.is-moving {
+          background-color: transparent;
+          transition: background-color 0.55s ease 0.1s;
+        }
+
+        .preloader.is-moving .pre-name {
+          transform: translate(var(--dx), var(--dy)) scale(var(--s));
+          transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+      }
+
+      .pre-name {
+        position: relative;
+        color: var(--white);
+        font-family: var(--font-heading);
+        font-size: clamp(1.9rem, 8.5vw, 4.75rem);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+        transform-origin: 0 0;
+      }
+
+      .pre-sizer {
+        visibility: hidden;
+      }
+
+      .pre-dot {
+        color: var(--plum-tint);
+      }
+
+      /* Each copy shows one fifth of the name, the same columns as the transition */
+      .pre-col {
+        position: absolute;
+        inset: 0;
+      }
+
+      .pre-col:nth-child(2) { clip-path: inset(0 80% 0 0); }
+      .pre-col:nth-child(3) { clip-path: inset(0 60% 0 20%); }
+      .pre-col:nth-child(4) { clip-path: inset(0 40% 0 40%); }
+      .pre-col:nth-child(5) { clip-path: inset(0 20% 0 60%); }
+      .pre-col:nth-child(6) { clip-path: inset(0 0 0 80%); }
+
+      .pre-col-in {
+        display: block;
+      }
+
+      @keyframes pre-rise {
+        from {
+          translate: 0 110%;
+        }
+      }
+
+      @keyframes preloader-failsafe {
+        to {
+          visibility: hidden;
+        }
       }
     </style>
   </body>
