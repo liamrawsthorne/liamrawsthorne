@@ -20,7 +20,11 @@ const nav = [
   <div class="bar container">
     <a class="name" href={url('/')}>
       <span class="name-text">{site.name}<span class="dot" aria-hidden="true">.</span></span>
-      <span class="logo-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+      <span class="logo-cols" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map(() => (
+          <span class="col"><span class="col-in">{site.name}<span class="dot">.</span></span></span>
+        ))}
+      </span>
     </a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
@@ -138,72 +142,73 @@ const nav = [
   }
 
   /*
-    First landing on the site: the logo arrives the way a project does.
-    Five plum bars rise over it one after another, then carry on up and away,
-    and the name is there underneath (same bars, stagger and easing as opening
-    a project). Plays once per visit; see the inline script in Base.astro.
+    First landing on the site: the name builds itself from the same five
+    columns the project transition uses. Five copies of the name, each
+    showing one fifth, rise into place one after another; then the real
+    name takes over. Plays once per visit; see the inline script in Base.astro.
   */
-  .logo-bars {
+  .logo-cols {
+    display: none;
     position: absolute;
-    inset: -0.2em -0.3em;
+    inset: 0;
     pointer-events: none;
   }
 
-  .logo-bars span {
+  .col {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: calc(20% + 1px);
-    background: var(--primary);
-    scale: 1 0;
+    inset: 0;
   }
 
-  .logo-bars span:nth-child(1) { left: 0; }
-  .logo-bars span:nth-child(2) { left: 20%; animation-delay: 0.05s; }
-  .logo-bars span:nth-child(3) { left: 40%; animation-delay: 0.1s; }
-  .logo-bars span:nth-child(4) { left: 60%; animation-delay: 0.15s; }
-  .logo-bars span:nth-child(5) { left: 80%; animation-delay: 0.2s; }
+  .col:nth-child(1) { clip-path: inset(0 80% 0 0); }
+  .col:nth-child(2) { clip-path: inset(0 60% 0 20%); }
+  .col:nth-child(3) { clip-path: inset(0 40% 0 40%); }
+  .col:nth-child(4) { clip-path: inset(0 20% 0 60%); }
+  .col:nth-child(5) { clip-path: inset(0 0 0 80%); }
+
+  .col-in {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .col:nth-child(2) .col-in { animation-delay: 0.05s; }
+  .col:nth-child(3) .col-in { animation-delay: 0.1s; }
+  .col:nth-child(4) .col-in { animation-delay: 0.15s; }
+  .col:nth-child(5) .col-in { animation-delay: 0.2s; }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(.logo-reveal) .logo-bars span {
-      animation-name: logo-bar;
-      animation-duration: 1.3s;
+    :global(.logo-reveal) .logo-cols {
+      display: block;
+      animation: logo-cols-out 1s step-end both;
+    }
+
+    :global(.logo-reveal) .col-in {
+      animation-name: logo-col-rise;
+      animation-duration: 0.75s;
       animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
       animation-fill-mode: both;
     }
 
-    /* Hidden until the bars have covered it, then left for them to uncover */
+    /* The real name waits underneath until the columns are in place */
     :global(.logo-reveal) .name-text {
-      animation: logo-name 1.5s step-end both;
+      animation: logo-name-in 1s step-end both;
     }
   }
 
-  @keyframes logo-bar {
-    0% {
-      scale: 1 0;
-      transform-origin: bottom;
-    }
-    35% {
-      scale: 1 1;
-      transform-origin: bottom;
-    }
-    65% {
-      scale: 1 1;
-      transform-origin: top;
-    }
-    100% {
-      scale: 1 0;
-      transform-origin: top;
+  @keyframes logo-col-rise {
+    from {
+      translate: 0 110%;
     }
   }
 
-  /* Swaps while all five bars cover it (0.66s to 0.85s in) */
-  @keyframes logo-name {
-    0% {
+  @keyframes logo-cols-out {
+    to {
       visibility: hidden;
     }
-    50% {
-      visibility: visible;
+  }
+
+  @keyframes logo-name-in {
+    from {
+      visibility: hidden;
     }
   }
 
