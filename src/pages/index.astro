@@ -344,10 +344,14 @@ const categoriesVary = categoriesOf(projects).length > 1;
     justify-items: start;
   }
 
+  /* The text and facts fill the whole right-hand column */
+  .about-body .prose {
+    max-width: none;
+  }
+
   .facts {
     display: grid;
     width: 100%;
-    max-width: 34rem;
     font-size: var(--text-m);
   }
 
