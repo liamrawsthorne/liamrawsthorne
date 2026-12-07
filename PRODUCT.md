@@ -16,7 +16,7 @@ Liam Rawsthorne's personal portfolio. Its job is to get Liam interviews for prod
 
 ## Positioning
 
-A product and web designer who also builds, with UX training behind the design. Liam holds an MSc in User Experience Design (Edinburgh Napier University, 2021) and a BSc in Web Design and Development (Edinburgh Napier, 2017), and since July 2021 has designed and developed client websites at Soapbox Digital Media. The work shown is real, shipped client work, not concept pieces.
+A product and UX designer who also builds, with UX training behind the design. Liam holds an MSc in User Experience Design (Edinburgh Napier University, 2021) and a BSc in Web Design and Development (Edinburgh Napier, 2017), and since July 2021 has designed and developed client websites at Soapbox Digital Media. The work shown is real, shipped client work, not concept pieces.
 
 ## Operating Context
 
@@ -37,7 +37,7 @@ A product and web designer who also builds, with UX training behind the design. 
   - the plum colour and the serif typeface (Instrument Serif) stay;
   - the ring cursor that trails the pointer stays.
 - The "open for roles" status with the green dot is part of the site's voice.
-- Positioning: "product and web designer" (Liam's own wording, December 2026). Use it for the headline, tagline and status line.
+- Positioning: "product and UX designer", aimed at product and UX roles (Liam's own wording, December 2026). Use it for the headline, tagline, status line, hiring copy and link preview image. His experience is still described as web design and development (job titles, degrees, resume intro).
 - Voice: first person, plain and direct.
 
 ## Evidence on Hand

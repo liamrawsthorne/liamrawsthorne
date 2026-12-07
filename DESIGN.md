@@ -1,6 +1,6 @@
 ---
 name: Liam Rawsthorne
-description: Portfolio of a product and web designer who also builds. Ink ground, plum fields, Coconat headings over Commissioner.
+description: Portfolio of a product and UX designer who also builds. Ink ground, plum fields, Coconat headings over Commissioner.
 colors:
   primary: "#800040"
   plum-deep: "#19000c"
