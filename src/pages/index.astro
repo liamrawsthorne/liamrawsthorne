@@ -103,8 +103,10 @@ const categoriesVary = categoriesOf(projects).length > 1;
 
   <section class="close" aria-labelledby="close-title">
     <div class="container">
-      <h2 id="close-title" class="close-title">{site.contactHeading}</h2>
-      {site.contactText && <p class="close-text">{site.contactText}</p>}
+      <div class="close-head">
+        <h2 id="close-title" class="close-title">{site.contactHeading}</h2>
+        {site.contactText && <p class="close-text">{site.contactText}</p>}
+      </div>
 
       <div class="close-email">
         <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
@@ -154,9 +156,10 @@ const categoriesVary = categoriesOf(projects).length > 1;
     padding-bottom: clamp(3rem, 6vw, 5.5rem);
   }
 
+  /* Phones: one even rhythm down the hero (status, headline, intro, buttons) */
   .intro-grid {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.75rem;
   }
 
   /* The "open to roles" line sits above the headline */
@@ -232,7 +235,7 @@ const categoriesVary = categoriesOf(projects).length > 1;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
 
   @media (min-width: 64rem) {
@@ -404,11 +407,29 @@ const categoriesVary = categoriesOf(projects).length > 1;
     letter-spacing: -0.015em;
   }
 
+  .close-head {
+    display: grid;
+    gap: 1.25rem;
+  }
+
   .close-text {
     max-width: 36ch;
-    margin-top: 1.25rem;
     color: var(--on-plum-muted);
     font-size: var(--h4);
+  }
+
+  /* Laptop and up: heading left, paragraph in the right-hand column, same split as the hero */
+  @media (min-width: 64rem) {
+    .close-head {
+      grid-template-columns: minmax(0, 8fr) minmax(17rem, 4fr);
+      align-items: end;
+      gap: 4rem;
+    }
+
+    .close-text {
+      justify-self: end;
+      max-width: 22rem;
+    }
   }
 
   .close-email {

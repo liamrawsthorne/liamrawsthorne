@@ -203,6 +203,7 @@ const nav = [
     font-size: 1.25rem;
     letter-spacing: -0.02em;
     line-height: 1.2;
+    white-space: nowrap;
   }
 
   /*
@@ -287,6 +288,8 @@ const nav = [
     font-size: 1.45em;
     line-height: 0;
     margin-left: 0.01em;
+    /* Hangs outside the name's box, so the letters themselves sit dead centre */
+    margin-right: -0.188em;
   }
 
   ul {
@@ -428,6 +431,10 @@ const nav = [
       grid-template-columns: 1fr auto 1fr;
     }
 
+    .name {
+      justify-self: center;
+    }
+
     nav a,
     .contact a {
       font-size: 0.9375rem;
@@ -451,6 +458,13 @@ const nav = [
       grid-column: 3;
       grid-row: 1;
       justify-content: flex-end;
+    }
+  }
+
+  /* Wide enough for the links to fit a third each: three equal columns, the name dead centre */
+  @media (min-width: 72rem) {
+    .bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
