@@ -182,18 +182,11 @@ const nav = [
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     padding-block: 1.8rem;
-    transition:
-      padding-block 0.4s var(--ease-out),
-      padding-inline 0.4s var(--ease-out);
+    transition: padding-block 0.4s var(--ease-out);
   }
 
   .is-scrolled .bar {
-    padding-block: 0.9rem;
-  }
-
-  /* Sticky: the bar also draws in a little from the sides (not while the phone menu is open) */
-  .is-scrolled:not(.is-open) .bar {
-    padding-inline: calc(var(--gutter) + 0.75rem);
+    padding-block: 1.25rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
