@@ -25,7 +25,9 @@ export const transitionName = (item: PortfolioItem) => `project-${slugify(item.i
 // The short line beside a project's name, e.g. "UX research, design and build · 2024".
 // Shows "My role" when it's filled in. The type of work only appears when
 // projects differ, since the same label on every project says nothing.
+// The line beside a project's name in the index: its industry, then its role
+// (or type of work, when projects differ), then its year, whichever are set.
 export function metaOf(item: PortfolioItem, categoriesVary: boolean) {
   const what = item.data.role ?? (categoriesVary ? item.data.categories.join(', ') : '');
-  return [what, item.data.year].filter(Boolean).join(' · ');
+  return [item.data.industry, what, item.data.year].filter(Boolean).join(' · ');
 }
