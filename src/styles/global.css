@@ -45,7 +45,7 @@
   --gutter: clamp(1.25rem, 3.9vw, 3.5rem);
   --space-m: clamp(1.5rem, 1.2vw + 1.2rem, 2.4rem);
   --section-space: clamp(4rem, 5.89vw + 2.674rem, 8.4375rem);
-  --radius: 4px;
+  --radius: 0.25rem; /* buttons, toggles and small controls */
   --radius-xl: 11.25px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -228,7 +228,7 @@ a {
   min-height: 3rem;
   padding: 0.6rem 1.5rem;
   border: 1px solid currentColor;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
   font: inherit;

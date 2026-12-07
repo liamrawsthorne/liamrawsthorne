@@ -221,7 +221,7 @@ Flat. Depth comes from ground changes (ink, white, plum) and from layering durin
 
 ## Shapes
 
-Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons take a softer 11.25px corner (`xl`). Small utility controls (the live-site address) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline, a hovered link underline and the menu bars).
+Mostly square: sections, rows, plum fields, inputs and the history table have no radius. Images and the live-site page take a small 4px corner (`sm`). Buttons, the closing contact tiles and button-like controls (the viewer's Desktop/Phone toggle and "click to explore" label) take the same 0.25rem corner (`sm`). The live-site viewer frame keeps a softer 11.25px corner (`xl`). Small utility controls (the live-site address) are full pills. Circles appear only in the status dot and the cursor ring. Lines are always 1px (2px only for a focused input underline, a hovered link underline and the menu bars).
 
 ## Components
 
