@@ -20,7 +20,7 @@ typography:
     fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.25rem, 3vw + 1.1rem, 4rem)"
     fontWeight: 400
-    lineHeight: 1.04
+    lineHeight: 1.12
     letterSpacing: "-0.015em"
   display:
     fontFamily: "Coconat, Georgia, Times New Roman, serif"
@@ -182,7 +182,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The logo is the name in Coconat, tracked -0.02em and signed off with a full stop in Plum Tint (#e9b3cd): "Liam Rawsthorne." (header at 1.25rem, footer at Headline size; the full stop is hidden from screen readers). The full stop hangs outside the name's box (margin-right -0.188em), so the letters themselves sit dead centre in the header. On the plum footer the full stop is Ink. On the first page of a visit, a preloader builds the name large in the middle of an ink screen from the transition's five columns (each rising from below, 0.75s, 0.05s apart, cubic-bezier(0.76, 0, 0.24, 1)), then the name glides up and shrinks into its place in the header (0.8s, same easing) while the ink fades to show the page. Page intros wait for it (`--intro-delay`, 1.25s). It plays once per visit (sessionStorage), and not at all under reduced motion; a 4s CSS failsafe clears it if its script never runs. Hovering the name or any header link (page links, email, phone) rolls its letters: each slides up out of a one-line window while a copy rolls in from below (0.6s, 25ms after the letter before), copied over the text at its exact kerned positions. Mouse and trackpad only, and not under reduced motion. On the home page, clicking the name scrolls to the top instead of reloading. The phone menu's page links are set in Coconat too.
 
 ### Hierarchy
-- **Hero** (400, 2.25rem on phones, about 3.8rem on a laptop, 4rem at most, 1.04): the home statement. Max 21ch.
+- **Hero** (400, 2.25rem on phones, about 3.8rem on a laptop, 4rem at most, 1.12): the home statement; the closing title uses the same size at 1.04. Max 21ch.
 - **Display** (400, up to 5.75rem, 1.04): the closing "Hiring for…" line and project titles. Max about 14–21ch.
 - **Index** (400, about 1.6rem on phones, 2.5rem on a laptop, 3rem at most, 1.08): client names in the home project index, in Coconat so they match the page title they travel into. On My Work, phones get a compact list (`compact`): names at 1.375rem and arrows at 20px in full white instead of 55% opacity.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
