@@ -136,14 +136,14 @@ components:
 
 **Creative North Star: "The Ruled Index"**
 
-The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a tightly set, softly flared sans, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, and owns the whole closing section.
+The site reads like a printed index of shipped work: an ink-black page divided by hairline white rules, headings set large in Coconat over a tightly set, softly flared sans, and plum used as a field of colour rather than a detail. The project list is the page. Client names are set at display size in ruled rows, and plum wipes across a row when it is hovered, rises in bars to open a project, and fills the footer.
 
-Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages, their headers included, stay on the same ink; plum is reserved for the row sweep, the rising bars and the closing section. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
+Density is low and the scale is high. There are two faces, each at one weight; hierarchy comes only from size, tone (white, muted grey, plum-white) and the rules between things. Inner pages, their headers included, stay on the same ink; plum is reserved for the row sweep, the rising bars and the footer. Motion is slow and eased: words rise into place, plum sweeps, a project name travels from the index into its page title, and a plum ring trails the pointer.
 
 **Key Characteristics:**
 - Coconat Regular for headings and project names (up to a 5.75rem display line); Commissioner at weight 400, tracked -0.015em with its flare at 40, for everything else.
 - Ink #111 ground with 1px rules; white paper sections on inner pages.
-- Plum arrives as a full-bleed field: row sweep, rising bars, closing section.
+- Plum arrives as a full-bleed field: row sweep, rising bars, footer.
 - Flat surfaces; no cards, no shadows at rest.
 - One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) for everything that travels.
 
@@ -152,7 +152,7 @@ Density is low and the scale is high. There are two faces, each at one weight; h
 A near-black and white world with a single saturated plum and a family of plum shades derived from it.
 
 ### Primary
-- **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the closing section, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
+- **Plum** (`primary`): the only accent. Fills the index-row hover sweep, the footer, the "Click to explore" label, text selection, and solid buttons on hover on the home page's white About section.
 - **Plum Shadow** (`plum-mid`): the scrollbar thumb.
 - **Plum Night** (`plum-deep`): the ground behind case-study media and preview videos while they load.
 - **Plum Blush** (`plum-tint`): plum for use on ink, where full plum lacks contrast: the cursor ring, the caret, the solid-button hover on dark ground, and in case studies the quote marks, result figures and the "next project" arrow.
@@ -269,7 +269,7 @@ Every page below its header sits on Ink, like the home page: My Work, My Resume,
 ### Navigation
 Header sticks to the top of every page on a solid Ink backing, in white UI text: nav left, name centred, email and phone right from 60rem. Nav links rest in Plum Veil and turn white on hover or when current. Below 60rem a menu icon (two white bars, 24px wide, 2px tall, 4px apart, in a 44px tap target) opens a full-screen ink menu with links at Headline size; the bars cross into an X while it's open (0.4s); its page links are in Coconat. Its page and contact links are set in Coconat (0.9375rem on desktop). Once the page scrolls, the header tightens (padding 1.8rem to 1.25rem, 0.4s) and gains a 25% white hairline underneath. There is no separate floating contact bar or button on phones.
 
-Footer is Plum on every page, with white text, Plum Veil sign-off and legal line, and a 30% white rule above the legal line. As it first scrolls into view (25% visible), five plum bars rise from its bottom edge one after another (0.7s each, 0.05s apart, cubic-bezier(0.76, 0, 0.24, 1)) to fill it from ink, the same bars as opening a project but staying put. Under reduced motion, or without scripts, it is simply plum. On the home page a 30% white hairline separates it from the plum closing section above.
+Footer is Plum on every page, with white text, Plum Veil sign-off and legal line, and a 30% white rule above the legal line. As it first scrolls into view (25% visible), five plum bars rise from its bottom edge one after another (0.7s each, 0.05s apart, cubic-bezier(0.76, 0, 0.24, 1)) to fill it from ink, the same bars as opening a project but staying put. Under reduced motion, or without scripts, it is simply plum.
 
 ### Cursor ring (signature)
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.
@@ -281,7 +281,7 @@ Full plum field: Display title, Lead text in Plum Veil, the email address set hu
 
 ### Do:
 - **Do** set headings and project names in Coconat Regular and everything else in Commissioner, both at weight 400, and build hierarchy from the type scale tokens.
-- **Do** use Plum as a full field (row sweep, rising bars, closing section) and Plum Blush for plum lines or text on ink.
+- **Do** use Plum as a full field (row sweep, rising bars, footer) and Plum Blush for plum lines or text on ink.
 - **Do** divide content with 1px rules (`line-on-dark` / `line-on-light`) rather than boxes or cards.
 - **Do** move things with `cubic-bezier(0.16, 1, 0.3, 1)` and give every movement a reduced-motion fallback (fade, or no movement).
 - **Do** keep inner pages on Ink, with secondary text in Ash and rules in `line-on-dark`, so the whole site reads as one dark room.
