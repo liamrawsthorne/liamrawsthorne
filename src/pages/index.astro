@@ -111,13 +111,37 @@ const categoriesVary = categoriesOf(projects).length > 1;
       </div>
 
       <ul class="close-links">
-        {site.phone && <li><a href={site.phoneHref}>{site.phone}</a></li>}
-        <li><a href={url('/contact/')}>Send a message</a></li>
-        {site.cvHref ? (
-          <li><a href={site.cvHref} download>Download my CV</a></li>
-        ) : (
-          <li><a href={url('/my-resume/')}>Read my resume</a></li>
+        {site.phone && (
+          <li>
+            <a class="tile" href={site.phoneHref}>
+              <span class="tile-label">Call</span>
+              <span class="tile-value">{site.phone}</span>
+              <Arrow class="tile-arrow" />
+            </a>
+          </li>
         )}
+        <li>
+          <a class="tile" href={url('/contact/')}>
+            <span class="tile-label">Message</span>
+            <span class="tile-value">Send a message</span>
+            <Arrow class="tile-arrow" />
+          </a>
+        </li>
+        <li>
+          {site.cvHref ? (
+            <a class="tile" href={site.cvHref} download>
+              <span class="tile-label">CV</span>
+              <span class="tile-value">Download my CV</span>
+              <Arrow class="tile-arrow" dir="down" />
+            </a>
+          ) : (
+            <a class="tile" href={url('/my-resume/')}>
+              <span class="tile-label">Resume</span>
+              <span class="tile-value">Read my resume</span>
+              <Arrow class="tile-arrow" />
+            </a>
+          )}
+        </li>
       </ul>
     </div>
   </section>
@@ -373,9 +397,10 @@ const categoriesVary = categoriesOf(projects).length > 1;
     color: var(--primary);
   }
 
+  /* Same size as the home page headline */
   .close-title {
-    max-width: 14ch;
-    font-size: var(--display);
+    max-width: 16ch;
+    font-size: var(--hero);
     line-height: 1.04;
     letter-spacing: -0.015em;
   }
@@ -396,8 +421,8 @@ const categoriesVary = categoriesOf(projects).length > 1;
   }
 
   .email {
-    /* Scales with the screen so the address stays on one line on phones */
-    font-size: clamp(1.25rem, 6.8vw, 4.75rem);
+    /* Scales with the screen so the address stays on one line on phones; no bigger than the headline */
+    font-size: clamp(1.25rem, 5.6vw, 3.5rem);
     line-height: 1.1;
     overflow-wrap: anywhere;
     text-decoration: none;
@@ -410,17 +435,76 @@ const categoriesVary = categoriesOf(projects).length > 1;
     background-size: 100% 1px;
   }
 
+  /* Phone, message and resume as three tiles: side by side on wider screens, stacked on phones */
   .close-links {
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    margin-top: 2rem;
-    font-size: var(--h4);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
-  .close-links a:hover {
-    text-decoration-thickness: 2px;
+  .tile {
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    min-height: 100%;
+    padding: 1.5rem 1.5rem 1.35rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: var(--radius-xl);
+    color: var(--white);
+    text-decoration: none;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .tile-label {
+    color: var(--on-plum-muted);
+    font-size: var(--text-s);
+    transition: color 0.3s ease;
+  }
+
+  .tile-value {
+    padding-right: 2.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--h4);
+    line-height: 1.2;
+    letter-spacing: normal;
+  }
+
+  .tile :global(.tile-arrow) {
+    position: absolute;
+    right: 1.35rem;
+    bottom: 1.35rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    transition: translate 0.3s var(--ease-out);
+  }
+
+  /* Fills white with plum text, as other controls on plum do */
+  .tile:hover,
+  .tile:focus-visible {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--primary);
+  }
+
+  .tile:hover .tile-label,
+  .tile:focus-visible .tile-label {
+    color: var(--primary);
+  }
+
+  .tile:hover :global(.tile-arrow) {
+    translate: var(--nudge, 0.2rem 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile:hover :global(.tile-arrow) {
+      translate: none;
+    }
   }
 </style>
