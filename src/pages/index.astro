@@ -117,6 +117,7 @@ const categoriesVary = categoriesOf(projects).length > 1;
         {site.phone && (
           <li>
             <a class="tile" href={site.phoneHref}>
+              <span class="tile-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
               <span class="tile-label">Call</span>
               <span class="tile-value">{site.phone}</span>
               <Arrow class="tile-arrow" />
@@ -125,6 +126,7 @@ const categoriesVary = categoriesOf(projects).length > 1;
         )}
         <li>
           <a class="tile" href={url('/contact/')}>
+            <span class="tile-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
             <span class="tile-label">Message</span>
             <span class="tile-value">Send a message</span>
             <Arrow class="tile-arrow" />
@@ -133,12 +135,14 @@ const categoriesVary = categoriesOf(projects).length > 1;
         <li>
           {site.cvHref ? (
             <a class="tile" href={site.cvHref} download>
+              <span class="tile-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
               <span class="tile-label">CV</span>
               <span class="tile-value">Download my CV</span>
               <Arrow class="tile-arrow" dir="down" />
             </a>
           ) : (
             <a class="tile" href={url('/my-resume/')}>
+              <span class="tile-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
               <span class="tile-label">Resume</span>
               <span class="tile-value">Read my resume</span>
               <Arrow class="tile-arrow" />
@@ -423,28 +427,10 @@ const categoriesVary = categoriesOf(projects).length > 1;
   }
 
   /* Closing: ink, leading into the plum footer */
-  /*
-    Hovering (or tabbing to) any of the three tiles turns the whole section
-    plum, running it into the plum footer below. It waits 0.15s before
-    turning back, so moving from one tile to the next doesn't flicker.
-  */
   .close {
     padding-block: clamp(5rem, 10vw, 9rem);
-    background-color: var(--ink);
+    background: var(--ink);
     color: var(--white);
-    transition: background-color 0.5s ease 0.15s;
-  }
-
-  .close:has(.tile:focus-visible) {
-    background-color: var(--primary);
-    transition-delay: 0s;
-  }
-
-  @media (hover: hover) {
-    .close:has(.tile:hover) {
-      background-color: var(--primary);
-      transition-delay: 0s;
-    }
   }
 
   /* Same size as the home page headline */
@@ -524,6 +510,8 @@ const categoriesVary = categoriesOf(projects).length > 1;
     padding: 1.5rem 1.5rem 1.35rem;
     border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
     color: var(--white);
     text-decoration: none;
     transition:
@@ -555,17 +543,54 @@ const categoriesVary = categoriesOf(projects).length > 1;
     transition: translate 0.3s var(--ease-out);
   }
 
-  /* With the section gone plum, the tile you're on turns white with plum type */
+  /*
+    On hover the tile fills plum with the transition's five bars: they rise
+    from the bottom 40ms apart, and leave off the top when the pointer goes.
+  */
+  .tile-bars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .tile-bars span {
+    position: absolute;
+    top: 0;
+    width: calc(20% + 1px);
+    height: 100%;
+    background: var(--primary);
+    scale: 1 0;
+    transform-origin: top;
+  }
+
+  .tile-bars span:nth-child(1) { left: 0; }
+  .tile-bars span:nth-child(2) { left: 20%; transition-delay: 0.04s; }
+  .tile-bars span:nth-child(3) { left: 40%; transition-delay: 0.08s; }
+  .tile-bars span:nth-child(4) { left: 60%; transition-delay: 0.12s; }
+  .tile-bars span:nth-child(5) { left: 80%; transition-delay: 0.16s; }
+
+  .tile:hover .tile-bars span,
+  .tile:focus-visible .tile-bars span {
+    scale: 1 1;
+    transform-origin: bottom;
+  }
+
   .tile:hover,
   .tile:focus-visible {
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--primary);
+    border-color: var(--primary);
+    transition-delay: 0.15s;
   }
 
   .tile:hover .tile-label,
   .tile:focus-visible .tile-label {
-    color: var(--primary);
+    color: var(--white);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile-bars span {
+      transition: scale 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+    }
   }
 
   .tile:hover :global(.tile-arrow) {
