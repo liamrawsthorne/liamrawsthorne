@@ -265,9 +265,13 @@ const person = {
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        /* Page intros wait for it */
+        /*
+          Page intros wait until it has finished: the columns rise (to 1.15s),
+          then the name flies up and lands in the header (0.8s), so the hero
+          starts at 2s. Without the preloader the delay is 0.
+        */
         .logo-reveal {
-          --intro-delay: 1.25s;
+          --intro-delay: 2s;
         }
 
         .logo-reveal .preloader {
