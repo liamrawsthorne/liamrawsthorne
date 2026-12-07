@@ -14,7 +14,7 @@ The look carries over from the WordPress site: Instrument Serif, the dark home p
 
 ## The December 2026 redesign
 
-The site positions you as a product and web designer and is aimed at hiring managers for those roles, so the work comes first:
+The site positions you as a product and web designer and is aimed at hiring managers for product and UX roles, so the work comes first:
 
 - **Home page:** a headline that says what you do and what role you want, then every project as a large list that starts on the first screen. Hovering a project sweeps it plum and plays a short video of it beside the pointer (a placeholder clip until you add your own; see "Adding a preview video"). Below that, a short "about" section with your current job and degree, then a plum closing section with your email, a Copy button, your phone number and links to the contact form and resume. Work and education history now live on the My Resume page.
 - **Page transitions:** in Chrome, Edge and Safari, opening a project sends plum bars rising up the screen to reveal it, while the project's name travels into its title. Other browsers, and anyone who has asked their device for reduced motion, load the page normally.
