@@ -189,7 +189,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 - **Headline** (400, up to 3.25rem, 1.2): footer name (in Coconat), case-study quotes, "coming soon" heading, phone menu links (in Coconat).
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Education History". "Selected work" on the home page is deliberately a small UI-size label in Commissioner, not a Title.
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
-- **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text, and the summary on project pages (max 40ch).
+- **Lead** (400, up to 1.35rem, 1.4): page header ledes (max 40ch), history rows, closing text, and the summary on project pages (max 40ch).
 - **Body** (400, 1.125rem, 1.55): long-form case-study prose, max 34rem.
 - **UI** (400, 1.0625rem): navigation, buttons, meta lines, form fields.
 - **Label** (400, 0.9375rem): legal line, captions, form labels.
@@ -205,7 +205,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no max-width container on the page itself, so rules and plum fields run edge to edge. Section rhythm comes from `section` (4rem to about 8.4rem) and inside-section rhythm from `space-m`.
 
-The home page opens with a 8fr / 4fr grid from 64rem: the "open to roles" status line over the hero statement on the left, the role line and actions bottom-aligned right. On phones the hero stacks with an even rhythm: 1.75rem from statement to intro text and from intro text to buttons. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall, in Ink) over an ink section that starts 2–3.5rem below it (`clamp(2rem, 4vw, 3.5rem)`, the same on My Work, My Resume and Contact), with full section space only at the bottom; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem; on the home About section the text and facts fill the whole 7 column rather than the 34rem prose measure.
+The home page opens with a 8fr / 4fr grid from 64rem: the "open to roles" status line over the hero statement on the left, the role line and actions bottom-aligned right. On phones the hero stacks with an even rhythm: 1.75rem from statement to intro text and from intro text to buttons. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (in Ink, with the title at exactly the height of a project page's title: 7.5rem, plus the room the "All work" link takes, plus `clamp(4rem, 12vh, 8rem)`) over an ink section that starts 2–3.5rem below it (`clamp(2rem, 4vw, 3.5rem)`, the same on My Work, My Resume and Contact), with full section space only at the bottom; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem; on the home About section the text and facts fill the whole 7 column rather than the 34rem prose measure.
 
 Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), and 64rem.
 

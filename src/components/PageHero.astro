@@ -26,11 +26,14 @@ const { title, transitionName, tone = 'plum' } = Astro.props;
 </section>
 
 <style>
+  /*
+    The title sits exactly where a project page's title does: the same 7.5rem,
+    plus the room its "All work" link takes (1.59375rem) and the gap under that.
+  */
   .page-hero {
     display: flex;
     align-items: flex-end;
-    min-height: clamp(18rem, 27vw, 25rem);
-    padding-top: 7.5rem;
+    padding-top: calc(7.5rem + 1.59375rem + clamp(4rem, 12vh, 8rem));
     padding-bottom: clamp(2.5rem, 4.6vw, 4.1rem);
     background: radial-gradient(farthest-side at 100% 0%, var(--primary), color-mix(in srgb, var(--primary), #000 45%) 100%), var(--primary);
     /* Sweeps in from the left when you arrive from a page without one (see global.css) */
