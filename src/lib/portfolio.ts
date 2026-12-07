@@ -15,6 +15,15 @@ export function categoriesOf(items: PortfolioItem[]) {
   return seen;
 }
 
+// How far the work reaches: the number of projects, and of different
+// industries among those with an industry filled in
+export function reachOf(items: PortfolioItem[]) {
+  const industries = new Set(
+    items.map((item) => item.data.industry?.trim().toLowerCase()).filter(Boolean),
+  );
+  return { projects: items.length, industries: industries.size };
+}
+
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 

@@ -4,19 +4,20 @@ import ProjectHero from '../../components/ProjectHero.astro';
 import Sections from '../../components/Sections.astro';
 import LiveSite from '../../components/LiveSite.astro';
 import Arrow from '../../components/Arrow.astro';
-import { getPortfolio, transitionName, type PortfolioItem } from '../../lib/portfolio';
+import { getPortfolio, reachOf, transitionName, type PortfolioItem } from '../../lib/portfolio';
 import { site } from '../../lib/site';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const items = await getPortfolio();
+  const reach = reachOf(items);
   return items.map((item, i) => ({
     params: { slug: item.id },
-    props: { item, next: items[(i + 1) % items.length] as PortfolioItem },
+    props: { item, next: items[(i + 1) % items.length] as PortfolioItem, reach },
   }));
 }
 
-const { item, next } = Astro.props;
+const { item, next, reach } = Astro.props;
 const { title, summary, liveUrl, showLive, sections } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
 // The live site comes first, straight under the hero, then the case study
@@ -28,7 +29,7 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
 ---
 
 <Base title={title} description={summary ?? `${title}: a client project by ${site.name}.`} page="work" transition="bars">
-  <ProjectHero item={item} jump={jump} />
+  <ProjectHero item={item} jump={jump} reach={reach} />
 
   <section class="project">
     <div class="container body">

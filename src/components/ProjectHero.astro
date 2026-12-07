@@ -13,9 +13,11 @@ interface Props {
   item: PortfolioItem;
   // A button at the end of the details that jumps to what's below the hero
   jump?: { href: string; label: string };
+  // Counts for the tag in the top corner, e.g. "15 projects across 12 industries"
+  reach?: { projects: number; industries: number };
 }
 
-const { item, jump } = Astro.props;
+const { item, jump, reach } = Astro.props;
 const { title, summary, categories, client, role, industry, year, timeline, tools, liveUrl, cover, coverAlt } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
 // Skip "Client" when it just repeats the project name
@@ -42,9 +44,17 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
   )}
 
   <div class="container inner">
-    <a class="back" href={url('/my-work/')}>
-      <Arrow dir="left" /> All work
-    </a>
+    <div class="top">
+      <a class="back" href={url('/my-work/')}>
+        <Arrow dir="left" /> All work
+      </a>
+      {/* One industry would say nothing, so the tag waits for two */}
+      {reach && reach.industries > 1 && (
+        <p class="reach">
+          <span class="long"><span class="num">{reach.projects}</span> projects across</span><span class="short">Across</span> <span class="num">{reach.industries}</span> industries
+        </p>
+      )}
+    </div>
 
     <div class="details">
       <h1 style={`view-transition-name: ${transitionName(item)}`}>{title}</h1>
@@ -150,8 +160,47 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
     }
   }
 
+  /* The back link on the left, the reach tag in the opposite corner */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .reach {
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.08);
+    color: var(--on-plum-muted);
+    font-size: var(--text-m);
+  }
+
+  .reach .num {
+    color: var(--white);
+  }
+
+  .reach .short {
+    display: none;
+  }
+
+  /* Phones: the short version, so it still fits beside the back link */
+  @media (max-width: 29.99rem) {
+    .top {
+      column-gap: 1rem;
+    }
+
+    .reach .long {
+      display: none;
+    }
+
+    .reach .short {
+      display: inline;
+    }
+  }
+
   .back {
-    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
