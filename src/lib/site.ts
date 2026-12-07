@@ -21,7 +21,7 @@ interface Link {
 }
 
 // Fields added after the first version may be missing from older copies of site.json
-const extra = data as typeof data & Partial<Record<'intro' | 'about' | 'aboutHeading' | 'contactHeading' | 'contactText', string>>;
+const extra = data as typeof data & Partial<Record<'intro' | 'about' | 'aboutHeading' | 'contactHeading' | 'contactText' | 'workNote', string>>;
 
 const clean = <T>(list: (T | null | undefined)[] | null | undefined): T[] =>
   (list ?? []).filter((item): item is T => item != null);
@@ -43,6 +43,7 @@ export const site = {
   about: extra.about || '',
   contactHeading: extra.contactHeading || 'Say hello.',
   contactText: extra.contactText || '',
+  workNote: extra.workNote || '',
   email,
   phone: data.phone || '',
   phoneHref: `tel:${(data.phone || '').replace(/[^\d+]/g, '')}`,

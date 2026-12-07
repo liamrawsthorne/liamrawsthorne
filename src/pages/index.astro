@@ -60,9 +60,10 @@ const categoriesVary = categoriesOf(projects).length > 1;
           <ProjectIndex projects={projects} categoriesVary={categoriesVary} />
         </div>
 
-        <p class="work-all">
+        <div class="work-foot">
+          {site.workNote && <p class="work-note">{site.workNote}</p>}
           <a class="button" href={url('/my-work/')}>View all work <Arrow /></a>
-        </p>
+        </div>
       </div>
     </section>
   )}
@@ -321,8 +322,37 @@ const categoriesVary = categoriesOf(projects).length > 1;
     }
   }
 
-  .work-all {
+  /* Under the list: a note on the left, the button on the right, mirroring the label and count above */
+  .work-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem 2rem;
     margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .work-note {
+    max-width: 28rem;
+    color: var(--muted);
+    font-size: var(--text-m);
+  }
+
+  /* The button stays right even when the note is left empty */
+  .work-foot .button {
+    margin-left: auto;
+  }
+
+  /* Phones: note above, button under it on the left */
+  @media (max-width: 47.99rem) {
+    .work-foot {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .work-foot .button {
+      margin-left: 0;
+    }
   }
 
   /* About */
