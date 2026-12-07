@@ -19,7 +19,7 @@ const nav = [
 <header class="site-header">
   <div class="bar container">
     <a class="name" href={url('/')}>
-      <span class="name-text">{site.name}<span class="dot" aria-hidden="true">.</span></span>
+      <span class="name-text roll-src">{site.name}<span class="dot" aria-hidden="true">.</span></span>
     </a>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
@@ -32,15 +32,15 @@ const nav = [
           {nav.map((item) => (
             <li>
               <a href={item.href} aria-current={page === item.key ? 'page' : undefined}>
-                {item.label}
+                <span class="roll-src">{item.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
       <ul class="contact" aria-label="Contact details">
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        {site.phone && <li><a href={site.phoneHref}>{site.phone}</a></li>}
+        <li><a href={`mailto:${site.email}`}><span class="roll-src">{site.email}</span></a></li>
+        {site.phone && <li><a href={site.phoneHref}><span class="roll-src">{site.phone}</span></a></li>}
       </ul>
     </div>
   </div>
@@ -63,22 +63,21 @@ const nav = [
   });
   window.matchMedia('(min-width: 60rem)').addEventListener('change', () => setOpen(false));
 
-  // Clicking the name rolls its letters up and round, one after another.
-  // Each letter is copied into place over the name at exactly its normal
-  // (kerned) position, the copies roll, then the plain name takes back over.
-  // On the home page the click scrolls to the top instead of reloading; from
-  // other pages it goes home and the letters roll as the home page arrives.
+  // Hovering the name or any header link rolls its letters up and round,
+  // one after another. Each letter is copied into place over the link at
+  // exactly its normal (kerned) position, the copies roll, then the plain
+  // text takes back over. Mouse and trackpad only, and not under reduced motion.
   const nameLink = header?.querySelector<HTMLAnchorElement>('.name');
-  const nameText = nameLink?.querySelector<HTMLElement>('.name-text');
   const motionOK = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const rollName = () => {
-    if (!nameLink || !nameText || nameLink.classList.contains('is-rolling')) return;
-    const base = nameText.getBoundingClientRect();
+  const roll = (link: HTMLElement) => {
+    const source = link.querySelector<HTMLElement>('.roll-src');
+    if (!source || link.classList.contains('is-rolling')) return;
+    const base = link.getBoundingClientRect();
     const layer = document.createElement('span');
-    layer.className = 'name-roll';
+    layer.className = 'roll-layer';
     layer.setAttribute('aria-hidden', 'true');
-    const walker = document.createTreeWalker(nameText, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(source, NodeFilter.SHOW_TEXT);
     let index = 0;
     let last: HTMLElement | null = null;
     for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
@@ -98,7 +97,7 @@ const nav = [
         track.className = 'roll-track';
         for (let copy = 0; copy < 2; copy++) {
           const line = document.createElement('span');
-          // The full stop is drawn larger than the letters, as in the logo itself
+          // The logo's full stop is drawn larger than the letters
           if (isDot) line.append(Object.assign(document.createElement('span'), { className: 'dot-glyph', textContent: ch }));
           else line.textContent = ch;
           track.append(line);
@@ -108,33 +107,30 @@ const nav = [
         last = track;
       }
     }
-    nameLink.append(layer);
-    nameLink.classList.add('is-rolling');
+    link.append(layer);
+    link.classList.add('is-rolling');
     last?.addEventListener('animationend', () => {
-      nameLink.classList.remove('is-rolling');
+      link.classList.remove('is-rolling');
       layer.remove();
     }, { once: true });
   };
 
+  if (header && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    header.querySelectorAll<HTMLElement>('.name, nav a, .contact a').forEach((link) => {
+      link.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse' && motionOK()) roll(link);
+      });
+    });
+  }
+
+  // On the home page, clicking the name scrolls to the top instead of reloading
   nameLink?.addEventListener('click', (event) => {
-    if (!motionOK() || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    const onHome = new URL(nameLink.href).pathname === window.location.pathname;
-    if (onHome) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    if (new URL(nameLink.href).pathname === window.location.pathname) {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      rollName();
-    } else {
-      try { sessionStorage.setItem('roll-name', '1'); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' });
     }
   });
-
-  // Arrived home from a click on the name: roll once the page is showing
-  try {
-    if (sessionStorage.getItem('roll-name') && motionOK()) {
-      sessionStorage.removeItem('roll-name');
-      setTimeout(rollName, 250);
-    }
-  } catch (e) {}
 
   // Tighter, with a rule underneath, once the page has scrolled
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -229,15 +225,26 @@ const nav = [
   }
 
   /*
-    The letter roll on click (built by the script above). Each letter sits in
+    The letter roll on hover (built by the script above). Each letter sits in
     a one-line window; a second copy waits underneath and both slide up a
     line, 25ms after the letter before.
   */
-  .name.is-rolling .name-text {
+  .name,
+  nav a,
+  .contact a {
+    position: relative;
+  }
+
+  nav a,
+  .contact a {
+    display: inline-block;
+  }
+
+  .is-rolling .roll-src {
     visibility: hidden;
   }
 
-  :global(.name-roll) {
+  :global(.roll-layer) {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -305,10 +312,6 @@ const nav = [
   nav a:hover,
   nav a[aria-current='page'] {
     color: var(--white);
-  }
-
-  .contact a:hover {
-    text-decoration: underline;
   }
 
   .contact {
