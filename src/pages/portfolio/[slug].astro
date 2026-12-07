@@ -42,8 +42,8 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
           <div class="soon-actions">
             <a class="button button-solid" href={askHref}>Ask me about {title}</a>
             {liveUrl && !live && (
-              <a class="button" href={liveUrl}>
-                Visit {liveLabel} <Arrow />
+              <a class="button" href={liveUrl} target="_blank" rel="noopener noreferrer">
+                Visit {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span> <Arrow />
               </a>
             )}
           </div>

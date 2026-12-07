@@ -13,7 +13,12 @@ interface Props {
 
 const { sections } = Astro.props;
 
-const md = (text: string) => marked.parse(text, { async: false });
+// Links to other websites in a write-up open in a new tab
+const md = (text: string) =>
+  (marked.parse(text, { async: false }) as string).replace(
+    /<a href="(https?:\/\/[^"]+)"/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer"',
+  );
 
 // Turns a YouTube, Vimeo or video-file link into something playable.
 function video(url: string) {

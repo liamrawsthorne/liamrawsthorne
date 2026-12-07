@@ -62,7 +62,7 @@ const hasFacts = facts.length > 0 || Boolean(liveUrl);
               {liveUrl && (
                 <div>
                   <dt>Website</dt>
-                  <dd><a href={liveUrl}>{liveLabel}</a></dd>
+                  <dd><a href={liveUrl} target="_blank" rel="noopener noreferrer">{liveLabel}<span class="visually-hidden"> (opens in a new tab)</span></a></dd>
                 </div>
               )}
             </dl>
