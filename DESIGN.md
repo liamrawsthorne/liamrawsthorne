@@ -16,6 +16,12 @@ colors:
   line-on-light: "rgb(17 17 17 / 0.15)"
   status-green: "#22c55e"
 typography:
+  hero:
+    fontFamily: "Coconat, Georgia, Times New Roman, serif"
+    fontSize: "clamp(2.25rem, 3vw + 1.1rem, 4rem)"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.015em"
   display:
     fontFamily: "Coconat, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.75rem, 4.6vw + 1.1rem, 5.75rem)"
@@ -176,7 +182,8 @@ A near-black and white world with a single saturated plum and a family of plum s
 **Character:** Coconat, a high-contrast display serif with flared terminals and dynamic stress, for headings, against Commissioner, a dynamic sans with optional flared terminals, for everything else. Headings carry the personality; body and UI text stay quiet because weight never changes. Case-study quotes are not headings and use Commissioner. The logo is the name in Coconat, tracked -0.02em and signed off with a full stop in Plum Tint (#e9b3cd): "Liam Rawsthorne." (header at 1.25rem, footer at Headline size; the full stop is hidden from screen readers). On the plum footer the full stop is Ink. On the first page of a visit, a preloader builds the name large in the middle of an ink screen from the transition's five columns (each rising from below, 0.75s, 0.05s apart, cubic-bezier(0.76, 0, 0.24, 1)), then the name glides up and shrinks into its place in the header (0.8s, same easing) while the ink fades to show the page. Page intros wait for it (`--intro-delay`, 1.25s). It plays once per visit (sessionStorage), and not at all under reduced motion; a 4s CSS failsafe clears it if its script never runs. Clicking the name rolls its letters: each slides up out of a one-line window while a copy rolls in from below (0.6s, 25ms after the letter before), copied over the name at its exact kerned positions. On the home page the click scrolls to the top instead of reloading; from other pages the letters roll as the home page arrives. The phone menu's page links are set in Coconat too.
 
 ### Hierarchy
-- **Display** (400, up to 5.75rem, 1.04): the home statement and the closing "Hiring for…" line. Max about 14–21ch.
+- **Hero** (400, 2.25rem on phones, about 3.8rem on a laptop, 4rem at most, 1.04): the home statement. Max 21ch.
+- **Display** (400, up to 5.75rem, 1.04): the closing "Hiring for…" line and project titles. Max about 14–21ch.
 - **Index** (400, about 1.6rem on phones, 2.5rem on a laptop, 3rem at most, 1.08): client names in the home project index, in Coconat so they match the page title they travel into. On My Work, phones get a compact list (`compact`): names at 1.375rem and arrows at 20px in full white instead of 55% opacity.
 - **Page title** (400, up to 4.5rem, 1.1): the title inside each page header; the project name lands here from the index.
 - **Headline** (400, up to 3.25rem, 1.2): footer name (in Coconat), case-study quotes, "coming soon" heading, phone menu links (in Coconat).
@@ -198,7 +205,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 
 Full-width sections with a fluid side gutter (`gutter`, 1.25rem to 3.5rem); no max-width container on the page itself, so rules and plum fields run edge to edge. Section rhythm comes from `section` (4rem to about 8.4rem) and inside-section rhythm from `space-m`.
 
-The home page opens with a 8fr / 4fr grid from 64rem: the "open to roles" status line over the display statement on the left, the role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall, in Ink) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
+The home page opens with a 8fr / 4fr grid from 64rem: the "open to roles" status line over the hero statement on the left, the role line and actions bottom-aligned right. The project index follows immediately under a full-width white rule, one row per project with name, meta and arrow; meta moves to a right-aligned column from 48rem. Inner pages are a header (bottom-aligned title, minimum about 18–25rem tall, in Ink) over an ink section; project pages open with their own hero instead. Text measures are capped by `ch` or rem (prose 34rem, case-study text 40rem). Two-column layouts (about, contact) use 5/7 or 4/8 splits from 64rem.
 
 Breakpoints in use: 40rem, 48rem, 60rem (header switches to the three-part bar), and 64rem.
 
