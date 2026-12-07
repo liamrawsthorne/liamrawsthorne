@@ -189,7 +189,7 @@ A near-black and white world with a single saturated plum and a family of plum s
 - **Headline** (400, up to 3.25rem, 1.2): footer name (in Coconat), case-study quotes, "coming soon" heading, phone menu links (in Coconat).
 - **Title** (400, up to 2.4rem, 1.2): section headings such as "Education History". "Selected work" on the home page is deliberately a small UI-size label in Commissioner, not a Title.
 - **Subtitle** (400, up to 1.75rem, 1.3): project card titles, project summaries, contact links.
-- **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text.
+- **Lead** (400, up to 1.35rem, 1.4): ledes on plum, history rows, closing text, and the summary on project pages (max 40ch).
 - **Body** (400, 1.125rem, 1.55): long-form case-study prose, max 34rem.
 - **UI** (400, 1.0625rem): navigation, buttons, meta lines, form fields.
 - **Label** (400, 0.9375rem): legal line, captions, form labels.
