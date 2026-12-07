@@ -423,10 +423,28 @@ const categoriesVary = categoriesOf(projects).length > 1;
   }
 
   /* Closing: ink, leading into the plum footer */
+  /*
+    Hovering (or tabbing to) any of the three tiles turns the whole section
+    plum, running it into the plum footer below. It waits 0.15s before
+    turning back, so moving from one tile to the next doesn't flicker.
+  */
   .close {
     padding-block: clamp(5rem, 10vw, 9rem);
-    background: var(--ink);
+    background-color: var(--ink);
     color: var(--white);
+    transition: background-color 0.5s ease 0.15s;
+  }
+
+  .close:has(.tile:focus-visible) {
+    background-color: var(--primary);
+    transition-delay: 0s;
+  }
+
+  @media (hover: hover) {
+    .close:has(.tile:hover) {
+      background-color: var(--primary);
+      transition-delay: 0s;
+    }
   }
 
   /* Same size as the home page headline */
@@ -537,16 +555,17 @@ const categoriesVary = categoriesOf(projects).length > 1;
     transition: translate 0.3s var(--ease-out);
   }
 
-  /* Fills plum on hover, like the project rows */
+  /* With the section gone plum, the tile you're on turns white with plum type */
   .tile:hover,
   .tile:focus-visible {
-    border-color: var(--primary);
-    background: var(--primary);
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--primary);
   }
 
   .tile:hover .tile-label,
   .tile:focus-visible .tile-label {
-    color: var(--white);
+    color: var(--primary);
   }
 
   .tile:hover :global(.tile-arrow) {

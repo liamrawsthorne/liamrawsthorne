@@ -275,7 +275,7 @@ Footer is Plum on every page, with white text, Plum Veil sign-off and legal line
 A 40px ring with a 1.5px Plum Blush stroke trails the pointer; over light sections it switches to Plum. Over links it scales 1.5x and fills with 16% of its colour. It hides while the pointer is handed to an embedded site, and reappears at the pointer on the way out. Owner commitment; it stays.
 
 ### Closing section
-Ink field, leading into the plum footer: the title at Hero size and Lead text in 75% white, side by side from 64rem in the hero's 8fr / 4fr split (text bottom-aligned with the title, right edge lined up with the header's contact details, max 22rem), stacked on phones. Below, the email address in Coconat (up to 3rem) with an underline that draws in on hover, then three tiles for call, message and resume.
+Ink field, leading into the plum footer: the title at Hero size and Lead text in 75% white, side by side from 64rem in the hero's 8fr / 4fr split (text bottom-aligned with the title, right edge lined up with the header's contact details, max 22rem), stacked on phones. Below, the email address in Coconat (up to 3rem) with an underline that draws in on hover, then three tiles for call, message and resume. Hovering or tabbing to any tile turns the whole section Plum (0.5s), running it into the footer, and that tile turns white with Plum type; the section waits 0.15s before turning back, so moving between tiles doesn't flicker. Mouse and trackpad only for the hover, so a tap on a phone doesn't leave it stuck.
 
 ## Do's and Don'ts
 
