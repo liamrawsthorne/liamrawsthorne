@@ -73,19 +73,32 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     const home = frame.src;
     frame.addEventListener('load', () => viewer.classList.add('is-loaded'), { once: true });
 
-    // On a phone the viewer is narrower than a real phone screen, which
-    // squashes the site's mobile layout. So when the viewer is narrower than
-    // PHONE_FRAME, the site is laid out LAYOUT_WIDTH wide (a large phone),
-    // then shrunk to fit. Raise LAYOUT_WIDTH to show it smaller still.
+    // The site is laid out at a real screen width, then shrunk to fit the
+    // viewer, so it shows the layout its visitors see rather than a squashed one.
+    // - Phones: the viewer is narrower than a real phone, so when it's under
+    //   PHONE_FRAME the site is laid out LAYOUT_WIDTH wide (a large phone).
+    // - Desktop view (tablets and up, where the Desktop / Phone switch shows):
+    //   the site is laid out DESKTOP_WIDTH wide (a laptop) and scaled down.
+    //   Because the layout width never changes, switching from Phone back to
+    //   Desktop grows the site smoothly instead of re-flowing it.
+    // Raise LAYOUT_WIDTH or DESKTOP_WIDTH to show the site smaller still.
     const PHONE_FRAME = 390;   // the desktop Phone view's width, left unscaled
     const LAYOUT_WIDTH = 430;
+    const DESKTOP_WIDTH = 1440;
+    const big = window.matchMedia('(min-width: 48rem)');
     const screen = viewer.querySelector<HTMLElement>('.page');
     if (screen && 'ResizeObserver' in window) {
-      new ResizeObserver(([entry]) => {
-        const width = entry.contentRect.width;
-        const zoom = width > 0 && width < PHONE_FRAME ? width / LAYOUT_WIDTH : 1;
+      const fit = () => {
+        const width = screen.getBoundingClientRect().width;
+        let zoom = 1;
+        if (width <= 0) zoom = 1;
+        else if (big.matches && viewer.dataset.size === 'desktop') zoom = Math.min(1, width / DESKTOP_WIDTH);
+        else if (width < PHONE_FRAME) zoom = width / LAYOUT_WIDTH;
         screen.style.setProperty('--zoom', String(zoom));
-      }).observe(screen);
+      };
+      new ResizeObserver(fit).observe(screen);
+      big.addEventListener('change', fit);
+      viewer.addEventListener('viewer-size', fit);
     }
 
     const buttons = viewer.querySelectorAll<HTMLButtonElement>('button[data-size]');
@@ -93,6 +106,7 @@ const host = new URL(url).hostname.replace(/^www\./, '');
       button.addEventListener('click', () => {
         viewer.dataset.size = button.dataset.size;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        viewer.dispatchEvent(new Event('viewer-size'));
       });
     });
 
@@ -314,7 +328,7 @@ const host = new URL(url).hostname.replace(/^www\./, '');
     display: none;
   }
 
-  /* --zoom (set by the script) is below 1 when the viewer is narrower than a phone */
+  /* --zoom (set by the script) shrinks a phone- or laptop-width layout to fit the viewer */
   iframe {
     position: absolute;
     top: 0;
