@@ -92,6 +92,13 @@ const portfolioSchema = ({ image }: SchemaContext) => {
     // Leave empty to use the placeholder until you have a screenshot
     cover: optionalImg(),
     coverAlt: optionalText(),
+    // Tall screenshots of the site on a phone and a laptop, for the animation
+    // beside the case study (see DeviceShowcase.astro). `npm run showcase`
+    // takes them. It shows when both are there.
+    showcasePhone: optionalImg(),
+    showcaseLaptop: optionalImg(),
+    // The panel colour behind the animation, e.g. "#e38231". Plum if empty.
+    brandColour: optionalText(),
     // A short silent clip, e.g. "/videos/naba.mp4". Plays beside the pointer
     // when the project is hovered on the home page.
     previewVideo: optionalText(),

@@ -20,6 +20,7 @@ The site positions you as a product and UX designer and is aimed at hiring manag
 - **Page transitions:** in Chrome, Edge and Safari, opening a project sends plum bars rising up the screen to reveal it, while the project's name travels into its title. Other browsers, and anyone who has asked their device for reduced motion, load the page normally.
 - **Project pages:** open with the project's cover image across the whole screen, with its name, summary and details over the bottom. Until you upload a cover, the page opens on black with just the name and details. A tag in the top corner says how many projects you've done across how many industries, counted from each project's Industry field.
 - **Live websites:** when a project has a website link, its page shows the real site in a viewer, so visitors can scroll and click around it without leaving. Desktop and Phone buttons switch the size, so the mobile version can be seen on a laptop. See "Showing the live website".
+- **Phones and laptop animation:** beside each case study, the project's website scrolls on two phones that merge into a laptop, which scrolls the desktop site, then fold back into the phones, on a panel in the client's brand colour. It's drawn live from two screenshots, so it stays sharp and light. See "Showing the phones and laptop animation".
 - **Black inner pages:** My Work, My Resume, Contact and the project pages all sit on the same black as the home page. My Work uses the home page's big project list, with the same plum sweep and hover video.
 - **Project details:** along the bottom of each project's hero: client, your role, industry, type of work, year, timeline, what it was built with and the website, each shown only when filled in. A button beside them jumps down to the live site, which comes before the case study (or to the case study if there's no live site). Projects without a case study say so, with a button to email you about that project.
 - **Footer:** your name, the menu and your contact details, in place of the scrolling name.
@@ -131,6 +132,24 @@ Fill in **Link to the live website** and the project page shows the site itself,
 - A few sites refuse to be shown inside another site, and some change after you've handed them over. If the viewer comes up blank or the site no longer shows your work, untick **Show the live website on the project page**. The website link stays in the project's details.
 - The site in the viewer is the real thing: forms on it really send.
 
+### Showing the phones and laptop animation
+
+Beside the case study, on wide screens, the site scrolls on two phones that turn into a laptop and back, in an 18-second loop. It stays in view as visitors read, and follows the write-up on phones. It needs two tall screenshots, **Showcase phone screenshot** and **Showcase laptop screenshot**, and shows once both are added. **Showcase colour** sets the panel behind them (plum if empty).
+
+The easiest way to get the screenshots is to let your computer take them from the live site. Install Playwright once (it isn't part of the site, so it's not installed with it):
+
+```sh
+npm install --no-save playwright-core
+```
+
+Then:
+
+- `npm run showcase` takes them for every project that has a website link but no screenshots yet.
+- `npm run showcase -- kelly-residential` retakes them for one project, for example after the site changes.
+- `npm run showcase -- --all` retakes them all.
+
+It saves them in `src/assets/portfolio`, fills in the two fields, and, if **Showcase colour** is empty, sets it to the site's brand colour (Automatic.css's primary colour). It needs Google Chrome. Commit and push the changes for them to go live. Cookie notices, popups and buttons pinned to the bottom of the screen are left out, and sections that fade in as you scroll are shown; if something else gets in the way, take the screenshots by hand and upload them in Pages CMS.
+
 **Type of work:** every project is set to Website Design for now. Change each one in Pages CMS. When more than one type is in use, filter buttons appear on the My Work page. To add a new type, edit the list under `categories` in `.pages.yml`.
 
 **Other settings:** **Show in the homepage client list** controls the big list of names, **Order** sets the sequence, and **Draft** hides a project. Set a **Year** and it appears beside the project.
@@ -162,6 +181,7 @@ Run `npm run check` before pushing to catch mistakes.
 - **Project list (home page and My Work):** `src/components/ProjectIndex.astro`.
 - **Project page hero (full-screen image with details over it):** `src/components/ProjectHero.astro`.
 - **Live site viewer on project pages:** `src/components/LiveSite.astro`.
+- **Phones and laptop animation:** `src/components/DeviceShowcase.astro`; its screenshots are taken by `scripts/showcase-screens.mjs`.
 - **Rising bars transition:** the end of `src/styles/global.css`; the speed is set by `animation-duration` and `animation-delay` there.
 - **Ring cursor, mobile contact bar and link previews:** `src/layouts/Base.astro`.
 - **Link preview image:** `public/og.png` (1200 × 630). It shows your name, "Product and UX designer who also builds" and your MSc, so update it if those change.
@@ -174,3 +194,4 @@ Run `npm run check` before pushing to catch mistakes.
 | `npm run build`   | Build the site into `dist/`                   |
 | `npm run preview` | Serve the built site locally to check it      |
 | `npm run check`   | Check content and code for mistakes           |
+| `npm run showcase` | Take the phone and laptop screenshots for the animation (see above) |

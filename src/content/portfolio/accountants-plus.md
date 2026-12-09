@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/accountants-plus-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/accountants-plus-showcase-laptop.webp
+brandColour: "#e38231"
 liveUrl: https://www.accountantsplus.net
 featured: true
 order: 7

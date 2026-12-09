@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/claire-anthony-homes-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/claire-anthony-homes-showcase-laptop.webp
+brandColour: "#2f4662"
 liveUrl: https://claireanthonyhomes-new-com.stackstaging.com
 featured: true
 order: 0

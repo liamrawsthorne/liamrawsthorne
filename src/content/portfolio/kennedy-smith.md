@@ -8,6 +8,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/kennedy-smith-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/kennedy-smith-showcase-laptop.webp
+brandColour: "#298ccd"
 liveUrl: https://www.kennedysmith.co.uk
 featured: true
 order: 10

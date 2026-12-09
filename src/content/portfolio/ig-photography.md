@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/ig-photography-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/ig-photography-showcase-laptop.webp
+brandColour: "#1e3437"
 liveUrl: https://www.igphotography.co.uk
 featured: true
 order: 11

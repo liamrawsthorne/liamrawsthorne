@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/glasgow-traditional-windows-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/glasgow-traditional-windows-showcase-laptop.webp
+brandColour: "#0071cb"
 liveUrl: https://gtwindows.com
 featured: true
 order: 2

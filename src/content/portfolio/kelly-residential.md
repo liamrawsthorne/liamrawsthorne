@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/kelly-residential-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/kelly-residential-showcase-laptop.webp
+brandColour: "#b12042"
 liveUrl: https://www.kellyresidential.co.uk
 featured: true
 order: 4

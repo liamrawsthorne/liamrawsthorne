@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/national-pest-control-network-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/national-pest-control-network-showcase-laptop.webp
+brandColour: "#ff8733"
 liveUrl: https://nationalpestcontrolnetwork-co-uk.stackstaging.com
 featured: true
 order: 1

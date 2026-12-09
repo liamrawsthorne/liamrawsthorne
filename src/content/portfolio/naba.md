@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/naba-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/naba-showcase-laptop.webp
+brandColour: "#eeb54f"
 liveUrl: https://www.nabaorg.uk
 featured: true
 order: 9

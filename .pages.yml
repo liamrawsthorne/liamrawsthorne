@@ -85,6 +85,22 @@ content:
         label: Cover image description
         type: string
         description: Describe what the image shows, for people using screen readers.
+      - name: showcasePhone
+        label: Showcase phone screenshot
+        type: image
+        description: A tall screenshot of the site on a phone, from the top of the page down (about 600 pixels wide and 7,000 tall). It scrolls on two phones beside the case study, which then turn into a laptop. Running "npm run showcase" on your computer takes both screenshots for you.
+        options:
+          media: images
+      - name: showcaseLaptop
+        label: Showcase laptop screenshot
+        type: image
+        description: A tall screenshot of the site on a desktop screen, from the top of the page down (about 1200 pixels wide and 5,000 tall). Scrolls on the laptop. The animation shows once both screenshots are added.
+        options:
+          media: images
+      - name: brandColour
+        label: Showcase colour
+        type: string
+        description: The colour behind the phones and laptop, usually the client's brand colour, as a hex code such as "#e38231". Leave empty for plum.
       - name: previewVideo
         label: Preview video
         type: file

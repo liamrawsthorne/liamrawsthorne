@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/ceg-uk-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/ceg-uk-showcase-laptop.webp
+brandColour: "#63afd7"
 liveUrl: https://www.ceg.scot
 featured: true
 order: 5

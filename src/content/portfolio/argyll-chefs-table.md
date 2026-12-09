@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/argyll-chefs-table-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/argyll-chefs-table-showcase-laptop.webp
+brandColour: "#503572"
 liveUrl: https://www.argyllchefstable.co.uk
 featured: true
 order: 3

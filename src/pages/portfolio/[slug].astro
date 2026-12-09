@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ProjectHero from '../../components/ProjectHero.astro';
 import Sections from '../../components/Sections.astro';
 import LiveSite from '../../components/LiveSite.astro';
+import DeviceShowcase from '../../components/DeviceShowcase.astro';
 import Arrow from '../../components/Arrow.astro';
 import { getPortfolio, reachOf, transitionName, type PortfolioItem } from '../../lib/portfolio';
 import { site } from '../../lib/site';
@@ -18,7 +19,7 @@ export async function getStaticPaths() {
 }
 
 const { item, next, reach } = Astro.props;
-const { title, summary, liveUrl, showLive, sections } = item.data;
+const { title, summary, liveUrl, showLive, sections, showcasePhone, showcaseLaptop, brandColour } = item.data;
 const liveLabel = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : '';
 // The live site comes first, straight under the hero, then the case study
 const live = liveUrl && showLive ? liveUrl : undefined;
@@ -34,22 +35,30 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
   <section class="project">
     <div class="container body">
       {live && <LiveSite url={live} title={title} />}
-      {sections.length > 0 ? (
-        <div id="case-study"><Sections sections={sections} /></div>
-      ) : (
-        <div class="soon">
-          <h2>Case study coming soon</h2>
-          <p>The full write-up for this project is on its way. In the meantime, I’m happy to talk you through it.</p>
-          <div class="soon-actions">
-            <a class="button button-solid" href={askHref}>Ask me about {title}</a>
-            {liveUrl && !live && (
-              <a class="button" href={liveUrl} target="_blank" rel="noopener noreferrer">
-                Visit {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span> <Arrow />
-              </a>
-            )}
+      <!-- The write-up, with the phone-and-laptop animation beside it on wide screens -->
+      <div class:list={['case', showcasePhone && showcaseLaptop && 'has-showcase']}>
+        {sections.length > 0 ? (
+          <div id="case-study" class="case-main"><Sections sections={sections} /></div>
+        ) : (
+          <div class="soon case-main">
+            <h2>Case study coming soon</h2>
+            <p>The full write-up for this project is on its way. In the meantime, I’m happy to talk you through it.</p>
+            <div class="soon-actions">
+              <a class="button button-solid" href={askHref}>Ask me about {title}</a>
+              {liveUrl && !live && (
+                <a class="button" href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  Visit {liveLabel}<span class="visually-hidden"> (opens in a new tab)</span> <Arrow />
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+        {showcasePhone && showcaseLaptop && (
+          <div class="case-aside">
+            <DeviceShowcase phone={showcasePhone} laptop={showcaseLaptop} colour={brandColour} title={title} />
+          </div>
+        )}
+      </div>
     </div>
 
     {next && next.id !== item.id && (
@@ -74,6 +83,40 @@ const askHref = `mailto:${site.email}?subject=${encodeURIComponent(`About the ${
   .body {
     display: grid;
     gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .case {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Phones and tablets: the animation follows the write-up */
+  .case-aside {
+    max-width: 34rem;
+  }
+
+  /*
+    Wide screens: two columns, the write-up on the left and the animation on
+    the right, staying in view (below the header) as the write-up scrolls
+  */
+  @media (min-width: 64rem) {
+    .has-showcase {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: clamp(3rem, 5vw, 6rem);
+    }
+
+    .case-aside {
+      position: sticky;
+      top: 6.5rem;
+      max-width: none;
+    }
+
+    /* Short enough to fit on the screen with the header */
+    .case-aside :global(.showcase) {
+      max-width: calc((100svh - 8.5rem) * 8 / 9);
+      margin-left: auto;
+    }
   }
 
   .soon {

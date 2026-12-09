@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/debbie-mcphee-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/debbie-mcphee-showcase-laptop.webp
+brandColour: "#ac8e61"
 liveUrl: https://www.debbiemcphee.co.uk
 featured: true
 order: 13

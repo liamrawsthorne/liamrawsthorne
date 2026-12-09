@@ -7,6 +7,9 @@ categories:
   - Website Design
 cover:
 coverAlt:
+showcasePhone: /src/assets/portfolio/shaheds-prep-showcase-phone.webp
+showcaseLaptop: /src/assets/portfolio/shaheds-prep-showcase-laptop.webp
+brandColour: "#00a0e3"
 liveUrl: https://www.shahedsprep.co.uk
 featured: true
 order: 6

@@ -1,0 +1,372 @@
+---
+// The project's website on two phones that scroll, merge into a laptop that
+// scrolls the desktop site, then fold back into the phones: an 18-second loop
+// drawn live from two tall screenshots (taken with `npm run showcase`).
+// Timing and device shapes follow the Accountants Plus hero video made for
+// Soapbox Digital Media.
+//
+//   0–6 s      two phones scroll the mobile site (the second further down)
+//   6–7.6 s    the second phone slides behind the first, which grows into a
+//              laptop lid; the base unfolds and the screen fades to desktop
+//   7.6–16.4 s the laptop scrolls the desktop site and returns to the top
+//   16.4–18 s  it folds back into the phones, matching the first frame
+//
+// It plays only while on screen, has a pause button, and holds still on the
+// first frame for people who prefer reduced motion.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  phone: ImageMetadata;
+  laptop: ImageMetadata;
+  title: string;
+  // The panel colour, e.g. "#e38231". Plum if empty or not a hex colour.
+  colour?: string;
+}
+
+const { phone, laptop, title, colour } = Astro.props;
+const panel = colour && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(colour.trim()) ? colour.trim() : undefined;
+// The screenshots' heights, in multiples of their widths
+const phoneRatio = phone.height / phone.width;
+const laptopRatio = laptop.height / laptop.width;
+---
+
+<div
+  class="showcase"
+  style={panel ? `--panel: ${panel}` : undefined}
+  data-showcase
+  data-phone-ratio={phoneRatio.toFixed(4)}
+  data-laptop-ratio={laptopRatio.toFixed(4)}
+>
+  <div class="stage" role="img" aria-label={`The ${title} website scrolling on two phones, then on a laptop`}>
+    <div class="bars">
+      <span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 2"></span><span style="--i: 3"></span><span style="--i: 4"></span>
+    </div>
+    <div class="device phone-2" data-d2>
+      <div class="screen" data-s2>
+        <img data-m2 src={phone.src} width={phone.width} height={phone.height} alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
+    <div class="base" data-base><span class="notch"></span></div>
+    <div class="device phone-1" data-d1>
+      <div class="screen" data-s1>
+        <img data-m1 src={phone.src} width={phone.width} height={phone.height} alt="" loading="lazy" decoding="async" />
+        <img data-k1 class="desk" src={laptop.src} width={laptop.width} height={laptop.height} alt="" loading="lazy" decoding="async" />
+      </div>
+      <span class="camera" data-cam></span>
+    </div>
+  </div>
+
+  <button type="button" class="toggle" data-toggle hidden>
+    <svg class="icon-pause" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="0.5" /><rect x="9.5" y="2.5" width="3" height="11" rx="0.5" /></svg>
+    <svg class="icon-play" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5Z" /></svg>
+    <span class="visually-hidden" data-toggle-label>Pause the animation</span>
+  </button>
+</div>
+
+<script>
+  // Everything is placed in stage units: the stage is 800 × 900 units, and
+  // 8 units are 1cqw, so the whole scene scales with the panel.
+  const LOOP = 18;
+  const cq = (units: number) => `${units / 8}cqw`;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a: number, b: number, m: number) => a + (b - a) * m;
+  const smooth = (a: number, b: number, v: number) => {
+    const x = clamp((v - a) / (b - a));
+    return x * x * (3 - 2 * x);
+  };
+  type Keys = [number, number][];
+  // The value at time t, easing between keyframes
+  function at(keys: Keys, t: number) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [a, va] = keys[i];
+      const [b, vb] = keys[i + 1];
+      if (t >= a && t <= b) return va + (vb - va) * ease((t - a) / (b - a || 1));
+    }
+    return keys[keys.length - 1][1];
+  }
+
+  // Device shapes: [x, y, width, height, radius, bezel top, bezel side, bezel bottom, screen radius]
+  type Shape = number[];
+  const PHONE_1: Shape = [171, 150, 238, 496, 38, 8, 8, 8, 30];
+  const PHONE_2: Shape = [431, 250, 238, 496, 38, 8, 8, 8, 30];
+  const LID: Shape = [60, 214, 680, 442, 18, 18, 14, 16, 4];
+  const BASE = { x: 22, y: 656, w: 756, h: 26 };
+  // A screen's height in multiples of its width
+  const PHONE_SCREEN = 480 / 222;
+  const LAPTOP_SCREEN = 408 / 652;
+
+  // 0 = two phones, 1 = laptop
+  const morph = (t: number) =>
+    t < 6 ? 0 : t < 7.6 ? ease((t - 6) / 1.6) : t < 16.4 ? 1 : ease(1 - (t - 16.4) / 1.6);
+
+  // Scroll positions, in screens, turned into multiples of the image's width
+  // and kept within the screenshot
+  function scrollKeys(keys: Keys, screen: number, ratio: number, from = 0): Keys {
+    const max = Math.max(0, ratio - screen);
+    return keys.map(([t, s]) => [t, Math.min((from + s) * screen, max)]);
+  }
+
+  function place(device: HTMLElement, screen: HTMLElement, g: Shape) {
+    const [x, y, w, h, r, top, side, bottom, sr] = g;
+    Object.assign(device.style, { left: cq(x), top: cq(y), width: cq(w), height: cq(h), borderRadius: cq(r) });
+    const sw = w - 2 * side;
+    Object.assign(screen.style, { left: cq(side), top: cq(top), width: cq(sw), height: cq(h - top - bottom), borderRadius: cq(sr) });
+    return sw;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((el) => {
+    const get = (name: string) => el.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [d1, s1, m1, k1, cam, d2, s2, m2, base] = ['d1', 's1', 'm1', 'k1', 'cam', 'd2', 's2', 'm2', 'base'].map(get);
+    const phoneRatio = Number(el.dataset.phoneRatio);
+    const laptopRatio = Number(el.dataset.laptopRatio);
+
+    // The first phone scrolls from the top, the second from further down
+    const phoneScreens = phoneRatio / PHONE_SCREEN;
+    const second = Math.max(0, Math.min(phoneScreens - 1 - 1.8, (phoneScreens - 1) * 0.5));
+    const P1 = scrollKeys([[0, 0], [1, 0], [2, 0.9], [3, 0.9], [4, 1.85], [4.8, 1.85], [5.8, 0], [18, 0]], PHONE_SCREEN, phoneRatio);
+    const P2 = scrollKeys([[0, 0], [1.3, 0], [2.3, 0.9], [3.3, 0.9], [4.3, 1.8], [5.2, 1.8], [6, 0], [18, 0]], PHONE_SCREEN, phoneRatio, second);
+    const LP = scrollKeys(
+      [[0, 0], [8.4, 0], [9.4, 1.85], [10.4, 1.85], [11.4, 3.8], [12.4, 3.8], [13.4, 5.85], [14.6, 5.85], [15.8, 0], [18, 0]],
+      LAPTOP_SCREEN,
+      laptopRatio,
+    );
+
+    function render(t: number) {
+      const m = morph(t);
+      // The first phone grows into the laptop lid
+      const g = PHONE_1.map((v, i) => lerp(v, LID[i], m));
+      const sw = place(d1, s1, g);
+      m1.style.width = cq(sw);
+      k1.style.width = cq(sw);
+      m1.style.transform = `translateY(${cq(-at(P1, t) * sw)})`;
+      k1.style.transform = `translateY(${cq(-at(LP, t) * sw)})`;
+      m1.style.opacity = String(1 - smooth(0.25, 0.65, m));
+      k1.style.opacity = String(smooth(0.35, 0.75, m));
+      Object.assign(cam.style, { left: cq(g[2] / 2 - 3), top: cq(g[5] / 2 - 3), opacity: String(smooth(0.6, 1, m)) });
+
+      // The second phone slides in behind the first and fades
+      const m2Amount = smooth(0, 0.55, m);
+      const g2 = PHONE_2.slice();
+      g2[0] = lerp(PHONE_2[0], 300, m2Amount);
+      g2[1] = lerp(PHONE_2[1], 230, m2Amount);
+      const sw2 = place(d2, s2, g2);
+      m2.style.width = cq(sw2);
+      m2.style.transform = `translateY(${cq(-at(P2, t) * sw2)})`;
+      d2.style.opacity = String(1 - m2Amount);
+      d2.style.transform = `scale(${lerp(1, 0.86, m2Amount)})`;
+
+      // The laptop base unfolds under the lid
+      const mb = smooth(0.45, 1, m);
+      Object.assign(base.style, {
+        left: cq(BASE.x),
+        top: cq(BASE.y - (1 - mb) * 10),
+        width: cq(BASE.w),
+        height: cq(BASE.h),
+        opacity: String(mb),
+        transform: `scaleX(${lerp(0.55, 1, mb)})`,
+      });
+    }
+
+    // Plays while on screen, from where it left off
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const toggle = el.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const toggleLabel = get('toggle-label');
+    let playing = !calm;
+    let visible = false;
+    let t = 0;
+    let last: number | null = null;
+    let raf = 0;
+
+    const frame = (now: number) => {
+      if (last !== null) t = (t + Math.min(0.1, (now - last) / 1000)) % LOOP;
+      last = now;
+      render(t);
+      raf = requestAnimationFrame(frame);
+    };
+    const update = () => {
+      const run = playing && visible && !document.hidden;
+      if (run && !raf) {
+        last = null;
+        raf = requestAnimationFrame(frame);
+      } else if (!run && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      el.classList.toggle('is-paused', !playing);
+      toggleLabel.textContent = playing ? 'Pause the animation' : 'Play the animation';
+    };
+
+    render(0);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      update();
+    });
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) el.classList.add('is-shown');
+      update();
+    }).observe(el);
+    update();
+  });
+</script>
+
+<style>
+  .showcase {
+    --panel: var(--primary);
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+  }
+
+  /* 800 × 900 stage units; 1cqw is 8 units */
+  .stage {
+    position: relative;
+    aspect-ratio: 8 / 9;
+    container-type: inline-size;
+  }
+
+  /* Five upright bars behind the devices, like the bars that open each project */
+  .bars {
+    position: absolute;
+    inset: 12.5cqw 10cqw 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5cqw;
+  }
+
+  .bars span {
+    border-radius: 0.5cqw 0.5cqw 0 0;
+    background: rgb(255 255 255 / 0.1);
+    transform-origin: 50% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* They rise into place, one after another, the first time they're seen */
+    :global(.js) .showcase:not(.is-shown) .bars span {
+      scale: 1 0;
+    }
+
+    .bars span {
+      transition: scale 1.1s var(--ease-out) calc(var(--i) * 70ms);
+    }
+  }
+
+  .device {
+    position: absolute;
+    background: #121214;
+    box-shadow:
+      0 5cqw 10cqw rgb(0 0 0 / 0.32),
+      0 1.25cqw 3cqw rgb(0 0 0 / 0.18);
+  }
+
+  /* Where the phones sit before the script takes over (the first frame) */
+  .phone-1 {
+    left: 21.375cqw;
+    top: 18.75cqw;
+    width: 29.75cqw;
+    height: 62cqw;
+    border-radius: 4.75cqw;
+  }
+
+  .phone-2 {
+    left: 53.875cqw;
+    top: 31.25cqw;
+    width: 29.75cqw;
+    height: 62cqw;
+    border-radius: 4.75cqw;
+  }
+
+  .screen {
+    position: absolute;
+    left: 1cqw;
+    top: 1cqw;
+    width: 27.75cqw;
+    height: 60cqw;
+    overflow: hidden;
+    border-radius: 3.75cqw;
+    background: var(--white);
+  }
+
+  .screen img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 27.75cqw;
+    max-width: none;
+    height: auto;
+    will-change: transform, opacity;
+  }
+
+  .desk {
+    opacity: 0;
+  }
+
+  .camera {
+    position: absolute;
+    width: 0.75cqw;
+    height: 0.75cqw;
+    border-radius: 50%;
+    background: #2a2a2e;
+    opacity: 0;
+  }
+
+  .base {
+    position: absolute;
+    opacity: 0;
+    border-radius: 0.25cqw 0.25cqw 2.75cqw 2.75cqw / 0.25cqw 0.25cqw 1.75cqw 1.75cqw;
+    background: linear-gradient(#e9e9ec 0%, #d4d4d9 45%, #a9a9b0 100%);
+    box-shadow: 0 3.75cqw 6.25cqw rgb(0 0 0 / 0.28);
+    transform-origin: 50% 0;
+  }
+
+  .notch {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 15cqw;
+    height: 0.875cqw;
+    margin-left: -7.5cqw;
+    border-radius: 0 0 1cqw 1cqw;
+    background: #b4b4ba;
+  }
+
+  .toggle {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: rgb(17 17 17 / 0.6);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    --focus: var(--white);
+  }
+
+  .toggle[hidden] {
+    display: none;
+  }
+
+  .toggle:hover {
+    background: rgb(17 17 17 / 0.85);
+  }
+
+  .icon-play,
+  .is-paused .icon-pause {
+    display: none;
+  }
+
+  .is-paused .icon-play {
+    display: block;
+  }
+</style>
