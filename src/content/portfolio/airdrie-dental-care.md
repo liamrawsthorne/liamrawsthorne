@@ -12,7 +12,7 @@ showcaseLaptop: /src/assets/portfolio/airdrie-dental-care-showcase-laptop.webp
 brandColour: "#ac8e61"
 liveUrl: https://www.airdriedentalcare.co.uk
 featured: true
-order: 15
+order: 7
 draft: false
 sections: []
 ---

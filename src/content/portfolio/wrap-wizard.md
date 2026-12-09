@@ -12,7 +12,7 @@ showcaseLaptop: /src/assets/portfolio/wrap-wizard-showcase-laptop.webp
 brandColour: "#3d2a44"
 liveUrl: https://www.wrapwizard.co.uk
 featured: true
-order: -1
+order: 14
 draft: false
 sections: []
 ---
