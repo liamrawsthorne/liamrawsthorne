@@ -12,7 +12,7 @@ showcaseLaptop: /src/assets/portfolio/shaheds-prep-showcase-laptop.webp
 brandColour: "#00a0e3"
 liveUrl: https://www.shahedsprep.co.uk
 featured: true
-order: 6
+order: 8
 draft: false
 sections: []
 ---

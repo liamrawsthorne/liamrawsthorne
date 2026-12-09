@@ -12,7 +12,7 @@ showcaseLaptop: /src/assets/portfolio/accountants-plus-showcase-laptop.webp
 brandColour: "#e38231"
 liveUrl: https://www.accountantsplus.net
 featured: true
-order: 8
+order: 6
 draft: false
 sections: []
 ---
