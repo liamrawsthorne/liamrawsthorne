@@ -3,6 +3,7 @@
 // a row sweeps it plum, and the project's preview follows the pointer.
 import { Image, getImage } from 'astro:assets';
 import Arrow from './Arrow.astro';
+import ShowcaseStage from './ShowcaseStage.astro';
 import { metaOf, slugify, transitionName, type PortfolioItem } from '../lib/portfolio';
 import { url } from '../lib/url';
 
@@ -19,16 +20,27 @@ interface Props {
 const { projects, categoriesVary, filterable = false, compact = false } = Astro.props;
 
 // What appears beside the pointer when a project is hovered: the project's
-// preview video, otherwise its cover image, otherwise one of the placeholder
-// videos in public/videos (taken in turn, so neighbouring projects differ).
+// phones-and-laptop animation (as beside its case study) when it has the
+// screenshots, otherwise its preview video, its cover image, or one of the
+// placeholder videos in public/videos (taken in turn, so neighbouring
+// projects differ).
 const placeholders = [1, 2, 3, 4, 5].map((n) => ({
   src: url(`/videos/placeholder-${n}.mp4`),
   poster: url(`/videos/placeholder-${n}.jpg`),
 }));
 const media = (path: string) => (/^https?:/.test(path) ? path : url(path));
-type Peek = { key: string; video?: { src: string; poster?: string }; image?: NonNullable<PortfolioItem['data']['cover']> };
+type Data = PortfolioItem['data'];
+type Peek = {
+  key: string;
+  video?: { src: string; poster?: string };
+  image?: NonNullable<Data['cover']>;
+  stage?: { phone: NonNullable<Data['showcasePhone']>; laptop: NonNullable<Data['showcaseLaptop']>; colour?: string };
+};
 const peeks: Peek[] = await Promise.all(
   projects.map(async ({ data }, i): Promise<Peek> => {
+    if (data.showcasePhone && data.showcaseLaptop) {
+      return { key: `s${i}`, stage: { phone: data.showcasePhone, laptop: data.showcaseLaptop, colour: data.brandColour } };
+    }
     const poster = data.cover ? (await getImage({ src: data.cover, width: 800 })).src : undefined;
     if (data.previewVideo) return { key: `v${i}`, video: { src: media(data.previewVideo), poster } };
     if (data.cover) return { key: `i${i}`, image: data.cover };
@@ -59,7 +71,10 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
         <video class="peek-media" data-key={key} data-src={video.src} data-poster={video.poster} muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
       ))}
       {peeks.map((peek) =>
-        peek.image ? <Image class="peek-media" data-key={peek.key} src={peek.image} alt="" widths={[480, 800]} sizes="24rem" /> : null
+        peek.image ? <Image class="peek-media" data-key={peek.key} src={peek.image} alt="" widths={[480, 800]} sizes="22rem" /> : null
+      )}
+      {peeks.map((peek) =>
+        peek.stage ? <ShowcaseStage class="peek-media" data-key={peek.key} phone={peek.stage.phone} laptop={peek.stage.laptop} colour={peek.stage.colour} deferred /> : null
       )}
       <div class="peek-bars"></div>
     </div>
@@ -67,11 +82,13 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
 </div>
 
 <script>
-  // On hover, the project's preview video (or cover image) follows the
-  // pointer. Moving to another project swaps it with plum bars that rise up,
+  import { load, player } from '../lib/showcase';
+
+  // On hover, the project's animation (or preview video, or cover image)
+  // follows the pointer. Moving to another project swaps it with plum bars that rise up,
   // cover the old one and reveal the new one, like opening a project. Mouse
-  // and trackpad only; with reduced motion the swap is instant and videos
-  // show a still frame instead of playing.
+  // and trackpad only; with reduced motion the swap is instant, and
+  // animations and videos show a still frame instead of playing.
   const section = document.querySelector<HTMLElement>('.project-index');
   const peek = section?.querySelector<HTMLElement>('.peek');
   const frame = peek?.querySelector<HTMLElement>('.peek-frame');
@@ -81,15 +98,31 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
     const items = new Map<string, HTMLElement>();
     frame.querySelectorAll<HTMLElement>('.peek-media').forEach((el) => items.set(el.dataset.key!, el));
 
-    // Give a video its file the first time it is needed
+    // Give a video or an animation its files the first time it is needed
+    const players = new Map<HTMLElement, ReturnType<typeof player>>();
     const prepare = (el?: HTMLElement) => {
+      if (el?.hasAttribute('data-stage')) {
+        load(el);
+        if (!players.has(el)) players.set(el, player(el));
+        return;
+      }
       if (!(el instanceof HTMLVideoElement) || el.getAttribute('src')) return;
       el.poster = el.dataset.poster ?? '';
       el.preload = calm ? 'metadata' : 'auto';
       el.src = el.dataset.src!;
     };
-    const play = (el: HTMLElement | null) => el instanceof HTMLVideoElement && !calm && el.play().catch(() => {});
-    const pause = (el: HTMLElement | null) => el instanceof HTMLVideoElement && el.pause();
+    // An animation starts from its first frame each time it appears
+    const play = (el: HTMLElement | null) => {
+      const loop = el && players.get(el);
+      if (loop) {
+        loop.restart();
+        if (!calm) loop.play();
+      } else if (el instanceof HTMLVideoElement && !calm) el.play().catch(() => {});
+    };
+    const pause = (el: HTMLElement | null) => {
+      if (el && players.has(el)) players.get(el)!.pause();
+      else if (el instanceof HTMLVideoElement) el.pause();
+    };
 
     let shown: HTMLElement | null = null; // what the preview is showing
     let leaving: HTMLElement | null = null; // what the bars are covering
@@ -133,10 +166,20 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
       frame.classList.add('is-switching');
     };
 
-    let mx = 0, my = 0, x = 0, y = 0, running = false;
+    // Where the preview goes: 3rem right of the pointer (left of it near the
+    // right edge), centred on it, and kept on screen below the header
+    let mx = 0, my = 0, x = 0, y = 0, w = 0, h = 0, running = false;
+    const target = () => {
+      const gap = 48, edge = 16, header = 80;
+      return [
+        mx + gap + w > innerWidth - edge ? mx - gap - w : mx + gap,
+        Math.min(Math.max(my - h / 2, header), innerHeight - h - edge),
+      ];
+    };
     const move = () => {
-      x += (mx - x) * (calm ? 1 : 0.18);
-      y += (my - y) * (calm ? 1 : 0.18);
+      const [tx, ty] = target();
+      x += (tx - x) * (calm ? 1 : 0.18);
+      y += (ty - y) * (calm ? 1 : 0.18);
       peek.style.transform = `translate(${x}px, ${y}px)`;
       if (running) requestAnimationFrame(move);
     };
@@ -162,8 +205,10 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
         if (!next) return;
         clearTimeout(hideTimer);
         if (!running) {
-          x = mx = e.clientX;
-          y = my = e.clientY;
+          mx = e.clientX;
+          my = e.clientY;
+          ({ width: w, height: h } = frame.getBoundingClientRect());
+          [x, y] = target();
           running = true;
           requestAnimationFrame(move);
         }
@@ -330,7 +375,7 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
     top: 0;
     left: 0;
     z-index: var(--z-peek);
-    width: 24rem;
+    width: 22rem;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -344,10 +389,10 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
 
   .peek-frame {
     position: relative;
-    aspect-ratio: 1000 / 669;
+    /* The animation's shape; videos and images are cropped to it */
+    aspect-ratio: 8 / 9;
     overflow: hidden;
     border-radius: var(--radius);
-    translate: 3rem -50%;
     /* Follows what is painted, so the shadow rises with the bars */
     filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.45));
   }
@@ -359,6 +404,9 @@ const videos = [...new Map(peeks.filter((p) => p.video).map((p) => [p.key, p.vid
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .peek-frame :global(:is(video, img).peek-media) {
     background: var(--plum-deep);
   }
 

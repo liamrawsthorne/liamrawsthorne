@@ -104,7 +104,7 @@ content:
       - name: previewVideo
         label: Preview video
         type: file
-        description: A short silent clip of the site in use (5–15 seconds, MP4, landscape, ideally under 3 MB). Plays beside the pointer when the project is hovered on the home page. Leave empty to show the cover image there instead, or a placeholder video if there is no cover yet.
+        description: A short silent clip of the site in use (5–15 seconds, MP4, ideally under 3 MB). Plays beside the pointer when the project is hovered on the home page and My Work, but only if the project has no showcase screenshots (the phones and laptop animation plays there instead). It's cropped to an upright shape, so keep the action central.
         options:
           media: videos
       - name: liveUrl

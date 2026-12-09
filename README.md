@@ -16,7 +16,7 @@ The look carries over from the WordPress site: Instrument Serif, the dark home p
 
 The site positions you as a product and UX designer and is aimed at hiring managers for product and UX roles, so the work comes first:
 
-- **Home page:** a headline that says what you do and what role you want, then every project as a large list that starts on the first screen. Hovering a project sweeps it plum and plays a short video of it beside the pointer (a placeholder clip until you add your own; see "Adding a preview video"). Below that, a short "about" section with your current job and degree, then a plum closing section with your email, a Copy button, your phone number and links to the contact form and resume. Work and education history now live on the My Resume page.
+- **Home page:** a headline that says what you do and what role you want, then every project as a large list that starts on the first screen. Hovering a project sweeps it plum and plays its phones and laptop animation beside the pointer, the same one as beside its case study (see "Showing the phones and laptop animation"). Below that, a short "about" section with your current job and degree, then a plum closing section with your email, a Copy button, your phone number and links to the contact form and resume. Work and education history now live on the My Resume page.
 - **Page transitions:** in Chrome, Edge and Safari, opening a project sends plum bars rising up the screen to reveal it, while the project's name travels into its title. Other browsers, and anyone who has asked their device for reduced motion, load the page normally.
 - **Project pages:** open with the project's cover image across the whole screen, with its name, summary and details over the bottom. Until you upload a cover, the page opens on black with just the name and details. A tag in the top corner says how many projects you've done across how many industries, counted from each project's Industry field.
 - **Live websites:** when a project has a website link, its page shows the real site in a viewer, so visitors can scroll and click around it without leaving. Desktop and Phone buttons switch the size, so the mobile version can be seen on a laptop. See "Showing the live website".
@@ -106,9 +106,9 @@ For design roles, a case study that covers the problem, your role, your process 
 
 ### Adding a preview video
 
-On the home page, hovering a project plays a short video beside the pointer. Moving to another project swaps it with the same rising plum bars as opening a project.
+On the home page and My Work, hovering a project plays its phones and laptop animation beside the pointer. Moving to another project swaps it with the same rising plum bars as opening a project. A project without the animation's screenshots plays its **Preview video** there instead, or shows its cover image, or a placeholder clip. So a preview video only shows for projects without the animation, and is cropped to the same upright shape.
 
-Until you add your own, the projects take turns with five placeholder clips, so neighbouring projects always differ. They are in `public/videos/` (`placeholder-1.mp4` to `placeholder-5.mp4`, each with a still frame `.jpg`). All five are from Mixkit, under the Mixkit Stock Video Free License (free for commercial use, no credit needed):
+Projects without any of these take turns with five placeholder clips, so neighbouring projects always differ. They are in `public/videos/` (`placeholder-1.mp4` to `placeholder-5.mp4`, each with a still frame `.jpg`). All five are from Mixkit, under the Mixkit Stock Video Free License (free for commercial use, no credit needed):
 
 1. [Hand of a man browsing the internet on a tablet](https://mixkit.co/free-stock-video/hand-of-a-man-browsing-the-internet-on-a-tablet-41204/)
 2. [HTML code on a dark background](https://mixkit.co/free-stock-video/html-code-on-a-dark-background-45378/)
@@ -118,11 +118,11 @@ Until you add your own, the projects take turns with five placeholder clips, so 
 
 To add your own, open the project in Pages CMS and upload a clip to **Preview video**. A screen recording of the site being scrolled and clicked works well:
 
-- 5 to 15 seconds, landscape, no sound (it plays muted and loops).
-- MP4, ideally under 3 MB. Around 800 pixels wide is plenty, since it shows at about 380 pixels.
+- 5 to 15 seconds, no sound (it plays muted and loops). It's shown 352 × 396 pixels, cropped from the middle, so keep the action central.
+- MP4, ideally under 3 MB. Around 800 pixels wide is plenty.
 - On a Mac, record with QuickTime Player (File → New Screen Recording), trim with Edit → Trim, then shrink it with File → Export As → 1080p, or a free app such as HandBrake.
 
-The project's cover image, if it has one, is shown while the video loads. With no preview video, the cover image is shown instead; with neither, the placeholder video plays. People who have asked their device for reduced motion see a still frame instead of the moving video.
+The project's cover image, if it has one, is shown while the video loads. People who have asked their device for reduced motion see a still frame instead of the moving animation or video.
 
 ### Showing the live website
 
